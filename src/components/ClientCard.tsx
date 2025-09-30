@@ -1,0 +1,49 @@
+interface ClientCardProps {
+  logo: string;
+  category: string;
+  title: string;
+  description: string;
+  features?: string[];
+}
+
+export function ClientCard({ logo, category, title, description, features }: ClientCardProps) {
+  return (
+    <div className="bg-gray-50 p-8 rounded-lg hover:shadow-lg transition-shadow">
+      {/* Logo and Category */}
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center space-x-3">
+          <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-teal-400 rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-lg">{logo}</span>
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-gray-600 uppercase tracking-wide">{category}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Title */}
+      <h3 className="text-2xl font-bold text-gray-900 mb-4">{title}</h3>
+
+      {/* Description */}
+      <p className="text-gray-600 mb-6 leading-relaxed">{description}</p>
+
+      {/* Features List */}
+      {features && features.length > 0 && (
+        <div className="mb-6">
+          <h4 className="text-sm font-semibold text-gray-800 mb-3 uppercase tracking-wide">Key Features:</h4>
+          <ul className="space-y-2">
+            {features.map((feature, index) => (
+              <li key={index} className="flex items-start space-x-2">
+                <svg className="w-4 h-4 text-blue-600 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-sm text-gray-600">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+    </div>
+  );
+}

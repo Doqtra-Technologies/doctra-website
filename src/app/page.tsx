@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/HeroSection";
+import { ExpertiseSection } from "@/components/ExpertiseSection";
 import { OurServices } from "@/components/OurServices";
 import { Footer } from "@/components/Footer";
 
@@ -6,6 +7,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <HeroSection />
+      <ExpertiseSection />
       <OurServices />
       <Footer />
     </div>

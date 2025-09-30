@@ -31,7 +31,7 @@ export function CustomNavbar() {
           <div className="hidden md:flex items-center space-x-8">
             <a href="#" className="text-gray-900 font-medium hover:text-blue-600 transition-colors uppercase">Home</a>
             <a href="/about" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">About</a>
-            <a href="#clients" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">Clients</a>
+            <a href="/clients" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">Clients</a>
             <a href="/services" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">Services</a>
             <a href="/services" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">Our Solutions</a>
             <a href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg uppercase transition-colors">
