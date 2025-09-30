@@ -1,6 +1,7 @@
 import { ClientsHero } from "@/components/ClientsHero";
 import { ClientsGrid } from "@/components/ClientsGrid";
 import { CallToAction } from "@/components/CallToAction";
+import LetsTalkSection from "@/components/LetsTalkSection";
 import { Footer } from "@/components/Footer";
 
 export default function Clients() {
@@ -14,6 +15,7 @@ export default function Clients() {
         buttonText="Book a Free Call"
         buttonHref="#contact"
       />
+      <LetsTalkSection />
       <Footer />
     </div>
   );

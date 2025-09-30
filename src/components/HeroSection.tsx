@@ -25,7 +25,7 @@ export function HeroSection() {
           {/* Right Column - Description and CTA */}
           <div className="text-left">
             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              We have over <span className="font-bold text-gray-900">10 years of experience</span> consulting with nonprofits, faith-based organizations, and for-profit companies.
+              We are a <span className="font-bold text-gray-900">dedicated team</span>, passionate about partnering with nonprofits, faith-based organizations, and for-profit companies to achieve their goals.
             </p>
             
             <div className="flex items-center">

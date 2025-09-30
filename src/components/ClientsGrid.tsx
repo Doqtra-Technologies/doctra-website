@@ -3,7 +3,8 @@ import { ClientCard } from "./ClientCard";
 export function ClientsGrid() {
   const clients = [
     {
-      logo: "F",
+      logo: "/Project/fileTailored.png",
+      logoType: "image" as const,
       category: "SMALL TO MID-SIZED ENTERPRISES",
       title: "File Tailored",
       description: "Custom File Formatting – You're in Control! A comprehensive solution for Excel file management and formatting with advanced customization options.",
@@ -17,7 +18,8 @@ export function ClientsGrid() {
       ]
     },
     {
-      logo: "D",
+      logo: "/Project/Dailydine.png",
+      logoType: "image" as const,
       category: "SMALL TO MID-SIZED ENTERPRISES",
       title: "DailyDine",
       description: "DailyDine is a smart restaurant reservation platform that helps customers skip long waiting times by pre-booking tables and meals while giving restaurants powerful tools to manage rush hours, increase visibility, and optimize operations.",
@@ -55,6 +57,7 @@ export function ClientsGrid() {
               <ClientCard
                 key={index}
                 logo={client.logo}
+                logoType={client.logoType}
                 category={client.category}
                 title={client.title}
                 description={client.description}

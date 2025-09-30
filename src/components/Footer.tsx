@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="bg-gray-800 text-white py-12">
@@ -12,12 +14,11 @@ export function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4">Navigation</h4>
             <ul className="space-y-2">
-              <li><a href="/" className="text-gray-300 hover:text-white transition-colors">Home</a></li>
-              <li><a href="/about" className="text-gray-300 hover:text-white transition-colors">About</a></li>
-              <li><a href="/clients" className="text-gray-300 hover:text-white transition-colors">Clients</a></li>
-              <li><a href="/services" className="text-gray-300 hover:text-white transition-colors">Services</a></li>
-              <li><a href="/services" className="text-gray-300 hover:text-white transition-colors">Our Solutions</a></li>
-              <li><a href="/contact" className="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+              <li><Link href="/" className="text-gray-300 hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/clients" className="text-gray-300 hover:text-white transition-colors">Clients</Link></li>
+              <li><Link href="/services" className="text-gray-300 hover:text-white transition-colors">Services</Link></li>
+              <li><Link href="/contact" className="text-gray-300 hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
           <div>

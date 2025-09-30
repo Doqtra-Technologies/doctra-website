@@ -1,19 +1,28 @@
 interface ClientCardProps {
   logo: string;
+  logoType?: 'text' | 'image';
   category: string;
   title: string;
   description: string;
   features?: string[];
 }
 
-export function ClientCard({ logo, category, title, description, features }: ClientCardProps) {
+export function ClientCard({ logo, logoType = 'text', category, title, description, features }: ClientCardProps) {
   return (
     <div className="bg-gray-50 p-8 rounded-lg hover:shadow-lg transition-shadow">
       {/* Logo and Category */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-3">
           <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-teal-400 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg">{logo}</span>
+            {logoType === 'image' ? (
+              <img 
+                src={logo} 
+                alt={`${title} logo`}
+                className="w-8 h-8 object-contain"
+              />
+            ) : (
+              <span className="text-white font-bold text-lg">{logo}</span>
+            )}
           </div>
           <div>
             <div className="text-sm font-semibold text-gray-600 uppercase tracking-wide">{category}</div>

@@ -1,6 +1,8 @@
 import { ServicesHero } from "@/components/ServicesHero";
 import { DetailedServices } from "@/components/DetailedServices";
 import { CallToAction } from "@/components/CallToAction";
+import LetsTalkSection from "@/components/LetsTalkSection";
+import { Footer } from "@/components/Footer";
 
 export default function Services() {
   return (
@@ -13,6 +15,8 @@ export default function Services() {
         buttonText="Book a Free Call"
         buttonHref="#contact"
       />
+      <LetsTalkSection />
+      <Footer />
     </div>
   );
 }

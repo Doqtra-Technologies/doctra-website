@@ -2,16 +2,19 @@
 
 import { Button, Navbar, NavbarBrand, NavbarCollapse, NavbarLink, NavbarToggle } from "flowbite-react";
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function CustomNavbar() {
   const [logoError, setLogoError] = useState(false);
+  const pathname = usePathname();
 
   return (
     <div className="w-full bg-white shadow-lg border-b-2 border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo and Brand */}
-          <div className="flex items-center">
+          <Link href="/" className="flex items-center">
             {!logoError ? (
               <img 
                 src="/DOQTRA-logo.png" 
@@ -25,18 +28,56 @@ export function CustomNavbar() {
               </div>
             )}
             <span className="text-xl font-bold text-gray-900 uppercase">DOQTRA</span>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-gray-900 font-medium hover:text-blue-600 transition-colors uppercase">Home</a>
-            <a href="/about" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">About</a>
-            <a href="/clients" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">Clients</a>
-            <a href="/services" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">Services</a>
-            <a href="/services" className="text-gray-700 hover:text-blue-600 transition-colors uppercase">Our Solutions</a>
-            <a href="/contact" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg uppercase transition-colors">
+            <Link 
+              href="/" 
+              className={`transition-colors uppercase ${
+                pathname === "/" 
+                  ? "text-gray-900 font-medium" 
+                  : "text-gray-700 hover:text-blue-600"
+              }`}
+            >
+              Home
+            </Link>
+            <Link 
+              href="/about" 
+              className={`transition-colors uppercase ${
+                pathname === "/about" 
+                  ? "text-gray-900 font-medium" 
+                  : "text-gray-700 hover:text-blue-600"
+              }`}
+            >
+              About
+            </Link>
+            <Link 
+              href="/clients" 
+              className={`transition-colors uppercase ${
+                pathname === "/clients" 
+                  ? "text-gray-900 font-medium" 
+                  : "text-gray-700 hover:text-blue-600"
+              }`}
+            >
+              Clients
+            </Link>
+            <Link 
+              href="/services" 
+              className={`transition-colors uppercase ${
+                pathname === "/services" 
+                  ? "text-gray-900 font-medium" 
+                  : "text-gray-700 hover:text-blue-600"
+              }`}
+            >
+              Services
+            </Link>
+            <Link 
+              href="/contact" 
+              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg uppercase transition-colors"
+            >
               Contact Us
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}

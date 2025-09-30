@@ -2,6 +2,8 @@ import { AboutHero } from "@/components/AboutHero";
 import { CompanyValues } from "@/components/CompanyValues";
 import { LocationSection } from "@/components/LocationSection";
 import { CallToAction } from "@/components/CallToAction";
+import LetsTalkSection from "@/components/LetsTalkSection";
+import { Footer } from "@/components/Footer";
 
 export default function About() {
   return (
@@ -15,6 +17,8 @@ export default function About() {
         buttonText="Book a Free Call"
         buttonHref="#contact"
       />
+      <LetsTalkSection />
+      <Footer />
     </div>
   );
 }
