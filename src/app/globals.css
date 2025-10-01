@@ -11,14 +11,98 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* DOQTRA Brand Colors */
+  --doqtra-brown: #3C2415;        /* Primary brand color - dark brown */
+  --doqtra-beige: #F5F1E8;        /* Main background - light beige */
+  --doqtra-teal: #0D9488;         /* Primary accent - sophisticated teal */
+  --doqtra-teal-dark: #0F766E;    /* Teal hover state */
+  --doqtra-gold: #D97706;         /* Secondary accent - premium gold */
+  --doqtra-gold-dark: #B45309;    /* Gold hover state */
+  --doqtra-slate: #475569;        /* Secondary color - slate gray */
+  --doqtra-slate-light: #64748B;  /* Light slate for secondary text */
+  --doqtra-cta: #c2a68c;          /* CTA button color - warm beige */
+  --market-primary: #F5F5F0;
+  --market-secondary: #E6D8C3;
+
+
+  /* Semantic Color Variants */
+  --color-primary: var(--doqtra-brown);        /* Primary: dark brown */
+  --color-primary-hover: #2D1B0F;             /* Primary hover state */
+  --color-secondary: var(--doqtra-teal);       /* Secondary: teal */
+  --color-secondary-hover: var(--doqtra-teal-dark); /* Secondary hover state */
+  --color-accent: var(--doqtra-gold);          /* Accent: gold */
+  --color-accent-hover: var(--doqtra-gold-dark);    /* Accent hover state */
+  --color-neutral: var(--doqtra-slate);        /* Neutral: slate gray */
+  --color-neutral-light: var(--doqtra-slate-light); /* Light neutral */
+  --color-cta: var(--doqtra-cta);              /* CTA button color */
+  --color-market-primary: var(--doqtra-market-primary); /* Market page primary */
+  --color-market-secondary: var(--doqtra-market-secondary); /* Market page secondary */
+  
+  /* Text Colors */
+  --text-primary: #1F2937;        /* Very dark gray for body text */
+  --text-secondary: #6B7280;      /* Medium gray for secondary text */
+  --text-heading: var(--color-primary); /* Primary color for headings */
+  --text-primary-mang : black;
+  
+  /* Background Colors */
+  --background: var(--doqtra-beige);
+  --background-white: #ffffff;
+  --background-slate: var(--color-neutral);
+  
+  /* Interactive Elements */
+  --button-primary: var(--color-secondary);
+  --button-primary-hover: var(--color-secondary-hover);
+  --button-secondary: var(--color-primary);
+  --button-secondary-hover: var(--color-primary-hover);
+  --button-cta: var(--color-cta);
+  --button-cta-hover: #a68b6b;
+  
+  /* Legacy variables for compatibility */
+  --foreground: var(--text-primary);
   --font-clash: "Clash Display Variable", sans-serif;
 }
 
 @theme inline {
+  /* Background Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-white: var(--background-white);
+  --color-slate: var(--background-slate);
+  
+  /* Brand Colors */
+  --color-doqtra-brown: var(--doqtra-brown);
+  --color-doqtra-beige: var(--doqtra-beige);
+  --color-doqtra-teal: var(--doqtra-teal);
+  --color-doqtra-teal-dark: var(--doqtra-teal-dark);
+  --color-doqtra-gold: var(--doqtra-gold);
+  --color-doqtra-gold-dark: var(--doqtra-gold-dark);
+  --color-doqtra-slate: var(--doqtra-slate);
+  --color-doqtra-slate-light: var(--doqtra-slate-light);
+  
+  /* Semantic Color Variants */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-neutral: var(--color-neutral);
+  --color-neutral-light: var(--color-neutral-light);
+  
+  /* Text Colors */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-heading: var(--text-heading);
+  --color-text-primary-mang: var(--text-primary-mang);
+
+  
+  /* Button Colors */
+  --color-button-primary: var(--button-primary);
+  --color-button-primary-hover: var(--button-primary-hover);
+  --color-button-secondary: var(--button-secondary);
+  --color-button-secondary-hover: var(--button-secondary-hover);
+  
+  /* Typography */
   --font-sans: var(--font-inter);
   --font-mono: var(--font-inter);
   --font-display: var(--font-clash);
@@ -38,6 +122,104 @@ body {
   font-optical-sizing: auto;
   font-style: normal;
 }
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+  font-family: var(--font-clash), sans-serif;
+  font-weight: 100;
+  line-height: 1.2;
+}
+
+a
+{
+  color: var(--text-primary-mang);
+  text-decoration: none;
+  transition: color 0.5s;
+}
+
+p {
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+/* Button Styles */
+.btn-primary {
+  background-color: var(--color-secondary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-secondary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(60, 36, 21, 0.3);
+}
+
+/* Semantic Color Utility Classes */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-neutral { color: var(--color-neutral); }
+.text-neutral-light { color: var(--color-neutral-light); }
+.text-cta { color: var(--color-cta); }
+
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-neutral { background-color: var(--color-neutral); }
+.bg-cta { background-color: var(--color-cta); }
+.bg-market-primary { background-color: var(--color-market-primary); }
+.bg-market-secondary { background-color: var(--color-market-secondary); }
+
+.border-primary { border-color: var(--color-primary); }
+.border-secondary { border-color: var(--color-secondary); }
+.border-accent { border-color: var(--color-accent); }
+.border-neutral { border-color: var(--color-neutral); }
+.border-cta { border-color: var(--color-cta); }
+.border-market-primary { border-color: var(--color-market-primary); }
+.border-market-secondary { border-color: var(--color-market-secondary); }
+
+.hover\:text-primary:hover { color: var(--color-primary); }
+.hover\:text-secondary:hover { color: var(--color-secondary); }
+.hover\:text-accent:hover { color: var(--color-accent); }
+.hover\:text-cta:hover { color: var(--button-cta-hover); }
+
+.hover\:bg-primary:hover { background-color: var(--color-primary); }
+.hover\:bg-secondary:hover { background-color: var(--color-secondary); }
+.hover\:bg-accent:hover { background-color: var(--color-accent); }
+.hover\:bg-cta:hover { background-color: var(--button-cta-hover); }
 
 /* Consultation Modal Styles */
 .consultation-modal-overlay {
@@ -254,7 +436,7 @@ body.modal-open {
 
 .lets-talk-heading {
   font-size: 48px;
-  font-weight: bold;
+  font-weight: 200;
   margin-bottom: 16px;
 }
 
@@ -277,18 +459,19 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-weight: 200;
 }
 
 .lets-talk-step-number {
   font-size: 64px;
   font-weight: bold;
-  color: #3b82f6;
+  color: var(--color-secondary);
   line-height: 1;
 }
 
 .lets-talk-step-title {
   font-size: 20px;
-  font-weight: bold;
+  font-weight: 200;
   margin-top: 24px;
   margin-bottom: 12px;
   text-align: center;
@@ -317,7 +500,7 @@ body.modal-open {
   font-size: 16px;
   font-weight: bold;
   color: #ffffff;
-  background: linear-gradient(90deg, #3b82f6, #2dd4bf);
+  background: linear-gradient(180deg, #865839, #946952);
   border: none;
   border-radius: 12px;
   cursor: pointer;
@@ -326,8 +509,8 @@ body.modal-open {
 }
 
 .lets-talk-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(255, 148, 103, 0);
 }
 
 .lets-talk-icon {

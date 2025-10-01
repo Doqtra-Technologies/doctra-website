@@ -39,7 +39,7 @@ export function DetailedServices() {
   ];
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-doqtra-beige">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="space-y-20">
@@ -58,7 +58,7 @@ export function DetailedServices() {
                     
                     {/* Service Title Overlay */}
                     <div className="absolute bottom-6 left-6 right-6">
-                      <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
+                      <h3 className="text-2xl font-normal text-white mb-2">{service.title}</h3>
                       <div className="flex items-center">
                         <div className="flex-1 h-px bg-white/30 border-dashed border-t-2"></div>
                         <svg className="w-5 h-5 text-white ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -72,17 +72,17 @@ export function DetailedServices() {
                 {/* Content */}
                 <div className={`${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
                   <div className="max-w-lg">
-                    <h3 className="text-3xl font-bold text-gray-900 mb-6">{service.title}</h3>
-                    <p className="text-lg text-gray-600 mb-8 leading-relaxed">{service.description}</p>
+                    <h3 className="text-3xl font-medium text-primary mb-6">{service.title}</h3>
+                    <p className="text-lg text-neutral mb-8 leading-relaxed">{service.description}</p>
                     
                     {/* Features */}
                     <div className="space-y-4">
-                      <h4 className="text-lg font-semibold text-gray-800 mb-4">Key Features:</h4>
+                      <h4 className="text-lg font-normal text-primary mb-4">Key Features:</h4>
                       <ul className="space-y-3">
                         {service.features.map((feature, featureIndex) => (
                           <li key={featureIndex} className="flex items-center space-x-3">
-                            <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-teal-400 rounded-full flex-shrink-0"></div>
-                            <span className="text-gray-700">{feature}</span>
+                            <div className="w-2 h-2 bg-gradient-to-r from-secondary to-accent rounded-full flex-shrink-0"></div>
+                            <span className="text-neutral">{feature}</span>
                           </li>
                         ))}
                       </ul>
@@ -92,7 +92,7 @@ export function DetailedServices() {
                     <div className="mt-8">
                       <a 
                         href="#contact"
-                        className="bg-gradient-to-r from-blue-600 to-teal-500 text-white px-8 py-3 rounded-full font-semibold uppercase tracking-wide hover:from-blue-700 hover:to-teal-600 transition-all duration-300 flex items-center space-x-3 shadow-lg inline-flex"
+                        className="bg-cta text-white px-8 py-3 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 flex items-center space-x-3 shadow-lg inline-flex"
                       >
                         <span>Get Started</span>
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

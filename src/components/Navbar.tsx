@@ -21,7 +21,7 @@ export function CustomNavbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="w-full bg-white sticky top-0 z-50">
+    <nav className="w-full bg-doqtra-beige sticky top-0 z-50 shadow-sm border-b border-neutral/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo and Brand */}
@@ -41,18 +41,18 @@ export function CustomNavbar() {
                     }}
                   />
                   {/* Subtle glow effect on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-teal-500/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm -z-10"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-secondary/20 to-accent/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm -z-10"></div>
                 </div>
               ) : (
-                <div className="mr-4 h-16 w-16 bg-gradient-to-br from-blue-600 to-teal-500 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+                <div className="mr-4 h-16 w-16 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
                   <div className="w-9 h-9 bg-white rounded-lg transform rotate-45 shadow-inner"></div>
                 </div>
               )}
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-black uppercase leading-tight tracking-wide group-hover:text-blue-600 transition-colors duration-300">
+                <span className="text-2xl font-normal text-primary uppercase leading-tight tracking-wide group-hover:text-secondary transition-colors duration-300">
                   DOQTRA
                 </span>
-                <span className="text-xs text-gray-600 font-medium tracking-wider -mt-1">
+                <span className="text-xs text-neutral-light font-medium tracking-wider -mt-1">
                   DIGITAL SOLUTIONS
                 </span>
               </div>
@@ -65,8 +65,8 @@ export function CustomNavbar() {
               href="/about" 
               className={`text-sm font-medium uppercase tracking-wide transition-colors ${
                 pathname === "/about" 
-                  ? "text-black" 
-                  : "text-black hover:text-gray-600"
+                  ? "text-primary" 
+                  : "text-primary hover:text-secondary"
               }`}
             >
               About
@@ -76,8 +76,8 @@ export function CustomNavbar() {
               href="/clients" 
               className={`text-sm font-medium uppercase tracking-wide transition-colors ${
                 pathname === "/clients" 
-                  ? "text-black" 
-                  : "text-black hover:text-gray-600"
+                  ? "text-primary" 
+                  : "text-primary hover:text-secondary"
               }`}
             >
               Clients
@@ -87,8 +87,8 @@ export function CustomNavbar() {
               href="/services" 
               className={`text-sm font-medium uppercase tracking-wide transition-colors ${
                 pathname === "/services" 
-                  ? "text-black" 
-                  : "text-black hover:text-gray-600"
+                  ? "text-primary" 
+                  : "text-primary hover:text-secondary"
               }`}
             >
               Services
@@ -100,8 +100,8 @@ export function CustomNavbar() {
                 onClick={() => setIsMarketsOpen(!isMarketsOpen)}
                 className={`text-sm font-medium uppercase tracking-wide transition-colors flex items-center ${
                   pathname.startsWith("/markets") 
-                    ? "text-black" 
-                    : "text-black hover:text-gray-600"
+                    ? "text-primary" 
+                    : "text-primary hover:text-secondary"
                 }`}
               >
                 Markets
@@ -111,24 +111,24 @@ export function CustomNavbar() {
               </button>
               
               {isMarketsOpen && (
-                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-neutral/20 py-2 z-50">
                   <Link 
                     href="/markets/nonprofits" 
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                    className="block px-4 py-2 text-sm text-neutral hover:bg-doqtra-beige transition-colors"
                     onClick={() => setIsMarketsOpen(false)}
                   >
                     Nonprofits & Charities
                   </Link>
                   <Link 
                     href="/markets/faith-based" 
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                    className="block px-4 py-2 text-sm text-neutral hover:bg-doqtra-beige transition-colors"
                     onClick={() => setIsMarketsOpen(false)}
                   >
                     Faith-Based Organizations
                   </Link>
                   <Link 
                     href="/markets/enterprises" 
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                    className="block px-4 py-2 text-sm text-neutral hover:bg-doqtra-beige transition-colors"
                     onClick={() => setIsMarketsOpen(false)}
                   >
                     Small to Mid-Sized Enterprises
@@ -142,7 +142,7 @@ export function CustomNavbar() {
           <div className="hidden md:flex items-center">
             <Link 
               href="/contact" 
-              className="flex items-center text-sm font-medium uppercase tracking-wide text-black hover:text-gray-600 transition-colors"
+              className="flex items-center text-sm font-medium uppercase tracking-wide text-primary hover:text-secondary transition-colors"
             >
               <CalendarIcon />
               <span className="ml-2">Contact Us</span>
@@ -152,7 +152,7 @@ export function CustomNavbar() {
           {/* Mobile Menu Button */}
           <div className="md:hidden">
             <button 
-              className="text-black hover:text-gray-600 focus:outline-none"
+              className="text-primary hover:text-secondary focus:outline-none"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -164,49 +164,49 @@ export function CustomNavbar() {
         
         {/* Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-200 py-4">
+          <div className="md:hidden bg-white border-t border-neutral/20 py-4">
             <div className="space-y-2">
               <Link 
                 href="/about" 
-                className="block px-4 py-2 text-black hover:bg-gray-100 transition-colors uppercase text-sm font-medium"
+                className="block px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 About
               </Link>
               <Link 
                 href="/clients" 
-                className="block px-4 py-2 text-black hover:bg-gray-100 transition-colors uppercase text-sm font-medium"
+                className="block px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Clients
               </Link>
               <Link 
                 href="/services" 
-                className="block px-4 py-2 text-black hover:bg-gray-100 transition-colors uppercase text-sm font-medium"
+                className="block px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Services
               </Link>
               <div className="px-4 py-2">
-                <div className="text-black uppercase font-medium mb-2 text-sm">Markets</div>
+                <div className="text-primary uppercase font-medium mb-2 text-sm">Markets</div>
                 <div className="ml-4 space-y-1">
                   <Link 
                     href="/markets/nonprofits" 
-                    className="block py-1 text-sm text-gray-600 hover:text-black transition-colors"
+                    className="block py-1 text-sm text-neutral-light hover:text-primary transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Nonprofits & Charities
                   </Link>
                   <Link 
                     href="/markets/faith-based" 
-                    className="block py-1 text-sm text-gray-600 hover:text-black transition-colors"
+                    className="block py-1 text-sm text-neutral-light hover:text-primary transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Faith-Based Organizations
                   </Link>
                   <Link 
                     href="/markets/enterprises" 
-                    className="block py-1 text-sm text-gray-600 hover:text-black transition-colors"
+                    className="block py-1 text-sm text-neutral-light hover:text-primary transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Small to Mid-Sized Enterprises
@@ -215,7 +215,7 @@ export function CustomNavbar() {
               </div>
               <Link 
                 href="/contact" 
-                className="flex items-center px-4 py-2 text-black hover:bg-gray-100 transition-colors uppercase text-sm font-medium"
+                className="flex items-center px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <CalendarIcon />

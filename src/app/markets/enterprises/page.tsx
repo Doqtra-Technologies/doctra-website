@@ -34,19 +34,19 @@ export default function EnterprisesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-doqtra-beige">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-teal-500 text-white py-20">
+      <section className="bg-gradient-to-r from-market-primary to-market-secondary text-white py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl">
-            <h1 className="text-5xl font-bold mb-6">Small to Mid-Sized Enterprises</h1>
+            <h1 className="text-5xl font-medium mb-6">Small to Mid-Sized Enterprises</h1>
             <p className="text-xl leading-relaxed mb-8">
               Helping growing businesses scale efficiently with custom technology solutions, process automation, 
               and digital transformation strategies that drive growth and competitive advantage.
             </p>
             <button 
               onClick={openModal}
-              className="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold uppercase tracking-wide hover:bg-gray-100 transition-all duration-300 shadow-lg"
+              className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 shadow-lg"
             >
               Get Free Consultation
             </button>
@@ -55,13 +55,13 @@ export default function EnterprisesPage() {
       </section>
 
       {/* Problem Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl font-medium text-doqtra-brown mb-6">
               Growth Challenges for SMEs
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-lg text-doqtra-slate leading-relaxed">
               Small to mid-sized enterprises face unique challenges as they scale. From managing increasing complexity 
               to maintaining efficiency, the right technology solutions can make the difference between growth and stagnation.
             </p>
@@ -73,8 +73,8 @@ export default function EnterprisesPage() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Solutions</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            <h2 className="text-3xl font-medium text-doqtra-brown mb-6">Our Solutions</h2>
+            <p className="text-lg text-doqtra-slate max-w-3xl mx-auto">
               We provide comprehensive technology solutions designed to help SMEs scale efficiently, 
               improve operations, and gain competitive advantages in their markets.
             </p>
@@ -83,18 +83,18 @@ export default function EnterprisesPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {solutions.map((solution, index) => (
               <div key={index} className="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">{solution.title}</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">{solution.description}</p>
+                <h3 className="text-2xl font-normal text-doqtra-brown mb-4">{solution.title}</h3>
+                <p className="text-doqtra-slate mb-6 leading-relaxed">{solution.description}</p>
                 
                 <div className="space-y-3">
-                  <h4 className="font-semibold text-gray-800">Key Features:</h4>
+                  <h4 className="font-normal text-doqtra-brown">Key Features:</h4>
                   <ul className="space-y-2">
                     {solution.features.map((feature, featureIndex) => (
                       <li key={featureIndex} className="flex items-start space-x-2">
-                        <svg className="w-4 h-4 text-blue-600 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-4 h-4 text-doqtra-teal mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
-                        <span className="text-sm text-gray-600">{feature}</span>
+                        <span className="text-sm text-doqtra-slate">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -108,15 +108,15 @@ export default function EnterprisesPage() {
       {/* CTA Section */}
       <section className="py-20">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl font-medium text-doqtra-brown mb-6">
             Ready to Scale Your Business?
           </h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg text-doqtra-slate mb-8 max-w-2xl mx-auto">
             Let's discuss how our technology solutions can help your enterprise grow efficiently and competitively.
           </p>
           <button 
             onClick={openModal}
-            className="bg-gradient-to-r from-blue-600 to-teal-500 text-white px-8 py-4 rounded-full font-semibold uppercase tracking-wide hover:from-blue-700 hover:to-teal-600 transition-all duration-300 shadow-lg"
+            className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 shadow-lg"
           >
             Get Started Today
           </button>

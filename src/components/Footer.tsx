@@ -75,7 +75,7 @@ export function Footer() {
       transform: 'translateX(-50%)',
       width: '60px',
       height: '1px',
-      background: 'linear-gradient(90deg, transparent 0%, #3b82f6 50%, transparent 100%)',
+      background: '#a6a2a2ff',
     },
     container: {
       maxWidth: '1200px',
@@ -121,13 +121,13 @@ export function Footer() {
     },
     columnTitle: {
       fontSize: '1.125rem',
-      fontWeight: 'bold',
+      fontWeight: '200',
       color: '#000000',
       marginBottom: '1rem',
     },
     columnTitleLarge: {
       fontSize: '1.5rem',
-      fontWeight: 'bold',
+      fontWeight: '200',
       color: '#000000',
       marginBottom: '1rem',
     },
