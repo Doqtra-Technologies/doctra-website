@@ -1,39 +1,116 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback, useRef, useEffect, memo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-// Calendar Icon Component
-const CalendarIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+// Memoized Calendar Icon Component
+const CalendarIcon = memo(() => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
     <line x1="16" y1="2" x2="16" y2="6"/>
     <line x1="8" y1="2" x2="8" y2="6"/>
     <line x1="3" y1="10" x2="21" y2="10"/>
   </svg>
-);
+));
 
-export function CustomNavbar() {
+CalendarIcon.displayName = "CalendarIcon";
+
+// Memoized Chevron Down Icon Component
+const ChevronDownIcon = memo(() => (
+  <svg className="ml-1 h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+  </svg>
+));
+
+ChevronDownIcon.displayName = "ChevronDownIcon";
+
+// Memoized Hamburger Icon Component
+const HamburgerIcon = memo(() => (
+  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+  </svg>
+));
+
+HamburgerIcon.displayName = "HamburgerIcon";
+
+export const CustomNavbar = memo(() => {
   const [isMarketsOpen, setIsMarketsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
   const pathname = usePathname();
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  // Memoized callbacks for better performance
+  const toggleMarketsDropdown = useCallback(() => {
+    setIsMarketsOpen(prev => !prev);
+  }, []);
+
+  const closeMarketsDropdown = useCallback(() => {
+    setIsMarketsOpen(false);
+  }, []);
+
+  const toggleMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen(prev => !prev);
+  }, []);
+
+  const closeMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen(false);
+  }, []);
+
+  const handleLogoError = useCallback(() => {
+    setLogoError(true);
+  }, []);
+
+  // Click outside handler for dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsMarketsOpen(false);
+      }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  // Keyboard navigation support
+  const handleKeyDown = useCallback((event: React.KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      setIsMarketsOpen(false);
+      setIsMobileMenuOpen(false);
+    }
+  }, []);
 
   return (
-    <nav className="w-full bg-doqtra-beige sticky top-0 z-50 shadow-sm border-b border-neutral/20">
+    <nav 
+      className="w-full bg-doqtra-beige sticky top-0 z-50 shadow-sm border-b border-neutral/20"
+      role="navigation"
+      aria-label="Main navigation"
+      onKeyDown={handleKeyDown}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo and Brand */}
-          <Link href="/" className="flex items-center group">
+          <Link href="/" className="flex items-center group" aria-label="Doqtra Home">
             <div className="flex items-center">
               {!logoError ? (
                 <div className="relative">
-                  <img 
+                  <Image 
                     src="/DOQTRA-bgremove.svg" 
+                    alt="Doqtra Logo"
+                    width={64}
+                    height={64}
                     className="mr-4 h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105" 
-                    alt="Doqtra Logo" 
-                    onError={() => setLogoError(true)}
+                    onError={handleLogoError}
+                    priority
                     style={{ 
                       maxHeight: '64px', 
                       minHeight: '48px',
@@ -95,41 +172,55 @@ export function CustomNavbar() {
             </Link>
             
             {/* Markets Dropdown */}
-            <div className="relative">
+            <div className="relative" ref={dropdownRef}>
               <button
-                onClick={() => setIsMarketsOpen(!isMarketsOpen)}
+                onClick={toggleMarketsDropdown}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleMarketsDropdown();
+                  }
+                }}
                 className={`text-sm font-medium uppercase tracking-wide transition-colors flex items-center ${
                   pathname.startsWith("/markets") 
                     ? "text-primary" 
                     : "text-primary hover:text-secondary"
                 }`}
+                aria-expanded={isMarketsOpen}
+                aria-haspopup="true"
+                aria-label="Markets menu"
               >
                 Markets
-                <svg className="ml-1 h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
+                <ChevronDownIcon />
               </button>
               
               {isMarketsOpen && (
-                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-neutral/20 py-2 z-50">
+                <div 
+                  className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-neutral/20 py-2 z-50"
+                  role="menu"
+                  aria-label="Markets submenu"
+                >
                   <Link 
                     href="/markets/nonprofits" 
                     className="block px-4 py-2 text-sm text-neutral hover:bg-doqtra-beige transition-colors"
-                    onClick={() => setIsMarketsOpen(false)}
+                    onClick={closeMarketsDropdown}
+                    role="menuitem"
                   >
                     Nonprofits & Charities
                   </Link>
                   <Link 
                     href="/markets/faith-based" 
                     className="block px-4 py-2 text-sm text-neutral hover:bg-doqtra-beige transition-colors"
-                    onClick={() => setIsMarketsOpen(false)}
+                    onClick={closeMarketsDropdown}
+                    role="menuitem"
                   >
                     Faith-Based Organizations
                   </Link>
                   <Link 
                     href="/markets/enterprises" 
                     className="block px-4 py-2 text-sm text-neutral hover:bg-doqtra-beige transition-colors"
-                    onClick={() => setIsMarketsOpen(false)}
+                    onClick={closeMarketsDropdown}
+                    role="menuitem"
                   >
                     Small to Mid-Sized Enterprises
                   </Link>
@@ -142,7 +233,7 @@ export function CustomNavbar() {
           <div className="hidden md:flex items-center">
             <Link 
               href="/contact" 
-              className="flex items-center text-sm font-medium uppercase tracking-wide text-primary hover:text-secondary transition-colors"
+              className="flex items-center bg-cta text-white px-4 py-2 rounded-full text-sm font-medium uppercase tracking-wide hover:bg-cta/90 transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               <CalendarIcon />
               <span className="ml-2">Contact Us</span>
@@ -153,37 +244,47 @@ export function CustomNavbar() {
           <div className="md:hidden">
             <button 
               className="text-primary hover:text-secondary focus:outline-none"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={toggleMobileMenu}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label="Toggle mobile menu"
             >
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+              <HamburgerIcon />
             </button>
           </div>
         </div>
         
         {/* Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-neutral/20 py-4">
+          <div 
+            id="mobile-menu"
+            ref={mobileMenuRef}
+            className="md:hidden bg-white border-t border-neutral/20 py-4"
+            role="menu"
+            aria-label="Mobile navigation menu"
+          >
             <div className="space-y-2">
               <Link 
                 href="/about" 
                 className="block px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
+                role="menuitem"
               >
                 About
               </Link>
               <Link 
                 href="/clients" 
                 className="block px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
+                role="menuitem"
               >
                 Clients
               </Link>
               <Link 
                 href="/services" 
                 className="block px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
+                role="menuitem"
               >
                 Services
               </Link>
@@ -193,21 +294,24 @@ export function CustomNavbar() {
                   <Link 
                     href="/markets/nonprofits" 
                     className="block py-1 text-sm text-neutral-light hover:text-primary transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
+                    role="menuitem"
                   >
                     Nonprofits & Charities
                   </Link>
                   <Link 
                     href="/markets/faith-based" 
                     className="block py-1 text-sm text-neutral-light hover:text-primary transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
+                    role="menuitem"
                   >
                     Faith-Based Organizations
                   </Link>
                   <Link 
                     href="/markets/enterprises" 
                     className="block py-1 text-sm text-neutral-light hover:text-primary transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
+                    role="menuitem"
                   >
                     Small to Mid-Sized Enterprises
                   </Link>
@@ -215,8 +319,9 @@ export function CustomNavbar() {
               </div>
               <Link 
                 href="/contact" 
-                className="flex items-center px-4 py-2 text-primary hover:bg-doqtra-beige transition-colors uppercase text-sm font-medium"
-                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center bg-cta text-white px-4 py-2 rounded-full mx-4 my-2 hover:bg-cta/90 transition-all duration-300 uppercase text-sm font-medium shadow-lg"
+                onClick={closeMobileMenu}
+                role="menuitem"
               >
                 <CalendarIcon />
                 <span className="ml-2">Contact Us</span>
@@ -227,4 +332,6 @@ export function CustomNavbar() {
       </div>
     </nav>
   );
-}
+});
+
+CustomNavbar.displayName = "CustomNavbar";

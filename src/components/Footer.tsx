@@ -3,15 +3,17 @@
 import React, { useEffect } from 'react';
 
 // Helper Components for Social Media Icons
-const FacebookIcon: React.FC = () => (
+const InstagramIcon: React.FC = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
   </svg>
 );
 
-const TwitterIcon: React.FC = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+const XIcon: React.FC = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
   </svg>
 );
 
@@ -25,7 +27,7 @@ const LinkedInIcon: React.FC = () => (
 
 export function Footer() {
   useEffect(() => {
-    // Inject responsive styles
+    // Inject responsive styles for better mobile experience
     const style = document.createElement('style');
     style.textContent = `
       @media (max-width: 768px) {
@@ -40,6 +42,32 @@ export function Footer() {
         }
         .footer-logo-section {
           text-align: center !important;
+        }
+        .footer-social-container {
+          justify-content: center !important;
+          margin-top: 1.5rem !important;
+        }
+        .footer-column {
+          text-align: center !important;
+          margin-bottom: 2rem !important;
+        }
+        .footer-link-list {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          gap: 0.75rem !important;
+        }
+      }
+      @media (max-width: 480px) {
+        .footer-container {
+          padding: 2rem 1rem !important;
+        }
+        .footer-main-section {
+          gap: 1.5rem !important;
+        }
+        .footer-social-link {
+          width: 36px !important;
+          height: 36px !important;
         }
       }
     `;
@@ -80,6 +108,7 @@ export function Footer() {
     container: {
       maxWidth: '1200px',
       margin: '0 auto',
+      padding: '0 1rem',
     },
     topSection: {
       marginBottom: '2rem',
@@ -190,10 +219,10 @@ export function Footer() {
       <div style={styles.topDivider}></div>
       <div style={styles.decorativeLine}></div>
       
-      <div style={styles.container}>
+      <div style={styles.container} className="footer-container">
         {/* Top Section */}
         <div style={styles.topSection}>
-          <div style={styles.logoSection}>
+          <div style={styles.logoSection} className="footer-logo-section">
             <div style={styles.logo}>DOQTRA</div>
             <p style={styles.tagline}>
               Transforming Your Digital Presence with Expert Tech Solutions.
@@ -203,9 +232,9 @@ export function Footer() {
         </div>
 
         {/* Main Columns Section */}
-        <div style={styles.mainSection} className="footer-grid">
+        <div style={styles.mainSection} className="footer-grid footer-main-section">
           {/* Column 1: Let's Talk */}
-          <div style={styles.column}>
+          <div style={styles.column} className="footer-column">
             <h2 style={styles.columnTitleLarge}>Let's Talk</h2>
             <p style={styles.columnText}>
               Book a free strategy call to start solving your organization's strategy, marketing & operation issues.
@@ -213,9 +242,9 @@ export function Footer() {
           </div>
 
           {/* Column 2: Navigation */}
-          <div style={styles.column}>
+          <div style={styles.column} className="footer-column">
             <h3 style={styles.columnTitle}>Navigation</h3>
-            <ul style={styles.linkList}>
+            <ul style={styles.linkList} className="footer-link-list">
               <li style={styles.linkItem}>
                 <a href="/about" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
                   About
@@ -245,9 +274,9 @@ export function Footer() {
           </div>
 
           {/* Column 3: Markets */}
-          <div style={styles.column}>
+          <div style={styles.column} className="footer-column">
             <h3 style={styles.columnTitle}>Markets</h3>
-            <ul style={styles.linkList}>
+            <ul style={styles.linkList} className="footer-link-list">
               <li style={styles.linkItem}>
                 <a href="/markets/nonprofits" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
                   Nonprofits & Charities
@@ -267,9 +296,9 @@ export function Footer() {
           </div>
 
           {/* Column 4: Services */}
-          <div style={styles.column}>
+          <div style={styles.column} className="footer-column">
             <h3 style={styles.columnTitle}>Services</h3>
-            <ul style={styles.linkList}>
+            <ul style={styles.linkList} className="footer-link-list">
               <li style={styles.linkItem}>
                 <a href="/services#automated-workflows" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
                   Automated Workflows
@@ -294,30 +323,33 @@ export function Footer() {
           </div>
 
           {/* Column 5: Social Media */}
-          <div style={styles.column}>
+          <div style={styles.column} className="footer-column">
             <h3 style={styles.columnTitle}>Follow Us</h3>
-            <div style={styles.socialContainer}>
+            <div style={styles.socialContainer} className="footer-social-container">
               <a 
-                href="https://facebook.com/doqtra" 
+                href="https://instagram.com/doqtra" 
                 style={styles.socialLink}
-                onMouseEnter={(e) => e.currentTarget.style.color = '#3b82f6'}
+                className="footer-social-link"
+                onMouseEnter={(e) => e.currentTarget.style.color = '#E4405F'}
                 onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
-                aria-label="Follow us on Facebook"
+                aria-label="Follow us on Instagram"
               >
-                <FacebookIcon />
+                <InstagramIcon />
               </a>
               <a 
-                href="https://twitter.com/doqtra" 
+                href="https://x.com/doqtra" 
                 style={styles.socialLink}
-                onMouseEnter={(e) => e.currentTarget.style.color = '#3b82f6'}
+                className="footer-social-link"
+                onMouseEnter={(e) => e.currentTarget.style.color = '#000000'}
                 onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
-                aria-label="Follow us on Twitter"
+                aria-label="Follow us on X"
               >
-                <TwitterIcon />
+                <XIcon />
               </a>
               <a 
                 href="https://linkedin.com/company/doqtra" 
                 style={styles.socialLink}
+                className="footer-social-link"
                 onMouseEnter={(e) => e.currentTarget.style.color = '#3b82f6'}
                 onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
                 aria-label="Follow us on LinkedIn"
