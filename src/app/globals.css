@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
+@font-face {
+    font-family: "Clash Display Variable";
+    src: url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.eot");
+    src: url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.svg#Clash Display Variable")format("svg");
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --font-clash: "Clash Display Variable", sans-serif;
 }
 
 @theme inline {
@@ -10,6 +21,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-inter);
+  --font-display: var(--font-clash);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,4 +37,319 @@ body {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
+}
+
+/* Consultation Modal Styles */
+.consultation-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.consultation-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.consultation-modal-content {
+  position: relative;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  max-width: 56rem;
+  width: 100%;
+  margin: 0 1rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.consultation-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #6b7280;
+  z-index: 10;
+  transition: color 0.2s;
+}
+
+.consultation-modal-close:hover {
+  color: #374151;
+}
+
+.consultation-modal-header {
+  padding: 2rem;
+}
+
+.consultation-modal-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.consultation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.consultation-form-row {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .consultation-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.consultation-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.consultation-form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.consultation-form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.consultation-form-input:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: #3b82f6;
+  border-color: transparent;
+}
+
+.consultation-form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+.consultation-form-select:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: #3b82f6;
+  border-color: transparent;
+}
+
+.consultation-form-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  resize: vertical;
+  transition: all 0.2s;
+}
+
+.consultation-form-textarea:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: #3b82f6;
+  border-color: transparent;
+}
+
+.consultation-checkbox-container {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .consultation-checkbox-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.consultation-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.consultation-checkbox-input {
+  width: 1rem;
+  height: 1rem;
+  color: #2563eb;
+  border-color: #d1d5db;
+  border-radius: 0.25rem;
+  transition: all 0.2s;
+}
+
+.consultation-checkbox-input:focus {
+  ring: 2px;
+  ring-color: #3b82f6;
+}
+
+.consultation-checkbox-text {
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.consultation-submit-container {
+  text-align: center;
+  padding-top: 1rem;
+}
+
+.consultation-submit-button {
+  background: linear-gradient(to right, #3b82f6, #14b8a6);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: none;
+  cursor: pointer;
+}
+
+.consultation-submit-button:hover {
+  background: linear-gradient(to right, #2563eb, #0d9488);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Body scroll lock when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Let's Talk Section Styles */
+.lets-talk-section {
+  background-color: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.lets-talk-heading {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.lets-talk-subheading {
+  font-size: 18px;
+  color: #6c757d;
+  margin-bottom: 80px;
+}
+
+.lets-talk-process-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.lets-talk-step {
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lets-talk-step-number {
+  font-size: 64px;
+  font-weight: bold;
+  color: #3b82f6;
+  line-height: 1;
+}
+
+.lets-talk-step-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.lets-talk-step-description {
+  font-size: 15px;
+  color: #6c757d;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.lets-talk-dots {
+  font-size: 24px;
+  color: #d1d5db;
+  letter-spacing: 8px;
+  align-self: flex-start;
+  margin-top: 25px;
+}
+
+.lets-talk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 36px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(90deg, #3b82f6, #2dd4bf);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.lets-talk-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+.lets-talk-icon {
+  margin-right: 12px;
+}
+
+/* Responsive adjustments for Let's Talk section */
+@media (max-width: 768px) {
+  .lets-talk-process-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .lets-talk-dots {
+    display: none;
+  }
+  
+  .lets-talk-heading {
+    font-size: 36px;
+  }
+  
+  .lets-talk-section {
+    padding: 60px 20px;
+  }
 }

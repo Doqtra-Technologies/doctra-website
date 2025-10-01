@@ -1,80 +1,5 @@
 import React from 'react';
 
-// For type safety with inline styles
-const styles: { [key: string]: React.CSSProperties } = {
-  section: {
-    backgroundColor: '#ffffff',
-    padding: '80px 20px',
-    textAlign: 'center',
-    fontFamily: 'Arial, sans-serif',
-    color: '#333',
-  },
-  heading: {
-    fontSize: '48px',
-    fontWeight: 'bold',
-    marginBottom: '16px',
-  },
-  subheading: {
-    fontSize: '18px',
-    color: '#6c757d',
-    marginBottom: '80px',
-  },
-  processContainer: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: '40px',
-    marginBottom: '80px',
-  },
-  step: {
-    maxWidth: '280px',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  stepNumber: {
-    fontSize: '64px',
-    fontWeight: 'bold',
-    color: '#3b82f6', // A shade of blue
-    lineHeight: 1,
-  },
-  stepTitle: {
-    fontSize: '22px',
-    fontWeight: 'bold',
-    marginTop: '24px',
-    marginBottom: '12px',
-  },
-  stepDescription: {
-    fontSize: '16px',
-    color: '#6c757d',
-    lineHeight: 1.6,
-  },
-  dots: {
-    fontSize: '24px',
-    color: '#d1d5db',
-    letterSpacing: '8px',
-    alignSelf: 'flex-start',
-    marginTop: '25px',
-  },
-  button: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '18px 36px',
-    fontSize: '16px',
-    fontWeight: 'bold',
-    color: '#ffffff',
-    background: 'linear-gradient(90deg, #3b82f6, #2dd4bf)',
-    border: 'none',
-    borderRadius: '12px',
-    cursor: 'pointer',
-    textTransform: 'uppercase',
-  },
-  icon: {
-    marginRight: '12px',
-  },
-};
-
 // A simple Calendar Icon SVG component
 const CalendarIcon = () => (
   <svg
@@ -87,7 +12,7 @@ const CalendarIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    style={styles.icon}
+    className="lets-talk-icon"
   >
     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
     <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -100,45 +25,45 @@ const LetsTalkSection: React.FC = () => {
   const steps = [
     {
       number: '1',
-      title: 'Book a time to call',
+      title: 'Schedule Your Free Discovery Call',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius enim in eros.',
+        'This is where our partnership begins. Book a complimentary call with us to discuss your vision, goals, and the challenges you\'re facing. We want to understand your business inside and out.',
     },
     {
       number: '2',
-      title: 'We create a plan',
+      title: 'Receive a Custom Strategy & Proposal',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius enim in eros.',
+        'Based on our call, our expert team will develop a tailored strategy and a transparent, detailed proposal. This plan will outline the project scope, deliverables, timeline, and a clear path to success.',
     },
     {
       number: '3',
-      title: 'You get results',
+      title: 'We Build & Deliver Your Solution',
       description:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse varius enim in eros.',
+        'Once you approve the plan, our developers and designers get to work. We build your project with precision, provide regular updates, and deliver a final product that drives growth and achieves your goals.',
     },
   ];
 
   return (
-    <section style={styles.section}>
-      <h2 style={styles.heading}>Let's Talk</h2>
-      <p style={styles.subheading}>
-        Start solving organization's strategy, marketing & operation issues
+    <section className="lets-talk-section">
+      <h2 className="lets-talk-heading">Let's Talk</h2>
+      <p className="lets-talk-subheading">
+        Ready to transform your digital presence? Here's how we get started.
       </p>
       
-      <div style={styles.processContainer}>
+      <div className="lets-talk-process-container">
         {steps.map((step, index) => (
           <React.Fragment key={step.number}>
-            <div style={styles.step}>
-              <div style={styles.stepNumber}>{step.number}</div>
-              <h3 style={styles.stepTitle}>{step.title}</h3>
-              <p style={styles.stepDescription}>{step.description}</p>
+            <div className="lets-talk-step">
+              <div className="lets-talk-step-number">{step.number}</div>
+              <h3 className="lets-talk-step-title">{step.title}</h3>
+              <p className="lets-talk-step-description">{step.description}</p>
             </div>
-            {index < steps.length - 1 && <span style={styles.dots}>...</span>}
+            {index < steps.length - 1 && <span className="lets-talk-dots">...</span>}
           </React.Fragment>
         ))}
       </div>
       
-      <button style={styles.button}>
+      <button className="lets-talk-button">
         <CalendarIcon />
         BOOK A FREE CALL NOW
       </button>
