@@ -1,14 +1,9 @@
 "use client";
 
 import { Footer } from "@/components/Footer";
-import ConsultationModal from "@/components/ConsultationModal";
-import { useState } from "react";
+import { openCalendlyPopup } from '@/utils/calendly';
 
 export default function NonprofitsPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
 
   const solutions = [
     {
@@ -45,7 +40,7 @@ export default function NonprofitsPage() {
               streamline operations, and help them serve their communities more effectively.
             </p>
             <button 
-              onClick={openModal}
+              onClick={openCalendlyPopup}
               className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 shadow-lg"
             >
               Get Free Consultation
@@ -62,7 +57,7 @@ export default function NonprofitsPage() {
               Challenges Facing Nonprofits Today
             </h2>
             <p className="text-lg text-doqtra-slate leading-relaxed">
-              Nonprofit organizations face unique challenges in today's digital landscape. From managing donor relationships 
+              Nonprofit organizations face unique challenges in today&apos;s digital landscape. From managing donor relationships 
               to coordinating volunteers and tracking impact, the need for efficient technology solutions has never been greater.
             </p>
           </div>
@@ -112,10 +107,10 @@ export default function NonprofitsPage() {
             Ready to Transform Your Nonprofit?
           </h2>
           <p className="text-lg text-doqtra-slate mb-8 max-w-2xl mx-auto">
-            Let's discuss how our technology solutions can help your organization achieve its mission more effectively.
+            Let&apos;s discuss how our technology solutions can help your organization achieve its mission more effectively.
           </p>
           <button 
-            onClick={openModal}
+            onClick={openCalendlyPopup}
             className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 shadow-lg"
           >
             Get Started Today
@@ -124,9 +119,6 @@ export default function NonprofitsPage() {
       </section>
 
       <Footer />
-      
-      {/* Consultation Modal */}
-      <ConsultationModal isOpen={isModalOpen} onClose={closeModal} />
     </div>
   );
 }

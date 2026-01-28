@@ -30,7 +30,7 @@ const LetsTalkSection: React.FC = () => {
       number: '1',
       title: 'Schedule Your Free Discovery Call',
       description:
-        'This is where our partnership begins. Book a complimentary call with us to discuss your vision, goals, and the challenges you\'re facing. We want to understand your business inside and out.',
+        'This is where our partnership begins. Book a complimentary call with us to discuss your vision, goals, and the challenges you&apos;re facing. We want to understand your business inside and out.',
     },
     {
       number: '2',
@@ -48,9 +48,9 @@ const LetsTalkSection: React.FC = () => {
 
   return (
     <section className="lets-talk-section">
-      <h2 className="lets-talk-heading">Let's Talk</h2>
+      <h2 className="lets-talk-heading">Let&apos;s Talk</h2>
       <p className="lets-talk-subheading">
-        Ready to transform your digital presence? Here's how we get started.
+        Ready to transform your digital presence? Here&apos;s how we get started.
       </p>
       
       <div className="lets-talk-process-container">

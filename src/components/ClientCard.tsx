@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 interface ClientCardProps {
   logo: string;
   logoType?: 'text' | 'image';
@@ -15,10 +17,12 @@ export function ClientCard({ logo, logoType = 'text', category, title, descripti
         <div className="flex items-center space-x-3">
           <div className="w-12 h-12 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center">
             {logoType === 'image' ? (
-              <img 
+              <Image
                 src={logo} 
                 alt={`${title} logo`}
-                className="w-8 h-8 object-contain"
+                width={32}
+                height={32}
+                className="object-contain"
               />
             ) : (
               <span className="text-white font-normal text-lg">{logo}</span>

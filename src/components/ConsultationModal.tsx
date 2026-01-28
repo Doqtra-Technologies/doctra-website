@@ -100,7 +100,7 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, onClose }
             Request Your Free Consultation
           </h2>
           <p className="consultation-modal-subtitle">
-            Let's discuss how we can transform your business with intelligent automation and cutting-edge technology
+            Let&apos;s discuss how we can transform your business with intelligent automation and cutting-edge technology
           </p>
 
           <form onSubmit={handleSubmit} className="consultation-form">

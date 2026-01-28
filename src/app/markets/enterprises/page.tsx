@@ -1,14 +1,9 @@
 "use client";
 
 import { Footer } from "@/components/Footer";
-import ConsultationModal from "@/components/ConsultationModal";
-import { useState } from "react";
+import { openCalendlyPopup } from '@/utils/calendly';
 
 export default function EnterprisesPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
 
   const solutions = [
     {
@@ -45,7 +40,7 @@ export default function EnterprisesPage() {
               and digital transformation strategies that drive growth and competitive advantage.
             </p>
             <button 
-              onClick={openModal}
+              onClick={openCalendlyPopup}
               className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 shadow-lg"
             >
               Get Free Consultation
@@ -112,10 +107,10 @@ export default function EnterprisesPage() {
             Ready to Scale Your Business?
           </h2>
           <p className="text-lg text-doqtra-slate mb-8 max-w-2xl mx-auto">
-            Let's discuss how our technology solutions can help your enterprise grow efficiently and competitively.
+            Let&apos;s discuss how our technology solutions can help your enterprise grow efficiently and competitively.
           </p>
           <button 
-            onClick={openModal}
+            onClick={openCalendlyPopup}
             className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 shadow-lg"
           >
             Get Started Today
@@ -124,9 +119,6 @@ export default function EnterprisesPage() {
       </section>
 
       <Footer />
-      
-      {/* Consultation Modal */}
-      <ConsultationModal isOpen={isModalOpen} onClose={closeModal} />
     </div>
   );
 }

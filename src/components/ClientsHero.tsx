@@ -7,7 +7,7 @@ export function ClientsHero() {
             Our Cases
           </h1>
           <p className="text-xl text-neutral leading-relaxed">
-            Discover how we've helped organizations transform their digital presence and achieve their goals.
+            Discover how we&apos;ve helped organizations transform their digital presence and achieve their goals.
           </p>
         </div>
       </div>

@@ -235,9 +235,9 @@ export function Footer() {
         <div style={styles.mainSection} className="footer-grid footer-main-section">
           {/* Column 1: Let's Talk */}
           <div style={styles.column} className="footer-column">
-            <h2 style={styles.columnTitleLarge}>Let's Talk</h2>
+            <h2 style={styles.columnTitleLarge}>Let&apos;s Talk</h2>
             <p style={styles.columnText}>
-              Book a free strategy call to start solving your organization's strategy, marketing & operation issues.
+              Book a free strategy call to start solving your organization&apos;s strategy, marketing & operation issues.
             </p>
           </div>
 
