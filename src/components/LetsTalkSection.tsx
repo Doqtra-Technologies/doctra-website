@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { openCalendlyPopup } from '@/utils/calendly';
 
 // A simple Calendar Icon SVG component
 const CalendarIcon = () => (
@@ -63,7 +66,11 @@ const LetsTalkSection: React.FC = () => {
         ))}
       </div>
       
-      <button className="lets-talk-button">
+      <button 
+        onClick={openCalendlyPopup}
+        className="lets-talk-button"
+        aria-label="Book a free consultation call"
+      >
         <CalendarIcon />
         BOOK A FREE CALL NOW
       </button>

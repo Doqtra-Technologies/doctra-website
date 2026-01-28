@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect, memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { openCalendlyPopup } from "@/utils/calendly";
 
 // Memoized Calendar Icon Component
 const CalendarIcon = memo(() => (
@@ -231,13 +232,14 @@ export const CustomNavbar = memo(() => {
 
           {/* Contact Us Button */}
           <div className="hidden md:flex items-center">
-            <Link 
-              href="/contact" 
+            <button 
+              onClick={openCalendlyPopup}
               className="flex items-center bg-cta text-white px-4 py-2 rounded-full text-sm font-medium uppercase tracking-wide hover:bg-cta/90 transition-all duration-300 shadow-lg hover:shadow-xl"
+              aria-label="Book a free consultation"
             >
               <CalendarIcon />
               <span className="ml-2">Contact Us</span>
-            </Link>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -317,15 +319,18 @@ export const CustomNavbar = memo(() => {
                   </Link>
                 </div>
               </div>
-              <Link 
-                href="/contact" 
-                className="flex items-center bg-cta text-white px-4 py-2 rounded-full mx-4 my-2 hover:bg-cta/90 transition-all duration-300 uppercase text-sm font-medium shadow-lg"
-                onClick={closeMobileMenu}
+              <button 
+                onClick={() => {
+                  openCalendlyPopup();
+                  closeMobileMenu();
+                }}
+                className="flex items-center bg-cta text-white px-4 py-2 rounded-full mx-4 my-2 hover:bg-cta/90 transition-all duration-300 uppercase text-sm font-medium shadow-lg w-[calc(100%-2rem)]"
                 role="menuitem"
+                aria-label="Book a free consultation"
               >
                 <CalendarIcon />
                 <span className="ml-2">Contact Us</span>
-              </Link>
+              </button>
             </div>
           </div>
         )}

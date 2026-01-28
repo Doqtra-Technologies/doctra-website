@@ -44,24 +44,13 @@ export function ExpertiseSection() {
             <h2 className="text-4xl lg:text-5xl font-medium text-primary leading-tight mb-6">
               We have global expertise to grow your organization
             </h2>
-            <p className="text-xl text-neutral mb-8 max-w-3xl mx-auto">
+            <p className="text-xl text-neutral max-w-3xl mx-auto">
               Partner with our expert team to transform your digital presence.
             </p>
-            
-            {/* CTA Button */}
-            <a 
-              href="#contact"
-              className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 flex items-center space-x-3 shadow-lg mx-auto inline-flex"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span>Book a Free Call</span>
-            </a>
           </div>
 
           {/* Features Grid */}
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">    
             {features.map((feature, index) => (
               <div key={index} className="text-center">
                 <div className={`w-16 h-16 ${feature.bgColor} rounded-full flex items-center justify-center mx-auto mb-6`}>

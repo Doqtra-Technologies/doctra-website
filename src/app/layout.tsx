@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { CustomNavbar } from "@/components/Navbar";
+import { CalendlyScript } from "@/components/CalendlyScript";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} font-inter antialiased`}
       >
+        <CalendlyScript />
         <CustomNavbar />
         {children}
       </body>

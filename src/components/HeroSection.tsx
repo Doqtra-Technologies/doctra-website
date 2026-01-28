@@ -1,3 +1,7 @@
+'use client';
+
+import { openCalendlyPopup } from '@/utils/calendly';
+
 export function HeroSection() {
   return (
     <section className="relative bg-doqtra-beige py-16 sm:py-24 lg:py-32 overflow-hidden">
@@ -30,15 +34,16 @@ export function HeroSection() {
 
         {/* Primary CTA Button */}
         <div className="mb-12 sm:mb-16 lg:mb-20 px-4">
-          <a 
-            href="#contact"
+          <button 
+            onClick={openCalendlyPopup}
             className="inline-flex items-center bg-cta text-white px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base font-medium uppercase tracking-wide rounded-full hover:bg-cta/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 border-2 border-cta hover:border-cta/80"
+            aria-label="Book a free consultation call"
           >
             <svg className="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2v12a2 2 0 002 2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             Book a Free Call
-          </a>
+          </button>
         </div>
 
         {/* Service Categories Section */}
