@@ -214,7 +214,7 @@ export function Footer() {
   };
 
   return (
-    <footer style={styles.footer}>
+    <footer style={styles.footer} itemScope itemType="https://schema.org/Organization">
       {/* Top Divider */}
       <div style={styles.topDivider}></div>
       <div style={styles.decorativeLine}></div>
@@ -223,8 +223,8 @@ export function Footer() {
         {/* Top Section */}
         <div style={styles.topSection}>
           <div style={styles.logoSection} className="footer-logo-section">
-            <div style={styles.logo}>DOQTRA</div>
-            <p style={styles.tagline}>
+            <h2 style={styles.logo} itemProp="name">DOQTRA</h2>
+            <p style={styles.tagline} itemProp="description">
               Transforming Your Digital Presence with Expert Tech Solutions.
             </p>
           </div>
@@ -242,85 +242,85 @@ export function Footer() {
           </div>
 
           {/* Column 2: Navigation */}
-          <div style={styles.column} className="footer-column">
+          <nav style={styles.column} className="footer-column" aria-label="Footer navigation">
             <h3 style={styles.columnTitle}>Navigation</h3>
             <ul style={styles.linkList} className="footer-link-list">
               <li style={styles.linkItem}>
-                <a href="/about" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/about" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="About DOQTRA - Learn about our digital solutions company">
                   About
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/markets" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/markets" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA Markets - Industries we serve">
                   Markets
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/clients" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/clients" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA Clients - See who we work with">
                   Clients
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/services" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/services" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA Services - Web development, AI integration, and automation">
                   Services
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/contact" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/contact" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="Contact DOQTRA - Get in touch for a free consultation">
                   Contact
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Column 3: Markets */}
-          <div style={styles.column} className="footer-column">
+          <nav style={styles.column} className="footer-column" aria-label="Markets we serve">
             <h3 style={styles.columnTitle}>Markets</h3>
             <ul style={styles.linkList} className="footer-link-list">
               <li style={styles.linkItem}>
-                <a href="/markets/nonprofits" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/markets/nonprofits" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA for Nonprofits & Charities - Digital solutions for nonprofit organizations">
                   Nonprofits & Charities
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/markets/faith-based" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/markets/faith-based" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA for Faith-Based Organizations - Technology solutions for churches and ministries">
                   Faith-Based Organizations
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/markets/enterprises" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/markets/enterprises" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA for Enterprises - Digital transformation for small to mid-sized businesses">
                   Small to Mid-Sized Enterprises
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Column 4: Services */}
-          <div style={styles.column} className="footer-column">
+          <nav style={styles.column} className="footer-column" aria-label="Services">
             <h3 style={styles.columnTitle}>Services</h3>
             <ul style={styles.linkList} className="footer-link-list">
               <li style={styles.linkItem}>
-                <a href="/services#automated-workflows" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/services#automated-workflows" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA Automated Workflows - Streamline your business processes">
                   Automated Workflows
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/services#web-development" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/services#web-development" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA Web Development - Custom websites and web applications">
                   Web Development
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/services#ai-integration" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/services#ai-integration" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="DOQTRA AI Integration - Implement AI solutions in your business">
                   AI Integration
                 </a>
               </li>
               <li style={styles.linkItem}>
-                <a href="/services" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}>
+                <a href="/services" style={styles.link} onMouseEnter={(e) => e.currentTarget.style.color = '#000000'} onMouseLeave={(e) => e.currentTarget.style.color = '#666666'} title="All DOQTRA Services - View our complete service offerings">
                   All Services
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Column 5: Social Media */}
           <div style={styles.column} className="footer-column">
@@ -332,7 +332,11 @@ export function Footer() {
                 className="footer-social-link"
                 onMouseEnter={(e) => e.currentTarget.style.color = '#E4405F'}
                 onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
-                aria-label="Follow us on Instagram"
+                aria-label="Follow DOQTRA on Instagram"
+                title="Follow DOQTRA on Instagram"
+                rel="noopener noreferrer"
+                target="_blank"
+                itemProp="sameAs"
               >
                 <InstagramIcon />
               </a>
@@ -342,7 +346,11 @@ export function Footer() {
                 className="footer-social-link"
                 onMouseEnter={(e) => e.currentTarget.style.color = '#000000'}
                 onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
-                aria-label="Follow us on X"
+                aria-label="Follow DOQTRA on X (Twitter)"
+                title="Follow DOQTRA on X"
+                rel="noopener noreferrer"
+                target="_blank"
+                itemProp="sameAs"
               >
                 <XIcon />
               </a>
@@ -352,7 +360,11 @@ export function Footer() {
                 className="footer-social-link"
                 onMouseEnter={(e) => e.currentTarget.style.color = '#3b82f6'}
                 onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
-                aria-label="Follow us on LinkedIn"
+                aria-label="Follow DOQTRA on LinkedIn"
+                title="Follow DOQTRA on LinkedIn"
+                rel="noopener noreferrer"
+                target="_blank"
+                itemProp="sameAs"
               >
                 <LinkedInIcon />
               </a>
@@ -363,13 +375,14 @@ export function Footer() {
         {/* Bottom Section */}
         <hr style={styles.separator} />
         <div style={styles.bottomSection} className="footer-bottom">
-          <div>© {new Date().getFullYear()} Doqtra. All rights reserved.</div>
-          <div style={styles.legalLinks}>
+          <div>© {new Date().getFullYear()} <span itemProp="name">DOQTRA</span>. All rights reserved.</div>
+          <nav style={styles.legalLinks} aria-label="Legal information">
             <a 
               href="/terms" 
               style={styles.legalLink}
               onMouseEnter={(e) => e.currentTarget.style.color = '#000000'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}
+              title="DOQTRA Terms of Service"
             >
               Terms of Service
             </a>
@@ -378,10 +391,11 @@ export function Footer() {
               style={styles.legalLink}
               onMouseEnter={(e) => e.currentTarget.style.color = '#000000'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}
+              title="DOQTRA Privacy Policy"
             >
               Privacy Policy
             </a>
-          </div>
+          </nav>
         </div>
       </div>
     </footer>
