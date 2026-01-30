@@ -363,7 +363,7 @@ export function Footer() {
         {/* Bottom Section */}
         <hr style={styles.separator} />
         <div style={styles.bottomSection} className="footer-bottom">
-          <div>© 2025 Doqtra. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} Doqtra. All rights reserved.</div>
           <div style={styles.legalLinks}>
             <a 
               href="/terms" 
