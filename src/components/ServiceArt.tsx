@@ -1,8 +1,11 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
+import type { Dictionary } from '@/i18n';
 import { ease, pointer, pointerInside, prefersReducedMotion, useFrame } from '@/utils/motion';
 import { Icon, type IconName } from './ui';
+
+type ArtText = { text: Dictionary['art'] };
 
 const panelRect = (el: HTMLElement) => (el.closest('[data-panel]') ?? el).getBoundingClientRect();
 
@@ -111,12 +114,12 @@ const BLOCKS = 4;
 const CURSOR_HOME = { x: 0.6, y: 0.66 };
 
 /** One layout, two screen sizes. Each block lights up on both screens at once. */
-export function BuildArt() {
+export function BuildArt({ text }: ArtText) {
   const root = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const at = useRef<{ x: number; y: number } | null>(null);
   const [active, setActive] = useState(-1);
-  const [label, setLabel] = useState('Looks right');
+  const [label, setLabel] = useState(text.looksRight);
   const hovering = useRef(false);
 
   useEffect(() => {
@@ -144,7 +147,7 @@ export function BuildArt() {
 
   const screen = (name: string) => ({
     onPointerEnter: () => { hovering.current = true; setLabel(name); },
-    onPointerLeave: () => { hovering.current = false; setLabel('Looks right'); },
+    onPointerLeave: () => { hovering.current = false; setLabel(text.looksRight); },
   });
   const block = (index: number) => ({
     'data-active': active === index ? '' : undefined,
@@ -154,7 +157,7 @@ export function BuildArt() {
 
   return (
     <div ref={root} aria-hidden="true" className="relative z-10 mx-auto h-56 w-full max-w-[34rem]">
-      <div {...screen('Desktop approved')} className={`absolute left-0 top-0 h-48 w-[82%] border border-white/25 bg-night/55 ${screenClass}`}>
+      <div {...screen(text.desktop)} className={`absolute left-0 top-0 h-48 w-[82%] border border-white/25 bg-night/55 ${screenClass}`}>
         <div className="flex h-7 items-center gap-1.5 border-b border-white/20 px-3">
           <i className="size-2 rounded-full bg-white/50" />
           <i className="size-2 rounded-full bg-white/50" />
@@ -175,7 +178,7 @@ export function BuildArt() {
           <div {...block(3)} className="sweep bg-sky" />
         </div>
       </div>
-      <div {...screen('Mobile approved')} className={`absolute bottom-0 right-0 flex h-44 w-24 flex-col gap-2 border border-white/30 bg-night p-3 shadow-2xl shadow-night/50 ${screenClass}`}>
+      <div {...screen(text.mobile)} className={`absolute bottom-0 right-0 flex h-44 w-24 flex-col gap-2 border border-white/30 bg-night p-3 shadow-2xl shadow-night/50 ${screenClass}`}>
         <i {...block(3)} className="sweep h-12 bg-sky" />
         <div {...block(0)} className="sweep mt-1 space-y-2">
           <i className="block h-2.5 w-full bg-white" />
@@ -195,19 +198,15 @@ export function BuildArt() {
 /* Rising curve in a 100 x 100 box. */
 const curveY = (u: number) => 78 - 70 * Math.pow(u, 1.8) + 3 * Math.sin(u * 5.2) * (1 - u);
 const curve = `M${Array.from({ length: 61 }, (_, i) => `${((i / 60) * 100).toFixed(2)} ${curveY(i / 60).toFixed(2)}`).join('L')}`;
-const kinds = [
-  { label: 'Chatbots', u: 0.14 },
-  { label: 'RAG', u: 0.48 },
-  { label: 'Custom AI', u: 0.82 },
-];
+const kinds = [0.14, 0.48, 0.82];
 
 /** The three kinds of AI work, set along one rising line that the pointer scrubs. */
-export function AiArt() {
+export function AiArt({ text }: ArtText) {
   const root = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLElement>(null);
   const guide = useRef<HTMLElement>(null);
   const fill = useId();
-  const position = useRef(kinds[1].u);
+  const position = useRef(kinds[1]);
   const [active, setActive] = useState(1);
 
   useFrame(root, (dt, now) => {
@@ -217,7 +216,7 @@ export function AiArt() {
     const scrubbing = pointerInside(panelRect(el));
     const target = scrubbing
       ? Math.max(0.03, Math.min(0.98, (pointer.x - rect.left) / rect.width))
-      : kinds[Math.floor(now / 2600) % kinds.length].u;
+      : kinds[Math.floor(now / 2600) % kinds.length];
     position.current += (target - position.current) * ease(scrubbing ? 9 : 3, dt);
 
     const u = position.current;
@@ -225,7 +224,7 @@ export function AiArt() {
     dot.current.style.transform = `translate(${u * rect.width}px, ${y}px)`;
     guide.current.style.transform = `translate(${u * rect.width}px, ${y}px)`;
     guide.current.style.height = `${rect.height - y}px`;
-    const nearest = kinds.reduce((best, k, i) => (Math.abs(k.u - u) < Math.abs(kinds[best].u - u) ? i : best), 0);
+    const nearest = kinds.reduce((best, k, i) => (Math.abs(k - u) < Math.abs(kinds[best] - u) ? i : best), 0);
     setActive(nearest);
   });
 
@@ -242,10 +241,10 @@ export function AiArt() {
         <path d={curve} fill="none" stroke="white" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
       </svg>
       <i ref={guide} className="absolute left-0 top-0 border-l border-dashed border-white/50 motion-reduce:hidden" />
-      {kinds.map((kind, i) => (
-        <span key={kind.label} className="absolute" style={{ left: `${kind.u * 100}%`, top: `${curveY(kind.u)}%` }}>
+      {kinds.map((u, i) => (
+        <span key={u} className="absolute" style={{ left: `${u * 100}%`, top: `${curveY(u)}%` }}>
           <i className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
-          <b className={`absolute bottom-4 left-0 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background-color,color,scale] duration-300 ${i === active ? 'scale-110 bg-white text-ink' : 'bg-night text-white'}`}>{kind.label}</b>
+          <b className={`absolute bottom-4 left-0 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background-color,color,scale] duration-300 ${i === active ? 'scale-110 bg-white text-ink' : 'bg-night text-white'}`}>{text.kinds[i]}</b>
         </span>
       ))}
       <i ref={dot} className="absolute left-0 top-0 -ml-2 -mt-2 size-4 rounded-full bg-straw ring-4 ring-straw/30 motion-reduce:hidden" />
@@ -253,17 +252,12 @@ export function AiArt() {
   );
 }
 
-const modules: { icon: IconName; label: string }[] = [
-  { icon: 'box', label: 'Inventory' },
-  { icon: 'cart', label: 'Orders' },
-  { icon: 'chart', label: 'Finance' },
-  { icon: 'people', label: 'People' },
-];
+const modules: IconName[] = ['box', 'cart', 'chart', 'people'];
 const moduleLines = ['M160 112L70 40', 'M160 112L250 40', 'M160 112L70 184', 'M160 112L250 184'];
 const moduleSpots = ['left-0 top-0', 'right-0 top-0', 'bottom-0 left-0', 'bottom-0 right-0'];
 
 /** Business departments reporting into one system. Each lights up in turn, or under the pointer. */
-export function ErpArt() {
+export function ErpArt({ text }: ArtText) {
   const [active, setActive] = useState(0);
   const hovering = useRef(false);
 
@@ -283,16 +277,16 @@ export function ErpArt() {
         ))}
       </svg>
       <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl font-semibold text-ink shadow-xl shadow-night/30">ERP</span>
-      {modules.map((module, i) => (
+      {modules.map((icon, i) => (
         <span
-          key={module.label}
+          key={icon}
           data-active={i === active ? '' : undefined}
           onPointerEnter={() => { hovering.current = true; setActive(i); }}
           onPointerLeave={() => { hovering.current = false; }}
           className={`absolute flex w-32 items-center gap-2.5 border p-3 text-sm font-medium transition-colors duration-300 sm:w-36 ${moduleSpots[i]} ${i === active ? 'border-white bg-white text-ink' : 'border-white/30 bg-night text-white'}`}
         >
-          <Icon name={module.icon} className="size-5" />
-          {module.label}
+          <Icon name={icon} className="size-5" />
+          {text.modules[i]}
         </span>
       ))}
     </div>

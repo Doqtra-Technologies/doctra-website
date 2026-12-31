@@ -1,6 +1,7 @@
-const url = 'https://doqtratechnology.netlify.app';
+import { getDictionary } from '@/i18n';
+import { SITE_URL as url, type LangProps } from '@/i18n/config';
 
-const schema = {
+const buildSchema = (description: string) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -11,8 +12,7 @@ const schema = {
       url,
       logo: `${url}/doqtra.jpg`,
       image: `${url}/doqtra.jpg`,
-      description:
-        'Doqtra Technologies builds custom websites, ERP systems and full stack applications, automates workflows, and integrates AI models for businesses.',
+      description,
       telephone: '+918904445302',
       address: {
         '@type': 'PostalAddress',
@@ -42,8 +42,9 @@ const schema = {
       publisher: { '@id': `${url}/#organization` },
     },
   ],
-};
+});
 
-export function StructuredData() {
+export function StructuredData({ lang }: LangProps) {
+  const schema = buildSchema(getDictionary(lang).meta.organization);
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
 }

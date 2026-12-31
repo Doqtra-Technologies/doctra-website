@@ -1,10 +1,8 @@
+import { getDictionary } from '@/i18n';
+import type { LangProps } from '@/i18n/config';
 import { PageHero } from './Scene';
 
-export function ServicesHero() {
-  return (
-    <PageHero
-      title="Custom Tech Solutions to Drive Growth"
-      description="Websites, ERP systems, full stack applications, automated workflows and AI integration, planned around your business goals."
-    />
-  );
+export function ServicesHero({ lang }: LangProps) {
+  const { title, text } = getDictionary(lang).services;
+  return <PageHero title={title} description={text} />;
 }

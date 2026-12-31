@@ -1,16 +1,19 @@
+import { getDictionary } from '@/i18n';
+import type { LangProps } from '@/i18n/config';
 import { Hills } from './Hills';
 import { Icon, buttonBase, buttonClass } from './ui';
 
 const email = 'nikhilbajantri86@gmail.com';
 
-export function ContactHero() {
+export function ContactHero({ lang }: LangProps) {
+  const { contact: text } = getDictionary(lang);
   return (
     <section className="relative overflow-hidden bg-sky text-white">
       <div className="mx-auto grid max-w-[112rem] gap-12 px-5 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[7fr_5fr] lg:items-end">
         <div>
-          <h1 className="max-w-[9em] text-[clamp(2.7rem,6.2vw,5.2rem)]">Get a Personalized Quotation</h1>
+          <h1 className="max-w-[9em] text-[clamp(2.7rem,6.2vw,5.2rem)]">{text.title}</h1>
           <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-white/90">
-            Need a website, an ERP system, an automation or an AI integration? Book a free call or email us for a quote.
+            {text.text}
           </p>
         </div>
         <div className="relative z-10 bg-white p-7 text-ink shadow-2xl shadow-night/30 sm:p-9">
@@ -18,7 +21,7 @@ export function ContactHero() {
             <li>
               <a href={`mailto:${email}`} className="flex items-center gap-4 pb-5 hover:text-sky">
                 <Icon name="mail" className="size-6 text-sky" />
-                <span className="min-w-0 break-words text-lg">{email}</span>
+                <span className="min-w-0 wrap-anywhere text-lg">{email}</span>
               </a>
             </li>
             <li>
@@ -30,7 +33,7 @@ export function ContactHero() {
           </ul>
           <a href={`mailto:${email}`} className={`${buttonBase} ${buttonClass.sky} mt-2 w-full`}>
             <Icon name="mail" className="size-[1.1rem]" />
-            Send Email
+            {text.email}
           </a>
         </div>
       </div>

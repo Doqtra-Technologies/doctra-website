@@ -1,0 +1,46 @@
+import type { Metadata } from 'next';
+import { getDictionary } from '.';
+import { localePath, SITE_URL, type Lang } from './config';
+
+/** Title, description, canonical address and language alternates for one page. */
+export function pageMetadata(lang: Lang, path: string, { title, description }: { title: string; description: string }): Metadata {
+  const isHome = path === '/';
+  const fullTitle = isHome ? title : `${title} | Doqtra Technologies`;
+  const url = SITE_URL + localePath(lang, path);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: fullTitle,
+    description,
+    keywords: getDictionary(lang).meta.keywords,
+    authors: [{ name: 'Doqtra Technologies', url: SITE_URL }],
+    creator: 'Doqtra Technologies',
+    publisher: 'Doqtra Technologies',
+    formatDetection: { email: false, address: false, telephone: false },
+    alternates: {
+      canonical: url,
+      languages: {
+        en: SITE_URL + path,
+        de: SITE_URL + localePath('de', path),
+        'x-default': SITE_URL + path,
+      },
+    },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url,
+      siteName: 'Doqtra Technologies',
+      locale: lang === 'de' ? 'de_DE' : 'en_US',
+      alternateLocale: lang === 'de' ? 'en_US' : 'de_DE',
+      type: 'website',
+      images: [{ url: '/doqtra.jpg', width: 1080, height: 1063, alt: 'Doqtra Technologies' }],
+    },
+    twitter: { card: 'summary', title: fullTitle, description, creator: '@doqtra', images: ['/doqtra.jpg'] },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
+    },
+    category: 'technology',
+    referrer: 'origin-when-cross-origin',
+  };
+}

@@ -1,53 +1,52 @@
+import { getDictionary } from '@/i18n';
+import type { LangProps } from '@/i18n/config';
 import { AiArt, AutomateArt, BuildArt, ErpArt } from './ServiceArt';
 import { ScenePanel } from './ScenePanel';
 import { SectionHeading } from './ui';
 
-function CardText({ title, description, className = '' }: { title: string; description: string; className?: string }) {
+function CardText({ title, text, className = '' }: { title: string; text: string; className?: string }) {
   return (
     <div className={className}>
       <h3 className="text-2xl font-medium tracking-tight">{title}</h3>
-      <p className="mt-2.5 leading-relaxed text-white/90">{description}</p>
+      <p className="mt-2.5 leading-relaxed text-white/90">{text}</p>
     </div>
   );
 }
 
-export function ExpertiseSection() {
+export function ExpertiseSection({ lang }: LangProps) {
+  const { expertise: text, art } = getDictionary(lang);
   return (
     <section className="mx-auto max-w-[112rem] px-5 py-24 sm:px-8 lg:py-32">
       <SectionHeading
-        title="We build the systems your business runs on"
-        description="We start with your business goals, then deliver the website, software or automation that gets you there."
+        title={text.title}
+        description={text.description}
       />
       <div className="mt-14 grid gap-5 lg:grid-cols-8">
         <ScenePanel className="lg:col-span-3 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
           <AutomateArt />
           <CardText
-            title="Automated Workflows"
-            description="Streamline operations and boost efficiency by connecting your apps with n8n."
+            {...text.automation}
             className="mx-auto max-w-sm"
           />
         </ScenePanel>
         <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-5 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
-          <BuildArt />
+          <BuildArt text={art} />
           <CardText
-            title="Custom Web Development"
-            description="Professional websites and full stack applications tailored to your needs."
+            {...text.web}
             className="mx-auto max-w-lg"
           />
         </ScenePanel>
         <ScenePanel view="reeds" className="lg:col-span-5 flex min-h-[31rem] flex-col justify-between p-8 pt-12">
-          <AiArt />
+          <AiArt text={art} />
           <CardText
-            title="AI Integration"
-            description="Intelligent chatbots, RAG systems and custom AI solutions, connected to the tools you already use."
+            {...text.ai}
             className="max-w-lg"
           />
         </ScenePanel>
         <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-3 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
-          <ErpArt />
+          <ErpArt text={art} />
           <CardText
-            title="ERP Systems"
-            description="One system for inventory, orders, finance and people, built around how you work."
+            {...text.erp}
             className="mx-auto max-w-sm"
           />
         </ScenePanel>

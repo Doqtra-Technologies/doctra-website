@@ -40,7 +40,7 @@ export const buttonClass = {
 };
 
 export const buttonBase =
-  'inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-6 py-3.5 text-[0.95rem] font-medium transition-colors duration-200 active:translate-y-px';
+  'inline-flex items-center justify-center gap-2.5 px-6 sm:whitespace-nowrap py-3.5 text-[0.95rem] font-medium transition-colors duration-200 active:translate-y-px';
 
 export function SectionHeading({ title, description }: { title: string; description?: ReactNode }) {
   return (

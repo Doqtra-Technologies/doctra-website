@@ -438,3 +438,10 @@
 body.modal-open {
   overflow: hidden;
 }
+
+/* German compounds are long: let headings break them on narrow screens. */
+html[lang="de"] :is(h1, h2, h3) {
+  hyphens: auto;
+  hyphenate-limit-chars: 14 6 5;
+  overflow-wrap: anywhere;
+}

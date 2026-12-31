@@ -1,40 +1,12 @@
 import Link from 'next/link';
+import { getDictionary } from '@/i18n';
+import { localePath, type LangProps } from '@/i18n/config';
 import { CurrentYear } from './CurrentYear';
 import { Hills } from './Hills';
 
-const columns = [
-  {
-    title: 'Navigation',
-    links: [
-      ['About', '/about'],
-      ['Our Work', '/clients'],
-      ['Services', '/services'],
-      ['Contact', '/contact'],
-    ],
-  },
-  {
-    title: 'Markets',
-    links: [
-      ['Nonprofits & Charities', '/markets/nonprofits'],
-      ['Faith-Based Organizations', '/markets/faith-based'],
-      ['Small to Mid-Sized Enterprises', '/markets/enterprises'],
-    ],
-  },
-  {
-    title: 'Services',
-    links: [
-      ['Web Development', '/services#web-development'],
-      ['ERP Systems', '/services#erp-systems'],
-      ['Automated Workflows', '/services#automated-workflows'],
-      ['AI Integration', '/services#ai-integration'],
-      ['All Services', '/services'],
-    ],
-  },
-];
-
 const socials = [
   {
-    label: 'Follow DOQTRA on Instagram',
+    name: 'Instagram',
     href: 'https://instagram.com/doqtra',
     icon: (
       <g fill="none" stroke="currentColor" strokeWidth="2">
@@ -44,12 +16,12 @@ const socials = [
     ),
   },
   {
-    label: 'Follow DOQTRA on X (Twitter)',
+    name: 'X (Twitter)',
     href: 'https://x.com/doqtra',
     icon: <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />,
   },
   {
-    label: 'Follow DOQTRA on LinkedIn',
+    name: 'LinkedIn',
     href: 'https://linkedin.com/company/doqtra',
     icon: (
       <g fill="none" stroke="currentColor" strokeWidth="2">
@@ -60,21 +32,52 @@ const socials = [
   },
 ];
 
-export function Footer() {
+export function Footer({ lang }: LangProps) {
+  const { footer: text, nav } = getDictionary(lang);
+  const columns = [
+    {
+      title: text.navigation,
+      links: [
+        [nav.about, '/about'],
+        [nav.work, '/clients'],
+        [nav.services, '/services'],
+        [text.contact, '/contact'],
+      ],
+    },
+    {
+      title: nav.markets,
+      links: [
+        [nav.nonprofits, '/markets/nonprofits'],
+        [nav.faithBased, '/markets/faith-based'],
+        [nav.enterprises, '/markets/enterprises'],
+      ],
+    },
+    {
+      title: nav.services,
+      links: [
+        [text.webDevelopment, '/services#web-development'],
+        [text.erp, '/services#erp-systems'],
+        [text.automation, '/services#automated-workflows'],
+        [text.ai, '/services#ai-integration'],
+        [text.allServices, '/services'],
+      ],
+    },
+  ];
+
   return (
     <footer className="relative overflow-hidden bg-sky text-white" itemScope itemType="https://schema.org/Organization">
       <div className="mx-auto max-w-[112rem] px-5 pt-20 sm:px-8 lg:pt-24">
         <div className="grid gap-14 lg:grid-cols-[5fr_7fr]">
           <div>
-            <h2 className="text-[clamp(2.4rem,4.6vw,4.1rem)]">Let&apos;s Talk</h2>
+            <h2 className="text-[clamp(2.4rem,4.6vw,4.1rem)]">{text.title}</h2>
             <p className="mt-5 max-w-[26rem] leading-relaxed text-white/90">
-              Book a free call and tell us about the website, system or workflow you need.
+              {text.text}
             </p>
-            <h3 className="sr-only">Follow Us</h3>
+            <h3 className="sr-only">{text.follow}</h3>
             <ul className="mt-8 flex gap-3">
               {socials.map((social) => (
                 <li key={social.href}>
-                  <a href={social.href} aria-label={social.label} target="_blank" rel="noopener noreferrer" itemProp="sameAs" className="flex size-11 items-center justify-center border border-white/40 transition-colors hover:bg-white hover:text-sky">
+                  <a href={social.href} aria-label={`${text.followOn} ${social.name}`} target="_blank" rel="noopener noreferrer" itemProp="sameAs" className="flex size-11 items-center justify-center border border-white/40 transition-colors hover:bg-white hover:text-sky">
                     <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">{social.icon}</svg>
                   </a>
                 </li>
@@ -88,7 +91,7 @@ export function Footer() {
                 <ul className="mt-4 space-y-3">
                   {column.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className="underline-offset-4 hover:underline">{label}</Link>
+                      <Link href={localePath(lang, href)} className="hyphens-auto wrap-anywhere underline-offset-4 hover:underline">{label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -106,12 +109,12 @@ export function Footer() {
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06300f] via-[#06300f]/85 to-transparent pt-24">
           <div className="mx-auto flex max-w-[112rem] flex-col gap-4 px-5 pb-8 text-sm sm:px-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <p itemProp="description">Custom websites, ERP systems, automated workflows and AI integration.</p>
-              <p className="mt-1">© <CurrentYear /> Doqtra Technologies. All rights reserved.</p>
+              <p itemProp="description">{text.tagline}</p>
+              <p className="mt-1">© <CurrentYear /> Doqtra Technologies. {text.rights}</p>
             </div>
-            <nav className="flex gap-6" aria-label="Legal information">
-              <a href="/terms" className="underline-offset-4 hover:underline">Terms of Service</a>
-              <a href="/privacy" className="underline-offset-4 hover:underline">Privacy Policy</a>
+            <nav className="flex gap-6" aria-label={text.legal}>
+              <Link href={localePath(lang, '/terms')} prefetch={false} className="underline-offset-4 hover:underline">{text.terms}</Link>
+              <Link href={localePath(lang, '/privacy')} prefetch={false} className="underline-offset-4 hover:underline">{text.privacy}</Link>
             </nav>
           </div>
         </div>
