@@ -1,73 +1,56 @@
-export function ExpertiseSection() {
-  const features = [
-    {
-      title: "AUTOMATE OPERATIONS",
-      description: "Streamline operations & boost efficiency with Automated Workflows (n8n).",
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-      bgColor: "bg-teal-100",
-      iconColor: "text-secondary"
-    },
-    {
-      title: "BUILD YOUR PRESENCE",
-      description: "Create custom, responsive websites built for your business needs using Full Stack Development.",
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-      ),
-      bgColor: "bg-amber-100",
-      iconColor: "text-accent"
-    },
-    {
-      title: "INNOVATE WITH AI",
-      description: "Innovate & automate with intelligent solutions like Chatbots, RAG, and custom AI.",
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
-      bgColor: "bg-slate-100",
-      iconColor: "text-neutral"
-    }
-  ];
+import { AiArt, AutomateArt, BuildArt, ErpArt } from './ServiceArt';
+import { ScenePanel } from './ScenePanel';
+import { SectionHeading } from './ui';
 
+function CardText({ title, description, className = '' }: { title: string; description: string; className?: string }) {
   return (
-    <section className="py-20 bg-doqtra-beige">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Main Headline and Description */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-medium text-primary leading-tight mb-6">
-              We have global expertise to grow your organization
-            </h2>
-            <p className="text-xl text-neutral max-w-3xl mx-auto">
-              Partner with our expert team to transform your digital presence.
-            </p>
-          </div>
+    <div className={className}>
+      <h3 className="text-2xl font-medium tracking-tight">{title}</h3>
+      <p className="mt-2.5 leading-relaxed text-white/90">{description}</p>
+    </div>
+  );
+}
 
-          {/* Features Grid */}
-          <div className="grid md:grid-cols-3 gap-8">    
-            {features.map((feature, index) => (
-              <div key={index} className="text-center">
-                <div className={`w-16 h-16 ${feature.bgColor} rounded-full flex items-center justify-center mx-auto mb-6`}>
-                  <div className={feature.iconColor}>
-                    {feature.icon}
-                  </div>
-                </div>
-                <h3 className="text-lg font-normal text-primary mb-4 uppercase tracking-wide">
-                  {feature.title}
-                </h3>
-                <p className="text-neutral leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+export function ExpertiseSection() {
+  return (
+    <section className="mx-auto max-w-[112rem] px-5 py-24 sm:px-8 lg:py-32">
+      <SectionHeading
+        title="We build the systems your business runs on"
+        description="We start with your business goals, then deliver the website, software or automation that gets you there."
+      />
+      <div className="mt-14 grid gap-5 lg:grid-cols-8">
+        <ScenePanel className="lg:col-span-3 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
+          <AutomateArt />
+          <CardText
+            title="Automated Workflows"
+            description="Streamline operations and boost efficiency by connecting your apps with n8n."
+            className="mx-auto max-w-sm"
+          />
+        </ScenePanel>
+        <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-5 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
+          <BuildArt />
+          <CardText
+            title="Custom Web Development"
+            description="Professional websites and full stack applications tailored to your needs."
+            className="mx-auto max-w-lg"
+          />
+        </ScenePanel>
+        <ScenePanel view="reeds" className="lg:col-span-5 flex min-h-[31rem] flex-col justify-between p-8 pt-12">
+          <AiArt />
+          <CardText
+            title="AI Integration"
+            description="Intelligent chatbots, RAG systems and custom AI solutions, connected to the tools you already use."
+            className="max-w-lg"
+          />
+        </ScenePanel>
+        <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-3 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
+          <ErpArt />
+          <CardText
+            title="ERP Systems"
+            description="One system for inventory, orders, finance and people, built around how you work."
+            className="mx-auto max-w-sm"
+          />
+        </ScenePanel>
       </div>
     </section>
   );

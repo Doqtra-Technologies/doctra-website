@@ -7,11 +7,11 @@ export const openCalendlyPopup = () => {
       // Customization options to match Doqtra theme
       prefill: {},
       pageSettings: {
-        backgroundColor: 'F5F1E8', // Doqtra beige background
+        backgroundColor: 'ffffff', // White page background
         hideEventTypeDetails: false,
         hideLandingPageDetails: false,
-        primaryColor: 'c2a68c', // Doqtra warm CTA color (matches buttons)
-        textColor: '1F2937', // Dark text for readability
+        primaryColor: '1b46e8', // Doqtra sky blue (matches the site)
+        textColor: '0c0f1a', // Dark text for readability
         hideGdprBanner: true,
       }
     });

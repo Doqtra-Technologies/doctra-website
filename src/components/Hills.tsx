@@ -1,0 +1,207 @@
+'use client';
+
+import Image from 'next/image';
+import { useEffect, useRef } from 'react';
+import hillsBack from '../../public/scene/hills-back.webp';
+import hillsFront from '../../public/scene/hills-front.webp';
+import { ease, pointer, prefersReducedMotion, useFrame } from '@/utils/motion';
+
+/* All shader coordinates are in units of the scene's width. */
+const BACK_H = hillsBack.height / hillsBack.width;
+const FRONT_H = hillsFront.height / hillsFront.width;
+const FRONT_TOP = 0.22 * 0.38;
+const SCENE_H = FRONT_TOP + FRONT_H;
+
+const VERTEX = `#version 300 es
+in vec2 a;
+out vec2 p;
+void main() {
+  p = vec2(a.x * .5 + .5, (.5 - a.y * .5) * ${SCENE_H.toFixed(5)});
+  gl_Position = vec4(a, 0., 1.);
+}`;
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D back, front;
+uniform float time, lean, touch, scroll;
+uniform vec2 mouse, shift;
+in vec2 p;
+out vec4 color;
+
+float hash(vec2 v) {
+  v = fract(v * vec2(123.34, 345.45));
+  v += dot(v, v + 34.345);
+  return fract(v.x * v.y);
+}
+float noise(vec2 v) {
+  vec2 i = floor(v), f = fract(v);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
+             mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+
+vec4 grass(sampler2D tex, vec2 q, float height, float seed) {
+  /* Broad gusts roll across the slope. Per-blade noise stays under a pixel or two so strokes don't smear. */
+  vec2 g = q * vec2(3.2, 6.5) + seed;
+  float gust = noise(g - vec2(time * .42, time * .1)) * .65 + noise(g * 2.3 - vec2(time * .8, 0.)) * .35;
+  gust = smoothstep(.36, .8, gust);
+  float blade = noise(q * vec2(150., 60.) + seed);
+  float flutter = sin(time * 3.4 + blade * 12. + q.x * 26.) * (.0003 + gust * .0005);
+
+  vec2 d = q - mouse;
+  float near = exp(-dot(d, d) * 48.) * touch;
+  float bend = lean * (.6 + .4 * gust) + (blade - .5) * .0008 + gust * .006 + near * lean * .8 + flutter;
+
+  vec2 uv = q - vec2(bend, abs(bend) * .22);
+  uv = vec2((uv.x - .5) * .955 + .5, uv.y / height);
+  if (uv.y < 0. || uv.y > 1.) return vec4(0.);
+  vec4 c = texture(tex, uv);
+  c.rgb *= 1. + (gust - .5) * .2 + near * .07;
+  return vec4(min(c.rgb, c.a), c.a);
+}
+
+void main() {
+  vec4 b = grass(back, p - shift * .5, ${BACK_H.toFixed(5)}, 0.);
+  vec4 f = grass(front, p - vec2(0., ${FRONT_TOP.toFixed(5)} - scroll) - shift, ${FRONT_H.toFixed(5)}, 7.3);
+  color = f + b * (1. - f.a);
+}`;
+
+type Renderer = {
+  canvas: HTMLCanvasElement;
+  gl: WebGL2RenderingContext;
+  uniforms: Record<string, WebGLUniformLocation | null>;
+};
+
+function createRenderer(): Renderer | null {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl2', { antialias: false, failIfMajorPerformanceCaveat: true });
+  if (!gl) return null;
+
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const attribute = gl.getAttribLocation(program, 'a');
+  gl.enableVertexAttribArray(attribute);
+  gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
+
+  const uniforms = Object.fromEntries(
+    ['back', 'front', 'time', 'lean', 'touch', 'scroll', 'mouse', 'shift'].map((n) => [n, gl.getUniformLocation(program, n)]),
+  );
+  gl.uniform1i(uniforms.back, 0);
+  gl.uniform1i(uniforms.front, 1);
+  return { canvas, gl, uniforms };
+}
+
+/**
+ * Full-width grass hills. The still images render first; once they load, WebGL
+ * redraws them with wind that leans toward the pointer. Without WebGL or with
+ * reduced motion the stills stay. The parent supplies the sky and clips overflow.
+ */
+export function Hills({ className = '', priority = false }: { className?: string; priority?: boolean }) {
+  const root = useRef<HTMLDivElement>(null);
+  const backRef = useRef<HTMLImageElement>(null);
+  const frontRef = useRef<HTMLImageElement>(null);
+  const renderer = useRef<Renderer | null>(null);
+  const loaded = useRef([false, false]);
+  const wind = useRef({ lean: 0, touch: 0, x: 0.5, y: 0.2, sx: 0, sy: 0 });
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el || prefersReducedMotion()) return;
+    const made = createRenderer();
+    if (!made) return;
+    renderer.current = made;
+    const { canvas, gl } = made;
+    canvas.className = 'absolute inset-x-0 top-0 w-full';
+    canvas.style.aspectRatio = `1 / ${SCENE_H}`;
+    el.append(canvas);
+
+    const cleanups = [backRef.current, frontRef.current].map((img, unit) => {
+      if (!img) return () => {};
+      const texture = gl.createTexture();
+      const upload = () => {
+        if (!img.naturalWidth || gl.isContextLost()) return;
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        loaded.current[unit] = true;
+      };
+      if (img.complete) upload();
+      img.addEventListener('load', upload);
+      return () => img.removeEventListener('load', upload);
+    });
+
+    const lost = () => {
+      renderer.current = null;
+      canvas.remove();
+      delete el.dataset.live;
+    };
+    canvas.addEventListener('webglcontextlost', lost);
+
+    return () => {
+      canvas.removeEventListener('webglcontextlost', lost);
+      cleanups.forEach((clean) => clean());
+      loaded.current = [false, false];
+      lost();
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    };
+  }, []);
+
+  useFrame(root, (dt, now) => {
+    const el = root.current;
+    const r = renderer.current;
+    if (!el || !r || !loaded.current[0] || !loaded.current[1]) return;
+    const { canvas, gl, uniforms } = r;
+
+    const rect = el.getBoundingClientRect();
+    const width = Math.round(Math.min(rect.width * Math.min(devicePixelRatio, 1.5), 1920));
+    if (canvas.width !== width) {
+      canvas.width = width;
+      canvas.height = Math.round(width * SCENE_H);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    const w = wind.current;
+    const mx = pointer.active ? pointer.x / innerWidth - 0.5 : 0;
+    const my = pointer.active ? pointer.y / innerHeight - 0.5 : 0;
+    const sway = Math.sin(now / 1900) * 0.0022 + Math.sin(now / 770) * 0.0008;
+    w.lean += (mx * 0.026 + sway - w.lean) * ease(4, dt);
+    w.touch += ((pointer.active ? 1 : 0) - w.touch) * ease(4, dt);
+    w.x += ((pointer.x - rect.left) / rect.width - w.x) * ease(7, dt);
+    w.y += ((pointer.y - rect.top) / rect.width - w.y) * ease(7, dt);
+    w.sx += (-mx * 0.014 - w.sx) * ease(4, dt);
+    w.sy += (-my * 0.007 - w.sy) * ease(4, dt);
+
+    gl.uniform1f(uniforms.time, now / 1000);
+    gl.uniform1f(uniforms.lean, w.lean);
+    gl.uniform1f(uniforms.touch, w.touch);
+    gl.uniform1f(uniforms.scroll, (Math.min(scrollY / 900, 1) * 36) / rect.width);
+    gl.uniform2f(uniforms.mouse, w.x, w.y);
+    gl.uniform2f(uniforms.shift, w.sx, w.sy);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    el.dataset.live = '';
+  });
+
+  const imageClass = 'absolute inset-x-0 w-full group-data-live/hills:opacity-0';
+  return (
+    <div ref={root} aria-hidden="true" className={`group/hills pointer-events-none relative left-1/2 aspect-[100/38] w-[max(100.4%,900px)] -translate-x-1/2 ${className}`}>
+      <Image ref={backRef} src={hillsBack} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} className={`${imageClass} top-0`} />
+      <Image ref={frontRef} src={hillsFront} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} className={`${imageClass} hero-front top-[22%]`} />
+    </div>
+  );
+}

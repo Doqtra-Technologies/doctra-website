@@ -1,225 +1,234 @@
 @import "tailwindcss";
 
-@font-face {
-    font-family: "Clash Display Variable";
-    src: url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.eot");
-    src: url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.eot?#iefix")format("embedded-opentype"),
-    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.woff2")format("woff2"),
-    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.woff")format("woff"),
-    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.ttf")format("truetype"),
-    url("https://db.onlinewebfonts.com/t/2fcd723a1a012506da3928146b19364d.svg#Clash Display Variable")format("svg");
-}
-
 :root {
-  /* DOQTRA Brand Colors */
-  --doqtra-brown: #3C2415;        /* Primary brand color - dark brown */
-  --doqtra-beige: #F5F1E8;        /* Main background - light beige */
-  --doqtra-teal: #0D9488;         /* Primary accent - sophisticated teal */
-  --doqtra-teal-dark: #0F766E;    /* Teal hover state */
-  --doqtra-gold: #D97706;         /* Secondary accent - premium gold */
-  --doqtra-gold-dark: #B45309;    /* Gold hover state */
-  --doqtra-slate: #475569;        /* Secondary color - slate gray */
-  --doqtra-slate-light: #64748B;  /* Light slate for secondary text */
-  --doqtra-cta: #c2a68c;          /* CTA button color - warm beige */
-  --market-primary: #F5F5F0;
-  --market-secondary: #E6D8C3;
+  /* Scene palette: cobalt sky, grass, straw seed heads */
+  --sky: #1b46e8;
+  --deep: #122c9c;
+  --night: #0b1437;
+  --ink: #0c0f1a;
+  --body: #4a5164;
+  --mist: #eef1f8;
+  --line: #d9deea;
+  --straw: #ffe2b6;
+  --grass: #2c7a12;
 
-
-  /* Semantic Color Variants */
-  --color-primary: var(--doqtra-brown);        /* Primary: dark brown */
-  --color-primary-hover: #2D1B0F;             /* Primary hover state */
-  --color-secondary: var(--doqtra-teal);       /* Secondary: teal */
-  --color-secondary-hover: var(--doqtra-teal-dark); /* Secondary hover state */
-  --color-accent: var(--doqtra-gold);          /* Accent: gold */
-  --color-accent-hover: var(--doqtra-gold-dark);    /* Accent hover state */
-  --color-neutral: var(--doqtra-slate);        /* Neutral: slate gray */
-  --color-neutral-light: var(--doqtra-slate-light); /* Light neutral */
-  --color-cta: var(--doqtra-cta);              /* CTA button color */
-  --color-market-primary: var(--doqtra-market-primary); /* Market page primary */
-  --color-market-secondary: var(--doqtra-market-secondary); /* Market page secondary */
-  
-  /* Text Colors */
-  --text-primary: #1F2937;        /* Very dark gray for body text */
-  --text-secondary: #6B7280;      /* Medium gray for secondary text */
-  --text-heading: var(--color-primary); /* Primary color for headings */
-  --text-primary-mang : black;
-  
-  /* Background Colors */
-  --background: var(--doqtra-beige);
-  --background-white: #ffffff;
-  --background-slate: var(--color-neutral);
-  
-  /* Interactive Elements */
-  --button-primary: var(--color-secondary);
-  --button-primary-hover: var(--color-secondary-hover);
-  --button-secondary: var(--color-primary);
-  --button-secondary-hover: var(--color-primary-hover);
-  --button-cta: var(--color-cta);
-  --button-cta-hover: #a68b6b;
-  
-  /* Legacy variables for compatibility */
-  --foreground: var(--text-primary);
-  --font-clash: "Clash Display Variable", sans-serif;
+  /* Names used by the consultation form and older sections */
+  --doqtra-brown: var(--ink);
+  --doqtra-beige: #ffffff;
+  --doqtra-teal: var(--sky);
+  --doqtra-slate: var(--body);
+  --color-primary: var(--ink);
+  --color-primary-hover: var(--night);
+  --color-secondary: var(--sky);
+  --color-secondary-hover: var(--deep);
+  --color-accent: var(--grass);
+  --color-accent-hover: var(--grass);
+  --color-neutral: var(--body);
+  --color-neutral-light: var(--body);
+  --color-cta: var(--sky);
+  --button-cta: var(--sky);
+  --button-cta-hover: var(--deep);
+  --text-primary: var(--ink);
+  --text-secondary: var(--body);
+  --text-heading: var(--ink);
 }
 
 @theme inline {
-  /* Background Colors */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-white: var(--background-white);
-  --color-slate: var(--background-slate);
-  
-  /* Brand Colors */
+  --color-sky: var(--sky);
+  --color-deep: var(--deep);
+  --color-night: var(--night);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-straw: var(--straw);
+  --color-grass: var(--grass);
+
   --color-doqtra-brown: var(--doqtra-brown);
   --color-doqtra-beige: var(--doqtra-beige);
   --color-doqtra-teal: var(--doqtra-teal);
-  --color-doqtra-teal-dark: var(--doqtra-teal-dark);
-  --color-doqtra-gold: var(--doqtra-gold);
-  --color-doqtra-gold-dark: var(--doqtra-gold-dark);
   --color-doqtra-slate: var(--doqtra-slate);
-  --color-doqtra-slate-light: var(--doqtra-slate-light);
-  
-  /* Semantic Color Variants */
   --color-primary: var(--color-primary);
-  --color-primary-hover: var(--color-primary-hover);
   --color-secondary: var(--color-secondary);
-  --color-secondary-hover: var(--color-secondary-hover);
   --color-accent: var(--color-accent);
-  --color-accent-hover: var(--color-accent-hover);
   --color-neutral: var(--color-neutral);
   --color-neutral-light: var(--color-neutral-light);
-  
-  /* Text Colors */
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-heading: var(--text-heading);
-  --color-text-primary-mang: var(--text-primary-mang);
+  --color-cta: var(--color-cta);
 
-  
-  /* Button Colors */
-  --color-button-primary: var(--button-primary);
-  --color-button-primary-hover: var(--button-primary-hover);
-  --color-button-secondary: var(--button-secondary);
-  --color-button-secondary-hover: var(--button-secondary-hover);
-  
-  /* Typography */
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-inter);
-  --font-display: var(--font-clash);
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--ink);
+    font-family: var(--font-geist), system-ui, sans-serif;
+    letter-spacing: -0.011em;
+  }
+
+  h1, h2 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-weight: 300;
+    font-optical-sizing: auto;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Inter", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+/* Faint dot grid used on the blue panels and the workflow canvas */
+@utility dot-grid {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Typography Hierarchy */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-heading);
-  font-family: var(--font-clash), sans-serif;
-  font-weight: 100;
-  line-height: 1.2;
+/* Client names under the hero: a loop when motion is welcome, a plain row otherwise. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 4%, #000 20%, #000 80%, transparent 96%);
 }
 
-a
-{
-  color: var(--text-primary-mang);
-  text-decoration: none;
-  transition: color 0.5s;
+.marquee-track {
+  display: flex;
+  width: max-content;
 }
 
-p {
-  color: var(--text-primary);
-  line-height: 1.6;
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    margin-inline: auto;
+  }
+
+  .marquee-track > [aria-hidden] {
+    display: none;
+  }
 }
 
-.text-secondary {
-  color: var(--text-secondary);
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 90s linear infinite;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Hero copy arrives line by line, then the window rises behind the hills. */
+  .stagger-in > * {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stagger-in > :nth-child(2) { animation-delay: 0.07s; }
+  .stagger-in > :nth-child(3) { animation-delay: 0.14s; }
+  .stagger-in > :nth-child(4) { animation-delay: 0.21s; }
+
+  .window-in {
+    --rise: 8rem;
+    animation: rise 1.2s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Blocks rise once as they scroll in; data-reveal is set by Reveal.tsx. */
+  .reveal[data-reveal='wait'] {
+    opacity: 0;
+    transform: translateY(4rem);
+  }
+  .reveal[data-reveal='on'] {
+    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .panel-grass {
+    transform: translate3d(var(--px, 0), var(--py, 0), 0);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Light passing over a block of the website mock-up */
+  .sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), transparent);
+    mix-blend-mode: overlay;
+    transform: translateX(-101%);
+  }
+  .sweep[data-active] {
+    outline: 1.5px solid #fff;
+    outline-offset: 3px;
+  }
+  .sweep[data-active]::after {
+    animation: sweep 0.7s ease-out;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-window {
+      animation: hero-window linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 420px;
+    }
+
+    .hero-front {
+      animation: hero-front linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 900px;
+    }
+  }
+
+  .flow-line {
+    stroke-dasharray: 5 7;
+    animation: flow 1.4s linear infinite;
+  }
 }
 
-/* Button Styles */
-.btn-primary {
-  background-color: var(--color-secondary);
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-.btn-primary:hover {
-  background-color: var(--color-secondary-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--rise, 2rem)); }
 }
 
-.btn-secondary {
-  background-color: transparent;
-  color: var(--color-primary);
-  border: 2px solid var(--color-primary);
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.3s ease;
-  cursor: pointer;
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
-.btn-secondary:hover {
-  background-color: var(--color-primary);
-  color: white;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(60, 36, 21, 0.3);
+@keyframes sweep {
+  to { transform: translateX(101%); }
 }
 
-/* Semantic Color Utility Classes */
-.text-primary { color: var(--color-primary); }
-.text-secondary { color: var(--color-secondary); }
-.text-accent { color: var(--color-accent); }
-.text-neutral { color: var(--color-neutral); }
-.text-neutral-light { color: var(--color-neutral-light); }
-.text-cta { color: var(--color-cta); }
+@keyframes hero-window {
+  from { transform: translateY(72px); }
+}
 
-.bg-primary { background-color: var(--color-primary); }
-.bg-secondary { background-color: var(--color-secondary); }
-.bg-accent { background-color: var(--color-accent); }
-.bg-neutral { background-color: var(--color-neutral); }
-.bg-cta { background-color: var(--color-cta); }
-.bg-market-primary { background-color: var(--color-market-primary); }
-.bg-market-secondary { background-color: var(--color-market-secondary); }
+@keyframes hero-front {
+  to { transform: translateY(-36px); }
+}
 
-.border-primary { border-color: var(--color-primary); }
-.border-secondary { border-color: var(--color-secondary); }
-.border-accent { border-color: var(--color-accent); }
-.border-neutral { border-color: var(--color-neutral); }
-.border-cta { border-color: var(--color-cta); }
-.border-market-primary { border-color: var(--color-market-primary); }
-.border-market-secondary { border-color: var(--color-market-secondary); }
-
-.hover\:text-primary:hover { color: var(--color-primary); }
-.hover\:text-secondary:hover { color: var(--color-secondary); }
-.hover\:text-accent:hover { color: var(--color-accent); }
-.hover\:text-cta:hover { color: var(--button-cta-hover); }
-
-.hover\:bg-primary:hover { background-color: var(--color-primary); }
-.hover\:bg-secondary:hover { background-color: var(--color-secondary); }
-.hover\:bg-accent:hover { background-color: var(--color-accent); }
-.hover\:bg-cta:hover { background-color: var(--button-cta-hover); }
+@keyframes flow {
+  to { stroke-dashoffset: -24; }
+}
 
 /* Consultation Modal Styles */
 .consultation-modal-overlay {
@@ -423,116 +432,4 @@ p {
 /* Body scroll lock when modal is open */
 body.modal-open {
   overflow: hidden;
-}
-
-/* Let's Talk Section Styles */
-.lets-talk-section {
-  background-color: #ffffff;
-  padding: 80px 20px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  color: #333;
-}
-
-.lets-talk-heading {
-  font-size: 48px;
-  font-weight: 200;
-  margin-bottom: 16px;
-}
-
-.lets-talk-subheading {
-  font-size: 18px;
-  color: #6c757d;
-  margin-bottom: 80px;
-}
-
-.lets-talk-process-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 40px;
-  margin-bottom: 80px;
-}
-
-.lets-talk-step {
-  max-width: 320px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-weight: 200;
-}
-
-.lets-talk-step-number {
-  font-size: 64px;
-  font-weight: bold;
-  color: var(--color-secondary);
-  line-height: 1;
-}
-
-.lets-talk-step-title {
-  font-size: 20px;
-  font-weight: 200;
-  margin-top: 24px;
-  margin-bottom: 12px;
-  text-align: center;
-}
-
-.lets-talk-step-description {
-  font-size: 15px;
-  color: #6c757d;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.lets-talk-dots {
-  font-size: 24px;
-  color: #d1d5db;
-  letter-spacing: 8px;
-  align-self: flex-start;
-  margin-top: 25px;
-}
-
-.lets-talk-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 36px;
-  font-size: 16px;
-  font-weight: bold;
-  color: #ffffff;
-  background: linear-gradient(180deg, #865839, #946952);
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
-}
-
-.lets-talk-button:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 8px 25px rgba(255, 148, 103, 0);
-}
-
-.lets-talk-icon {
-  margin-right: 12px;
-}
-
-/* Responsive adjustments for Let's Talk section */
-@media (max-width: 768px) {
-  .lets-talk-process-container {
-    flex-direction: column;
-    gap: 20px;
-  }
-  
-  .lets-talk-dots {
-    display: none;
-  }
-  
-  .lets-talk-heading {
-    font-size: 36px;
-  }
-  
-  .lets-talk-section {
-    padding: 60px 20px;
-  }
 }

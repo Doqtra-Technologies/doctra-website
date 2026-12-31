@@ -1,6 +1,5 @@
-'use client';
-
-import { openCalendlyPopup } from '@/utils/calendly';
+import { BookButton } from './BookButton';
+import { ScenePanel } from './ScenePanel';
 
 interface CallToActionProps {
   title: string;
@@ -10,24 +9,13 @@ interface CallToActionProps {
 
 export function CallToAction({ title, description, buttonText }: CallToActionProps) {
   return (
-    <section className="py-20 bg-doqtra-beige">
-      <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl font-medium mb-6 text-primary">
-          {title}
-        </h2>
-        <p className="text-lg text-neutral mb-8 max-w-2xl mx-auto">
-          {description}
-        </p>
-        <button 
-          onClick={openCalendlyPopup}
-          className="bg-cta text-white px-8 py-4 rounded-full font-normal uppercase tracking-wide hover:bg-cta hover:opacity-90 transition-all duration-300 flex items-center space-x-3 shadow-lg mx-auto inline-flex"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span>{buttonText}</span>
-        </button>
-      </div>
+    <section className="mx-auto max-w-[112rem] px-5 pb-24 sm:px-8 lg:pb-32">
+      <ScenePanel view="reeds" className="flex min-h-[30rem] flex-col items-start justify-center p-8 sm:p-14">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night/85 via-night/50 to-transparent to-70%" />
+        <h2 className="max-w-[11em] text-[clamp(2.4rem,4.6vw,4.1rem)]">{title}</h2>
+        <p className="mt-5 max-w-[30rem] text-lg leading-relaxed text-white/90">{description}</p>
+        <BookButton tone="white" icon className="mt-9">{buttonText}</BookButton>
+      </ScenePanel>
     </section>
   );
 }

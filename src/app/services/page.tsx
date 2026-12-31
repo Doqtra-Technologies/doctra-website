@@ -10,8 +10,8 @@ export default function Services() {
       <ServicesHero />
       <DetailedServices />
       <CallToAction 
-        title="Ready to Transform Your Digital Presence?"
-        description="Let's discuss how Doqtra can help your organization grow with our expert tech solutions."
+        title="Tell us what you want to build"
+        description="A website, an ERP system, an automation or an AI integration. We'll talk through your goals and suggest a plan."
         buttonText="Book a Free Call"
       />
       <LetsTalkSection />

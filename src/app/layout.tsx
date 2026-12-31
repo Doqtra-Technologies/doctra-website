@@ -1,45 +1,47 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import { CustomNavbar } from "@/components/Navbar";
 import { CalendlyScript } from "@/components/CalendlyScript";
 import { StructuredData } from "@/components/StructuredData";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: 'DOQTRA - Digital Solutions for Nonprofits, Faith-Based Organizations & Enterprises',
-    template: '%s | DOQTRA Digital Solutions'
+    default: 'Doqtra Technologies | Websites, ERP Systems, Automation & AI',
+    template: '%s | Doqtra Technologies'
   },
-  description: 'Transform your digital presence with DOQTRA. Expert web development, AI integration, and automated workflows for nonprofits, faith-based organizations, and small to mid-sized enterprises. Book a free consultation today.',
+  description: 'Doqtra Technologies builds custom websites, ERP systems and full stack applications, automates workflows, and integrates AI chatbots and models. Book a free call.',
   keywords: [
+    'Doqtra Technologies',
     'DOQTRA',
-    'DOQTRA digital solutions',
-    'web development',
-    'AI integration',
-    'automated workflows',
-    'nonprofit technology',
-    'faith-based technology solutions',
-    'enterprise software development',
-    'digital transformation',
-    'business automation',
-    'custom web applications',
-    'AI consulting',
+    'custom web development',
+    'website development',
+    'ERP systems',
+    'custom ERP development',
+    'full stack development',
     'workflow automation',
-    'nonprofit web development',
-    'church technology solutions',
-    'small business digital solutions'
+    'n8n automation',
+    'AI integration',
+    'AI chatbots',
+    'custom AI solutions',
+    'restaurant website development',
   ],
-  authors: [{ name: 'DOQTRA Digital Solutions', url: 'https://doqtra.com' }],
+  authors: [{ name: 'Doqtra Technologies', url: 'https://doqtra.com' }],
   creator: 'DOQTRA',
-  publisher: 'DOQTRA Digital Solutions',
+  publisher: 'Doqtra Technologies',
   formatDetection: {
     email: false,
     address: false,
@@ -50,27 +52,27 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'DOQTRA - Digital Solutions for Nonprofits & Enterprises',
-    description: 'Transform your digital presence with expert web development, AI integration, and automated workflows. Serving nonprofits, faith-based organizations, and enterprises.',
+    title: 'Doqtra Technologies | Websites, ERP Systems, Automation & AI',
+    description: 'Doqtra Technologies builds custom websites, ERP systems and full stack applications, automates workflows, and integrates AI chatbots and models. Book a free call.',
     url: 'https://doqtratechnology.netlify.app',
-    siteName: 'DOQTRA Digital Solutions',
+    siteName: 'Doqtra Technologies',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'DOQTRA - Transform Your Digital Presence',
+        url: '/doqtra.jpg',
+        width: 1080,
+        height: 1063,
+        alt: 'Doqtra Technologies logo',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'DOQTRA - Digital Solutions',
-    description: 'Transform your digital presence with expert web development, AI integration, and automated workflows.',
+    card: 'summary',
+    title: 'Doqtra Technologies | Websites, ERP Systems, Automation & AI',
+    description: 'Doqtra Technologies builds custom websites, ERP systems and full stack applications, automates workflows, and integrates AI chatbots and models. Book a free call.',
     creator: '@doqtra',
-    images: ['/og-image.png'],
+    images: ['/doqtra.jpg'],
   },
   robots: {
     index: true,
@@ -86,7 +88,7 @@ export const metadata: Metadata = {
     },
   },
   category: 'technology',
-  classification: 'Business Services, Technology Solutions, Digital Transformation',
+  classification: 'Web Development, ERP Systems, Workflow Automation, AI Integration',
   referrer: 'origin-when-cross-origin',
 };
 
@@ -98,13 +100,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://db.onlinewebfonts.com/c/2fcd723a1a012506da3928146b19364d?family=Clash+Display+Variable" rel="stylesheet" />
         <StructuredData />
       </head>
       <body
-        className={`${inter.variable} font-inter antialiased`}
+        className={`${geist.variable} ${newsreader.variable} antialiased`}
       >
         <CalendlyScript />
         <CustomNavbar />
