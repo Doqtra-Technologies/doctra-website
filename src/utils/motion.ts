@@ -60,3 +60,12 @@ export const ease = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 export function pointerInside(rect: DOMRect) {
   return pointer.active && pointer.x >= rect.left && pointer.x <= rect.right && pointer.y >= rect.top && pointer.y <= rect.bottom;
 }
+
+/** Flags an element while it is out of view so CSS can pause the looping animations inside it. */
+export function pauseOffscreen(el: HTMLElement) {
+  const observer = new IntersectionObserver(([entry]) => {
+    el.toggleAttribute('data-offscreen', !entry.isIntersecting);
+  });
+  observer.observe(el);
+  return () => observer.disconnect();
+}

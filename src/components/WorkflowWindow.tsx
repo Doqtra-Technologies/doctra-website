@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ease, pointer, useFrame } from '@/utils/motion';
+import { ease, pauseOffscreen, pointer, useFrame } from '@/utils/motion';
 import { Icon, type IconName } from './ui';
 
 const steps: { icon: IconName; title: string; text: string }[] = [
@@ -29,21 +29,21 @@ export function WorkflowWindow() {
   const [published, setPublished] = useState(false);
 
   const draw = useCallback(() => {
+    /* Measure everything before writing, so the browser lays out once. */
+    const sizes = nodes.current.map((node) => ({ width: node?.offsetWidth ?? 0, height: node?.offsetHeight ?? 0 }));
     nodes.current.forEach((node, i) => {
       const { x, y } = positions.current[i];
       if (node) node.style.transform = `translate(${x}px, ${y}px)`;
     });
     links.current.forEach((link, i) => {
-      const from = nodes.current[i];
-      const to = nodes.current[i + 1];
-      if (!link || !from || !to) return;
+      if (!link) return;
       const a = positions.current[i];
       const b = positions.current[i + 1];
-      const x1 = a.x + from.offsetWidth;
-      const y1 = a.y + from.offsetHeight / 2;
-      const y2 = b.y + to.offsetHeight / 2;
+      const x1 = a.x + sizes[i].width;
+      const y1 = a.y + sizes[i].height / 2;
+      const y2 = b.y + sizes[i + 1].height / 2;
       const pull = Math.max(24, Math.abs(b.x - x1) / 2);
-      link.setAttribute('d', to.offsetWidth ? `M${x1} ${y1}C${x1 + pull} ${y1} ${b.x - pull} ${y2} ${b.x} ${y2}` : '');
+      link.setAttribute('d', sizes[i + 1].width ? `M${x1} ${y1}C${x1 + pull} ${y1} ${b.x - pull} ${y2} ${b.x} ${y2}` : '');
     });
   }, []);
 
@@ -68,6 +68,8 @@ export function WorkflowWindow() {
       clearTimeout(saveTimer.current);
     };
   }, [arrange]);
+
+  useEffect(() => (root.current ? pauseOffscreen(root.current) : undefined), []);
 
   useFrame(root, (dt) => {
     const targetX = pointer.active ? (pointer.y / innerHeight - 0.6) * -7 : 0;

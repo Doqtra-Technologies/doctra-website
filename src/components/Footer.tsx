@@ -7,7 +7,6 @@ const columns = [
     title: 'Navigation',
     links: [
       ['About', '/about'],
-      ['Markets', '/markets'],
       ['Our Work', '/clients'],
       ['Services', '/services'],
       ['Contact', '/contact'],

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ComponentProps } from 'react';
-import { prefersReducedMotion } from '@/utils/motion';
+import { pauseOffscreen, prefersReducedMotion } from '@/utils/motion';
 
 /** Rises into place the first time it scrolls into view. Visible without JavaScript. */
 export function Reveal({ className = '', ...props }: ComponentProps<'div'>) {
@@ -22,6 +22,8 @@ export function Reveal({ className = '', ...props }: ComponentProps<'div'>) {
       delete el.dataset.reveal;
     };
   }, []);
+
+  useEffect(() => (ref.current ? pauseOffscreen(ref.current) : undefined), []);
 
   return <div ref={ref} className={`reveal ${className}`} {...props} />;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import { CustomNavbar } from "@/components/Navbar";
-import { CalendlyScript } from "@/components/CalendlyScript";
+import { Footer } from "@/components/Footer";
 import { StructuredData } from "@/components/StructuredData";
 
 const geist = Geist({
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://doqtratechnology.netlify.app'),
   alternates: {
-    canonical: '/',
+    canonical: './',
   },
   openGraph: {
     title: 'Doqtra Technologies | Websites, ERP Systems, Automation & AI',
@@ -105,9 +105,9 @@ export default function RootLayout({
       <body
         className={`${geist.variable} ${newsreader.variable} antialiased`}
       >
-        <CalendlyScript />
         <CustomNavbar />
-        {children}
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

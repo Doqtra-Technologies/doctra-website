@@ -54,7 +54,7 @@ export function CustomNavbar() {
       onKeyDown={(event) => event.key === "Escape" && closeAll()}
     >
       <div className="flex h-[4.75rem] items-center gap-12 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-3.5" aria-label="Doqtra Home">
+        <Link href="/" className="flex items-center gap-3.5">
           <Image src="/doqtra-mark-white.png" alt="" width={491} height={397} priority className="h-11 w-auto" />
           <span className="flex flex-col leading-none">
             <span className="text-xl font-semibold tracking-tight">DOQTRA</span>

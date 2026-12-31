@@ -3,11 +3,10 @@ import { CompanyValues } from "@/components/CompanyValues";
 import { LocationSection } from "@/components/LocationSection";
 import { CallToAction } from "@/components/CallToAction";
 import LetsTalkSection from "@/components/LetsTalkSection";
-import { Footer } from "@/components/Footer";
 
 export default function About() {
   return (
-    <div className="min-h-screen">
+    <>
       <AboutHero />
       <CompanyValues />
       <LocationSection />
@@ -17,7 +16,6 @@ export default function About() {
         buttonText="Book a Free Call"
       />
       <LetsTalkSection />
-      <Footer />
-    </div>
+    </>
   );
 }

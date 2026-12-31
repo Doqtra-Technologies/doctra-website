@@ -70,9 +70,13 @@ type Renderer = {
   canvas: HTMLCanvasElement;
   gl: WebGL2RenderingContext;
   uniforms: Record<string, WebGLUniformLocation | null>;
+  /** Sends the hill images to the GPU at the canvas's current size. */
+  upload: () => void;
 };
 
-function createRenderer(): Renderer | null {
+const canvasWidth = (el: HTMLElement) => Math.round(Math.min(el.clientWidth * Math.min(devicePixelRatio, 1.5), 1920));
+
+async function createRenderer(): Promise<Omit<Renderer, 'upload'> | null> {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { antialias: false, failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
@@ -85,6 +89,11 @@ function createRenderer(): Renderer | null {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
+  /* Let the driver compile in the background instead of blocking the page on the result. */
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+    await new Promise((resolve) => setTimeout(resolve, 30));
+  }
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   gl.useProgram(program);
 
@@ -118,33 +127,64 @@ export function Hills({ className = '', priority = false }: { className?: string
   useEffect(() => {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
-    const made = createRenderer();
-    if (!made) return;
-    renderer.current = made;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    /* Compile shaders only when the hills are near the screen and the page has settled. */
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      timer = setTimeout(async () => {
+        const made = await createRenderer();
+        if (!made) return;
+        if (cancelled) made.gl.getExtension('WEBGL_lose_context')?.loseContext();
+        else stop = startWind(el, made);
+      }, 600);
+    }, { rootMargin: '300px' });
+    observer.observe(el);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      clearTimeout(timer);
+      stop?.();
+    };
+  }, []);
+
+  function startWind(el: HTMLDivElement, made: Omit<Renderer, 'upload'>) {
     const { canvas, gl } = made;
     canvas.className = 'absolute inset-x-0 top-0 w-full';
     canvas.style.aspectRatio = `1 / ${SCENE_H}`;
     el.append(canvas);
 
-    const cleanups = [backRef.current, frontRef.current].map((img, unit) => {
-      if (!img) return () => {};
+    const images = [backRef.current, frontRef.current].map((img, unit) => {
       const texture = gl.createTexture();
-      const upload = () => {
-        if (!img.naturalWidth || gl.isContextLost()) return;
-        gl.activeTexture(gl.TEXTURE0 + unit);
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        loaded.current[unit] = true;
+      return async () => {
+        if (!img?.complete || !img.naturalWidth) return;
+        /* Decode and resize off the main thread; the bitmap arrives with premultiplied alpha. */
+        const bitmap = await createImageBitmap(img, {
+          premultiplyAlpha: 'premultiply',
+          resizeWidth: Math.min(img.naturalWidth, canvasWidth(el)),
+          resizeQuality: 'high',
+        }).catch(() => null);
+        if (!bitmap) return;
+        if (renderer.current?.gl === gl && !gl.isContextLost()) {
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          loaded.current[unit] = true;
+        }
+        bitmap.close();
       };
-      if (img.complete) upload();
-      img.addEventListener('load', upload);
-      return () => img.removeEventListener('load', upload);
     });
+    const upload = () => images.forEach((send) => send());
+    renderer.current = { ...made, upload };
+    backRef.current?.addEventListener('load', upload);
+    frontRef.current?.addEventListener('load', upload);
+    const sources = [backRef.current, frontRef.current];
+    upload();
 
     const lost = () => {
       renderer.current = null;
@@ -155,12 +195,12 @@ export function Hills({ className = '', priority = false }: { className?: string
 
     return () => {
       canvas.removeEventListener('webglcontextlost', lost);
-      cleanups.forEach((clean) => clean());
+      sources.forEach((img) => img?.removeEventListener('load', upload));
       loaded.current = [false, false];
       lost();
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }
 
   useFrame(root, (dt, now) => {
     const el = root.current;
@@ -169,8 +209,10 @@ export function Hills({ className = '', priority = false }: { className?: string
     const { canvas, gl, uniforms } = r;
 
     const rect = el.getBoundingClientRect();
-    const width = Math.round(Math.min(rect.width * Math.min(devicePixelRatio, 1.5), 1920));
+    const width = canvasWidth(el);
     if (canvas.width !== width) {
+      /* The first pass already uploaded at this size; later ones follow a resize. */
+      if (el.dataset.live !== undefined) r.upload();
       canvas.width = width;
       canvas.height = Math.round(width * SCENE_H);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -200,8 +242,8 @@ export function Hills({ className = '', priority = false }: { className?: string
   const imageClass = 'absolute inset-x-0 w-full group-data-live/hills:opacity-0';
   return (
     <div ref={root} aria-hidden="true" className={`group/hills pointer-events-none relative left-1/2 aspect-[100/38] w-[max(100.4%,900px)] -translate-x-1/2 ${className}`}>
-      <Image ref={backRef} src={hillsBack} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} className={`${imageClass} top-0`} />
-      <Image ref={frontRef} src={hillsFront} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} className={`${imageClass} hero-front top-[22%]`} />
+      <Image ref={backRef} src={hillsBack} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={50} className={`${imageClass} top-0`} />
+      <Image ref={frontRef} src={hillsFront} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={50} className={`${imageClass} hero-front top-[22%]`} />
     </div>
   );
 }

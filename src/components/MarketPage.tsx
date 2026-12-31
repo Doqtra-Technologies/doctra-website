@@ -1,6 +1,5 @@
 import { BookButton } from './BookButton';
 import { CallToAction } from './CallToAction';
-import { Footer } from './Footer';
 import { Reveal } from './Reveal';
 import { PageHero } from './Scene';
 import { FeatureList, SectionHeading } from './ui';
@@ -16,7 +15,7 @@ interface MarketPageProps {
 
 export function MarketPage({ title, intro, challenge, solutionsIntro, solutions, cta }: MarketPageProps) {
   return (
-    <div className="min-h-screen">
+    <>
       <PageHero title={title} description={intro}>
         <BookButton tone="night" icon>Get Free Consultation</BookButton>
       </PageHero>
@@ -45,7 +44,6 @@ export function MarketPage({ title, intro, challenge, solutionsIntro, solutions,
       <div className="pt-24 lg:pt-32">
         <CallToAction title={cta.title} description={cta.description} buttonText="Get Started Today" />
       </div>
-      <Footer />
-    </div>
+    </>
   );
 }
