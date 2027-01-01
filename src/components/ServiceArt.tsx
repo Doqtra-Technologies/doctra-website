@@ -3,17 +3,18 @@
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
 import type { Dictionary } from '@/i18n';
 import { ease, pointer, pointerInside, prefersReducedMotion, useFrame } from '@/utils/motion';
-import { Icon, type IconName } from './ui';
+import type { BrandName } from './icons';
+import { BrandIcon, Icon, type IconName } from './ui';
 
 type ArtText = { text: Dictionary['art'] };
 
 const panelRect = (el: HTMLElement) => (el.closest('[data-panel]') ?? el).getBoundingClientRect();
 
 /* Home positions inside a 320 x 224 box; `scale` below maps them to the rendered size. */
-const discs: { icon: IconName; x: number; y: number; className: string }[] = [
-  { icon: 'mail', x: 92, y: 84, className: 'size-24' },
-  { icon: 'bolt', x: 172, y: 146, className: 'size-[4.5rem]' },
-  { icon: 'calendar', x: 254, y: 62, className: 'size-14' },
+const discs: { icon: BrandName; x: number; y: number; className: string }[] = [
+  { icon: 'gmail', x: 92, y: 84, className: 'size-24' },
+  { icon: 'n8n', x: 172, y: 146, className: 'size-[4.5rem]' },
+  { icon: 'googlecalendar', x: 254, y: 62, className: 'size-14' },
 ];
 const linkLengths = discs.slice(1).map((d, i) => Math.hypot(d.x - discs[i].x, d.y - discs[i].y));
 
@@ -90,7 +91,7 @@ export function AutomateArt() {
 
   return (
     <div ref={root} aria-hidden="true" className="relative z-10 mx-auto aspect-[320/224] w-full max-w-80">
-      <svg viewBox="0 0 320 224" className="absolute inset-0 size-full overflow-visible" fill="none" stroke="white" strokeWidth="3">
+      <svg viewBox="0 0 320 224" className="absolute inset-0 size-full overflow-visible" fill="none" stroke="var(--pine)" strokeWidth="3">
         <path ref={line} className="flow-line" d="M92 84L172 146L254 62" />
       </svg>
       {discs.map((disc, i) => (
@@ -101,9 +102,9 @@ export function AutomateArt() {
           onPointerUp={release}
           onPointerCancel={release}
           style={{ left: `${disc.x / 3.2}%`, top: `${disc.y / 2.24}%`, transform: 'translate(-50%, -50%)' }}
-          className={`absolute flex cursor-grab touch-pan-y select-none items-center justify-center rounded-full bg-white text-ink shadow-xl shadow-night/30 active:cursor-grabbing ${disc.className}`}
+          className={`absolute flex cursor-grab touch-pan-y select-none items-center justify-center rounded-full bg-cream text-ink shadow-xl shadow-pine/30 active:cursor-grabbing ${disc.className}`}
         >
-          <Icon name={disc.icon} className="size-[42%]" />
+          <BrandIcon name={disc.icon} className={disc.icon === 'n8n' ? 'size-[62%]' : 'size-[42%]'} />
         </span>
       ))}
     </div>
@@ -153,43 +154,43 @@ export function BuildArt({ text }: ArtText) {
     'data-active': active === index ? '' : undefined,
     onPointerEnter: () => setActive(index),
   });
-  const screenClass = 'transition-[translate,border-color] duration-300 hover:-translate-y-1.5 hover:border-white/80';
+  const screenClass = 'transition-[translate,border-color] duration-300 hover:-translate-y-1.5 hover:border-sage';
 
   return (
     <div ref={root} aria-hidden="true" className="relative z-10 mx-auto h-56 w-full max-w-[34rem]">
-      <div {...screen(text.desktop)} className={`absolute left-0 top-0 h-48 w-[82%] border border-white/25 bg-night/55 ${screenClass}`}>
-        <div className="flex h-7 items-center gap-1.5 border-b border-white/20 px-3">
-          <i className="size-2 rounded-full bg-white/50" />
-          <i className="size-2 rounded-full bg-white/50" />
-          <i className="size-2 rounded-full bg-white/50" />
+      <div {...screen(text.desktop)} className={`absolute left-0 top-0 h-48 w-[82%] border border-line bg-cream shadow-xl shadow-pine/15 ${screenClass}`}>
+        <div className="flex h-7 items-center gap-1.5 border-b border-line px-3">
+          <i className="size-2 rounded-full bg-mint" />
+          <i className="size-2 rounded-full bg-mint" />
+          <i className="size-2 rounded-full bg-mint" />
         </div>
         <div className="grid h-[calc(100%-1.75rem)] grid-cols-[1.2fr_1fr] gap-4 p-4">
           <div className="flex flex-col gap-2.5">
             <div {...block(0)} className="sweep space-y-2.5">
-              <i className="block h-4 w-11/12 bg-white" />
-              <i className="block h-4 w-2/3 bg-white" />
+              <i className="block h-4 w-11/12 bg-pine" />
+              <i className="block h-4 w-2/3 bg-pine" />
             </div>
             <div {...block(1)} className="sweep mt-1 space-y-2.5">
-              <i className="block h-1.5 w-full bg-white/45" />
-              <i className="block h-1.5 w-4/5 bg-white/45" />
+              <i className="block h-1.5 w-full bg-ink/25" />
+              <i className="block h-1.5 w-4/5 bg-ink/25" />
             </div>
-            <i {...block(2)} className="sweep mt-auto h-6 w-20 bg-straw" />
+            <i {...block(2)} className="sweep mt-auto h-6 w-20 bg-sage" />
           </div>
-          <div {...block(3)} className="sweep bg-sky" />
+          <div {...block(3)} className="sweep bg-mint" />
         </div>
       </div>
-      <div {...screen(text.mobile)} className={`absolute bottom-0 right-0 flex h-44 w-24 flex-col gap-2 border border-white/30 bg-night p-3 shadow-2xl shadow-night/50 ${screenClass}`}>
-        <i {...block(3)} className="sweep h-12 bg-sky" />
+      <div {...screen(text.mobile)} className={`absolute bottom-0 right-0 flex h-44 w-24 flex-col gap-2 border border-line bg-cream p-3 shadow-2xl shadow-pine/50 ${screenClass}`}>
+        <i {...block(3)} className="sweep h-12 bg-mint" />
         <div {...block(0)} className="sweep mt-1 space-y-2">
-          <i className="block h-2.5 w-full bg-white" />
-          <i className="block h-2.5 w-2/3 bg-white" />
+          <i className="block h-2.5 w-full bg-pine" />
+          <i className="block h-2.5 w-2/3 bg-pine" />
         </div>
-        <i {...block(1)} className="sweep h-1.5 w-full bg-white/45" />
-        <i {...block(2)} className="sweep mt-auto h-5 w-full bg-straw" />
+        <i {...block(1)} className="sweep h-1.5 w-full bg-ink/25" />
+        <i {...block(2)} className="sweep mt-auto h-5 w-full bg-sage" />
       </div>
       <div ref={cursor} className="pointer-events-none absolute left-0 top-0 z-10 motion-reduce:hidden">
-        <svg viewBox="0 0 24 24" className="size-5"><path d="M4 2.5 19.5 12l-7 1.6L9 20.5z" fill="var(--ink)" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>
-        <b className="absolute left-4 top-4 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-medium text-ink shadow-lg shadow-night/40">{label}</b>
+        <svg viewBox="0 0 256 256" className="size-6 overflow-visible"><path d="M220.49,207.8,207.8,220.49a12,12,0,0,1-17,0l-56.57-56.57L115,214.08l-.13.33A15.84,15.84,0,0,1,100.26,224l-.78,0a15.82,15.82,0,0,1-14.41-11L32.8,52.92A15.95,15.95,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.33.13-50.16,19.27,56.57,56.56A12,12,0,0,1,220.49,207.8Z" fill="var(--ink)" stroke="var(--cream)" strokeWidth="14" strokeLinejoin="round" paintOrder="stroke" /></svg>
+        <b className="absolute left-4 top-4 whitespace-nowrap rounded-full bg-cream px-3 py-1 text-xs font-medium text-ink shadow-lg shadow-pine/40">{label}</b>
       </div>
     </div>
   );
@@ -233,21 +234,21 @@ export function AiArt({ text }: ArtText) {
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
         <defs>
           <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="white" stopOpacity="0.2" />
-            <stop offset="1" stopColor="white" stopOpacity="0" />
+            <stop stopColor="var(--sage)" stopOpacity="0.45" />
+            <stop offset="1" stopColor="var(--sage)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={`${curve}L100 100L0 100Z`} fill={`url(#${fill})`} />
-        <path d={curve} fill="none" stroke="white" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        <path d={curve} fill="none" stroke="var(--pine)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
       </svg>
-      <i ref={guide} className="absolute left-0 top-0 border-l border-dashed border-white/50 motion-reduce:hidden" />
+      <i ref={guide} className="absolute left-0 top-0 border-l border-dashed border-pine/50 motion-reduce:hidden" />
       {kinds.map((u, i) => (
         <span key={u} className="absolute" style={{ left: `${u * 100}%`, top: `${curveY(u)}%` }}>
-          <i className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
-          <b className={`absolute bottom-4 left-0 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background-color,color,scale] duration-300 ${i === active ? 'scale-110 bg-white text-ink' : 'bg-night text-white'}`}>{text.kinds[i]}</b>
+          <i className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine" />
+          <b className={`absolute bottom-4 left-0 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background-color,color,scale] duration-300 ${i === active ? 'scale-110 bg-fern text-cream' : 'bg-cream text-ink'}`}>{text.kinds[i]}</b>
         </span>
       ))}
-      <i ref={dot} className="absolute left-0 top-0 -ml-2 -mt-2 size-4 rounded-full bg-straw ring-4 ring-straw/30 motion-reduce:hidden" />
+      <i ref={dot} className="absolute left-0 top-0 -ml-2 -mt-2 size-4 rounded-full bg-fern ring-4 ring-sage/40 motion-reduce:hidden" />
     </div>
   );
 }
@@ -271,19 +272,19 @@ export function ErpArt({ text }: ArtText) {
 
   return (
     <div aria-hidden="true" className="relative z-10 mx-auto h-56 w-full max-w-96">
-      <svg viewBox="0 0 320 224" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none" stroke="white">
+      <svg viewBox="0 0 320 224" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none" stroke="var(--pine)">
         {moduleLines.map((d, i) => (
           <path key={d} d={d} className="flow-line transition-[stroke-opacity] duration-300" vectorEffect="non-scaling-stroke" strokeWidth={i === active ? 3 : 1.5} strokeOpacity={i === active ? 1 : 0.4} />
         ))}
       </svg>
-      <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl font-semibold text-ink shadow-xl shadow-night/30">ERP</span>
+      <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-xl font-semibold text-ink shadow-xl shadow-pine/30">ERP</span>
       {modules.map((icon, i) => (
         <span
           key={icon}
           data-active={i === active ? '' : undefined}
           onPointerEnter={() => { hovering.current = true; setActive(i); }}
           onPointerLeave={() => { hovering.current = false; }}
-          className={`absolute flex w-32 items-center gap-2.5 border p-3 text-sm font-medium transition-colors duration-300 sm:w-36 ${moduleSpots[i]} ${i === active ? 'border-white bg-white text-ink' : 'border-white/30 bg-night text-white'}`}
+          className={`absolute flex w-32 items-center gap-2.5 border p-3 text-sm font-medium transition-colors duration-300 sm:w-36 ${moduleSpots[i]} ${i === active ? 'border-fern bg-fern text-cream' : 'border-line bg-cream text-ink'}`}
         >
           <Icon name={icon} className="size-5" />
           {text.modules[i]}

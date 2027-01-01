@@ -13,7 +13,7 @@ interface BookButtonProps {
 /* Start loading on hover or focus so the popup opens without a wait. A failure is handled on click. */
 const warmUp = () => { loadCalendly().catch(() => {}); };
 
-export function BookButton({ children, tone = 'sky', icon = false, className = '' }: BookButtonProps) {
+export function BookButton({ children, tone = 'fern', icon = false, className = '' }: BookButtonProps) {
   return (
     <button type="button" onPointerEnter={warmUp} onFocus={warmUp} onClick={openCalendlyPopup} className={`${buttonBase} ${buttonClass[tone]} ${className}`}>
       {icon && <Icon name="calendar" className="size-[1.1rem]" />}

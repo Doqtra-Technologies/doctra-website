@@ -8,7 +8,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ title, description, icon, bgColor, iconColor }: ServiceCardProps) {
   return (
-    <div className="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+    <div className="bg-cream p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
       <div className={`w-16 h-16 ${bgColor} rounded-lg flex items-center justify-center mb-6`}>
         <div className={iconColor}>
           {icon}

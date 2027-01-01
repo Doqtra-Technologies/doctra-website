@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Dictionary } from "@/i18n";
@@ -55,18 +54,12 @@ export function CustomNavbar({ lang, text }: NavbarProps) {
   return (
     <nav
       ref={navRef}
-      className="sticky top-0 z-50 bg-sky text-white"
+      className="sticky top-0 z-50 bg-blush text-ink"
       aria-label={text.label}
       onKeyDown={(event) => event.key === "Escape" && closeAll()}
     >
       <div className="flex h-[4.75rem] items-center gap-12 px-5 sm:px-8">
-        <Link href={localePath(lang, "/")} className="flex items-center gap-3.5">
-          <Image src="/doqtra-mark-white.png" alt="" width={491} height={397} priority className="h-11 w-auto" />
-          <span className="flex flex-col leading-none">
-            <span className="text-xl font-semibold tracking-tight">DOQTRA</span>
-            <span className="mt-1 text-xs text-white/90">Technologies</span>
-          </span>
-        </Link>
+        <Link href={localePath(lang, "/")} aria-label="DOQTRA Technologies" className="text-[1.75rem] font-semibold leading-none tracking-[-0.04em] text-pine">DOQTRA</Link>
 
         <div className="hidden items-center gap-8 text-[0.95rem] font-medium lg:flex">
           {links.map(([label, href]) => (
@@ -84,10 +77,10 @@ export function CustomNavbar({ lang, text }: NavbarProps) {
               <Icon name="down" className={`size-3.5 transition-transform ${marketsOpen ? "rotate-180" : ""}`} />
             </button>
             {marketsOpen && (
-              <ul id="markets-menu" className="absolute left-0 top-full mt-5 w-72 bg-white p-2 text-ink shadow-2xl shadow-night/30">
+              <ul id="markets-menu" className="absolute left-0 top-full mt-5 w-72 bg-cream p-2 text-ink shadow-2xl shadow-pine/25">
                 {markets.map(([label, href]) => (
                   <li key={href}>
-                    <Link href={localePath(lang, href)} onClick={closeAll} aria-current={current(href)} className="block px-4 py-3 hover:bg-mist aria-[current=page]:text-sky">{label}</Link>
+                    <Link href={localePath(lang, href)} onClick={closeAll} aria-current={current(href)} className="block px-4 py-3 hover:bg-mist aria-[current=page]:text-fern">{label}</Link>
                   </li>
                 ))}
               </ul>
@@ -97,7 +90,7 @@ export function CustomNavbar({ lang, text }: NavbarProps) {
 
         <div className="ml-auto hidden items-center gap-5 lg:flex">
           <LanguageSwitcher lang={lang} label={text.language} />
-          <BookButton tone="white" icon className="!px-5 !py-3">{text.contact}</BookButton>
+          <BookButton tone="cream" icon className="!px-5 !py-3">{text.contact}</BookButton>
         </div>
 
         <button
@@ -113,11 +106,11 @@ export function CustomNavbar({ lang, text }: NavbarProps) {
       </div>
 
       {menuOpen && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto bg-white px-5 pb-8 pt-3 text-ink shadow-2xl shadow-night/30 lg:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto bg-cream px-5 pb-8 pt-3 text-ink shadow-2xl shadow-pine/25 lg:hidden">
           <ul className="divide-y divide-line text-lg">
             {[...links, ...markets].map(([label, href]) => (
               <li key={href}>
-                <Link href={localePath(lang, href)} onClick={closeAll} aria-current={current(href)} className="block py-3.5 aria-[current=page]:text-sky">{label}</Link>
+                <Link href={localePath(lang, href)} onClick={closeAll} aria-current={current(href)} className="block py-3.5 aria-[current=page]:text-fern">{label}</Link>
               </li>
             ))}
           </ul>

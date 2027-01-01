@@ -2,27 +2,7 @@
 
 import { useState, useCallback, memo } from 'react';
 import ConsultationModal from './ConsultationModal';
-
-// Memoized Calendar Icon Component
-const CalendarIcon = memo(() => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-    <line x1="16" y1="2" x2="16" y2="6"/>
-    <line x1="8" y1="2" x2="8" y2="6"/>
-    <line x1="3" y1="10" x2="21" y2="10"/>
-  </svg>
-));
-
-CalendarIcon.displayName = "CalendarIcon";
-
-// Memoized Arrow Icon Component
-const ArrowIcon = memo(() => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/>
-  </svg>
-));
-
-ArrowIcon.displayName = "ArrowIcon";
+import { Icon } from './ui';
 
 export const FreeConsultationSection = memo(() => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -61,10 +41,10 @@ export const FreeConsultationSection = memo(() => {
         <div className="mb-8 sm:mb-12">
           <button
             onClick={openModal}
-            className="inline-flex items-center bg-cta text-white px-8 py-4 sm:px-10 sm:py-5 lg:px-12 lg:py-6 text-base sm:text-lg font-medium uppercase tracking-wide rounded-full hover:bg-cta/90 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 border-2 border-cta hover:border-cta/80"
+            className="inline-flex items-center bg-cta text-cream px-8 py-4 sm:px-10 sm:py-5 lg:px-12 lg:py-6 text-base sm:text-lg font-medium uppercase tracking-wide rounded-full hover:bg-cta/90 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 border-2 border-cta hover:border-cta/80"
             aria-label="Request your free consultation"
           >
-            <CalendarIcon />
+            <Icon name="calendar" />
             <span className="ml-3">Book a Free Call</span>
           </button>
         </div>
@@ -73,9 +53,7 @@ export const FreeConsultationSection = memo(() => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-3xl mx-auto">
           <div className="text-center">
             <div className="w-12 h-12 sm:w-14 sm:h-14 bg-cta/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 sm:w-7 sm:h-7 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+              <Icon name="review" className="w-6 h-6 sm:w-7 sm:h-7 text-cta" />
             </div>
             <h3 className="text-sm sm:text-base font-semibold text-primary mb-2 uppercase tracking-wide">
               Free Analysis
@@ -87,9 +65,7 @@ export const FreeConsultationSection = memo(() => {
 
           <div className="text-center">
             <div className="w-12 h-12 sm:w-14 sm:h-14 bg-cta/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 sm:w-7 sm:h-7 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <Icon name="strategy" className="w-6 h-6 sm:w-7 sm:h-7 text-cta" />
             </div>
             <h3 className="text-sm sm:text-base font-semibold text-primary mb-2 uppercase tracking-wide">
               Custom Strategy
@@ -101,9 +77,7 @@ export const FreeConsultationSection = memo(() => {
 
           <div className="text-center">
             <div className="w-12 h-12 sm:w-14 sm:h-14 bg-cta/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 sm:w-7 sm:h-7 text-cta" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <Icon name="clock" className="w-6 h-6 sm:w-7 sm:h-7 text-cta" />
             </div>
             <h3 className="text-sm sm:text-base font-semibold text-primary mb-2 uppercase tracking-wide">
               Quick Response

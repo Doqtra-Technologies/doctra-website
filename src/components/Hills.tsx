@@ -56,6 +56,11 @@ vec4 grass(sampler2D tex, vec2 q, float height, float seed) {
   uv = vec2((uv.x - .5) * .955 + .5, uv.y / height);
   if (uv.y < 0. || uv.y > 1.) return vec4(0.);
   vec4 c = texture(tex, uv);
+  /* Moving the image between pixels softens it, so restore the blade edges against the neighbouring texels. */
+  vec2 t = 1. / vec2(textureSize(tex, 0));
+  vec3 around = texture(tex, uv + vec2(t.x, 0.)).rgb + texture(tex, uv - vec2(t.x, 0.)).rgb
+              + texture(tex, uv + vec2(0., t.y)).rgb + texture(tex, uv - vec2(0., t.y)).rgb;
+  c.rgb = max(c.rgb + (c.rgb - around * .25) * 1.1 * smoothstep(.9, 1., c.a), 0.);
   c.rgb *= 1. + (gust - .5) * .2 + near * .07;
   return vec4(min(c.rgb, c.a), c.a);
 }
@@ -74,7 +79,7 @@ type Renderer = {
   upload: () => void;
 };
 
-const canvasWidth = (el: HTMLElement) => Math.round(Math.min(el.clientWidth * Math.min(devicePixelRatio, 1.5), 1920));
+const canvasWidth = (el: HTMLElement) => Math.round(Math.min(el.clientWidth * Math.min(devicePixelRatio, 2), 2400));
 
 async function createRenderer(): Promise<Omit<Renderer, 'upload'> | null> {
   const canvas = document.createElement('canvas');
@@ -242,8 +247,8 @@ export function Hills({ className = '', priority = false }: { className?: string
   const imageClass = 'absolute inset-x-0 w-full group-data-live/hills:opacity-0';
   return (
     <div ref={root} aria-hidden="true" className={`group/hills pointer-events-none relative left-1/2 aspect-[100/38] w-[max(100.4%,900px)] -translate-x-1/2 ${className}`}>
-      <Image ref={backRef} src={hillsBack} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={50} className={`${imageClass} top-0`} />
-      <Image ref={frontRef} src={hillsFront} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={50} className={`${imageClass} hero-front top-[22%]`} />
+      <Image ref={backRef} src={hillsBack} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} top-0`} />
+      <Image ref={frontRef} src={hillsFront} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} hero-front top-[22%]`} />
     </div>
   );
 }

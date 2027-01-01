@@ -19,7 +19,7 @@ export function OurServicesSection({ lang }: LangProps) {
       <ul className="mt-12 border-t border-line">
         {services.map((service) => (
           <li key={service.key} className="border-b border-line">
-            <Link href={localePath(lang, service.href)} className="group grid items-center gap-x-8 gap-y-4 py-8 transition-colors hover:text-sky sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_4fr_6fr_auto] lg:py-10">
+            <Link href={localePath(lang, service.href)} className="group grid items-center gap-x-8 gap-y-4 py-8 transition-colors hover:text-fern sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_4fr_6fr_auto] lg:py-10">
               <ServiceIcon name={service.icon} />
               <h3 className="text-2xl font-medium tracking-tight lg:text-3xl">{text[service.key].title}</h3>
               <p className="max-w-[38rem] leading-relaxed text-body sm:col-start-2 lg:col-start-auto">{text[service.key].text}</p>

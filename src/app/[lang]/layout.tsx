@@ -1,4 +1,4 @@
-import { Geist, Newsreader } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "../globals.css";
 import { CustomNavbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -6,16 +6,9 @@ import { StructuredData } from "@/components/StructuredData";
 import { getDictionary } from "@/i18n";
 import { isLang, languages } from "@/i18n/config";
 
-const geist = Geist({
-  variable: "--font-geist",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
   display: "swap",
 });
 
@@ -39,7 +32,7 @@ export default async function RootLayout({
         <StructuredData lang={lang} />
       </head>
       <body
-        className={`${geist.variable} ${newsreader.variable} antialiased`}
+        className={`${outfit.variable} antialiased`}
       >
         <CustomNavbar lang={lang} text={nav} />
         <main>{children}</main>

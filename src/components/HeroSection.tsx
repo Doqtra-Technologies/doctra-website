@@ -18,7 +18,7 @@ function ClientMarquee({ lang }: LangProps) {
         {Array.from({ length: LOOP_COPIES }, (_, copy) => (
           <ul key={copy} aria-hidden={copy > 0 || undefined} className="flex shrink-0 items-center gap-12 pr-12 sm:gap-24 sm:pr-24">
             {clientNames.map((client) => (
-              <li key={client}><Link href={localePath(lang, '/clients')} tabIndex={copy > 0 ? -1 : undefined} className="whitespace-nowrap hover:text-straw">{client}</Link></li>
+              <li key={client}><Link href={localePath(lang, '/clients')} tabIndex={copy > 0 ? -1 : undefined} className="whitespace-nowrap hover:text-blush">{client}</Link></li>
             ))}
           </ul>
         ))}
@@ -30,22 +30,22 @@ function ClientMarquee({ lang }: LangProps) {
 export function HeroSection({ lang }: LangProps) {
   const { hero: text, workflow } = getDictionary(lang);
   return (
-    <section className="relative overflow-hidden bg-sky text-white">
+    <section className="relative overflow-hidden bg-blush text-ink">
       <div className="stagger-in mx-auto max-w-4xl px-5 pt-10 text-center sm:pt-12">
-        <p className="inline-flex items-center gap-2.5 rounded-full border border-white/35 py-1.5 pl-1.5 pr-4 text-left text-[0.8rem] font-medium">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-sky"><Icon name="bolt" className="size-4" /></span>
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-ink/30 py-1.5 pl-1.5 pr-4 text-left text-[0.8rem] font-medium">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-fern text-cream"><Icon name="automation" className="size-4" /></span>
           {text.badge}
         </p>
         <h1 className="mt-6 text-[clamp(2.9rem,6.4vw,5.2rem)]">
           {text.titleTop} <br className="hidden sm:block" />
           {text.titleBottom}
         </h1>
-        <p className="mx-auto mt-6 max-w-[41rem] text-lg leading-relaxed text-white/90">
+        <p className="mx-auto mt-6 max-w-[41rem] text-lg leading-relaxed text-body">
           {text.text}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <BookButton tone="night" icon>{text.book}</BookButton>
-          <Link href={localePath(lang, '/services')} className={`${buttonBase} ${buttonClass.outline}`}>
+          <BookButton icon>{text.book}</BookButton>
+          <Link href={localePath(lang, '/services')} className={`${buttonBase} ${buttonClass.cream}`}>
             {text.services}
           </Link>
         </div>
@@ -56,7 +56,7 @@ export function HeroSection({ lang }: LangProps) {
         <div className="pointer-events-none relative pt-44">
           <Hills priority />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06300f] to-transparent pb-8 pt-28">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-pine to-transparent pb-8 pt-28 text-cream">
           <ClientMarquee lang={lang} />
         </div>
       </div>

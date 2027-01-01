@@ -6,19 +6,19 @@ import { Icon, type IconName } from './ui';
 /* Same order as the values in the dictionary. */
 const styles: { icon: IconName; className: string; iconClass: string }[] = [
   {
-    icon: 'heart',
-    className: 'bg-sky text-white',
-    iconClass: 'bg-white text-sky',
+    icon: 'dedication',
+    className: 'bg-blush text-ink',
+    iconClass: 'bg-cream text-fern',
   },
   {
-    icon: 'bolt',
-    className: 'bg-straw text-ink',
-    iconClass: 'bg-night text-white',
+    icon: 'innovation',
+    className: 'bg-mint text-ink',
+    iconClass: 'bg-cream text-fern',
   },
   {
-    icon: 'people',
-    className: 'bg-[#17500f] text-white',
-    iconClass: 'bg-white text-grass',
+    icon: 'partnership',
+    className: 'bg-sage text-ink',
+    iconClass: 'bg-cream text-fern',
   },
 ];
 
@@ -31,7 +31,7 @@ export function CompanyValues({ lang }: LangProps) {
         {text.values.map((value, i) => (
           <Reveal key={value.title} style={{ transitionDelay: `${i * 100}ms` }} className={`flex min-h-[24rem] flex-col justify-between p-8 ${styles[i].className}`}>
             <span className={`flex size-16 items-center justify-center rounded-full ${styles[i].iconClass}`}>
-              <Icon name={styles[i].icon} className="size-7" />
+              <Icon name={styles[i].icon} className="size-8" />
             </span>
             <div>
               <h3 className="text-2xl font-medium tracking-tight">{value.title}</h3>

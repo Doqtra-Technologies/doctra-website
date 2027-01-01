@@ -12,7 +12,7 @@ export function LocationSection({ lang }: LangProps) {
           <p className="text-lg leading-relaxed text-body">
             {text.locationText}
           </p>
-          <a href={text.locationUrl} className="mt-7 inline-flex items-center gap-3 border-b border-ink pb-1 font-medium hover:border-sky hover:text-sky">
+          <a href={text.locationUrl} className="mt-7 inline-flex items-center gap-3 border-b border-ink pb-1 font-medium hover:border-fern hover:text-fern">
             <Icon name="pin" />
             {text.locationLink}
           </a>

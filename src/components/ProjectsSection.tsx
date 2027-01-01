@@ -20,7 +20,7 @@ export function ProjectsSection({ lang, limit }: LangProps & { limit?: number })
         {shown.map((project, i) => (
           /* Wide and narrow swap sides on every row; an odd one out fills its row. */
           <Reveal key={project.name} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={i === shown.length - 1 && i % 2 === 0 ? 'lg:col-span-12' : i % 4 === 0 || i % 4 === 3 ? 'lg:col-span-7' : 'lg:col-span-5'}>
-            <div className={`group h-64 overflow-hidden bg-night sm:h-96 ${i === shown.length - 1 && i % 2 === 0 ? 'lg:h-[44rem]' : 'lg:h-[28rem]'}`}>
+            <div className={`group h-64 overflow-hidden bg-mint sm:h-96 ${i === shown.length - 1 && i % 2 === 0 ? 'lg:h-[44rem]' : 'lg:h-[28rem]'}`}>
               <Image
                 src={project.image}
                 alt={`${text.alt} ${project.name}`}
@@ -29,13 +29,13 @@ export function ProjectsSection({ lang, limit }: LangProps & { limit?: number })
               />
             </div>
             <h3 className="mt-5 text-2xl font-medium tracking-tight">{project.name}</h3>
-            <p className="mt-1 font-medium text-sky">{project.kind}</p>
+            <p className="mt-1 font-medium text-fern">{project.kind}</p>
             <p className="mt-3 max-w-[36rem] leading-relaxed text-body">{project.description}</p>
           </Reveal>
         ))}
       </div>
       {limit && (
-        <Link href={localePath(lang, '/clients')} className="mt-14 inline-flex items-center gap-3 border-b border-ink pb-1 text-lg font-medium hover:border-sky hover:text-sky">
+        <Link href={localePath(lang, '/clients')} className="mt-14 inline-flex items-center gap-3 border-b border-ink pb-1 text-lg font-medium hover:border-fern hover:text-fern">
           {text.all}
           <Icon name="arrow" />
         </Link>

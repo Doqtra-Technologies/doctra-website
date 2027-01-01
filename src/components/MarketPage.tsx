@@ -16,7 +16,7 @@ export function MarketPage({ lang, market }: MarketPageProps) {
   return (
     <>
       <PageHero title={title} description={intro}>
-        <BookButton tone="night" icon>{text.consult}</BookButton>
+        <BookButton icon>{text.consult}</BookButton>
       </PageHero>
 
       <section className="mx-auto grid max-w-[112rem] gap-8 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:py-32">
@@ -29,7 +29,7 @@ export function MarketPage({ lang, market }: MarketPageProps) {
           <SectionHeading title={text.solutions} description={solutionsIntro} />
           <div className="mt-14 grid gap-5 md:grid-cols-2">
             {items.map((solution) => (
-              <Reveal key={solution.title} className="flex flex-col bg-white p-7 sm:p-10">
+              <Reveal key={solution.title} className="flex flex-col bg-cream p-7 sm:p-10">
                 <h3 className="text-2xl font-medium tracking-tight">{solution.title}</h3>
                 <p className="mb-8 mt-3 max-w-[34rem] leading-relaxed text-body">{solution.text}</p>
                 <h4 className="mb-3 mt-auto font-medium">{text.features}</h4>

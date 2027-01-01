@@ -5,7 +5,7 @@ import type { Dictionary } from '@/i18n';
 import { ease, pauseOffscreen, pointer, useFrame } from '@/utils/motion';
 import { Icon, type IconName } from './ui';
 
-const stepIcons: IconName[] = ['calendar', 'bulb', 'code'];
+const stepIcons: IconName[] = ['calendar', 'strategy', 'build'];
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
@@ -119,7 +119,7 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
   return (
     <div ref={root} role="group" aria-label={text.label} className="hero-window absolute inset-x-0 top-0 mx-auto h-[27rem] w-[min(92%,70rem)] [perspective:1600px]">
       <div className="window-in h-full">
-        <div ref={tilt} className="flex h-full bg-white text-left text-ink shadow-2xl shadow-night/40 will-change-transform">
+        <div ref={tilt} className="flex h-full bg-cream text-left text-ink shadow-2xl shadow-pine/30 will-change-transform">
           <div aria-hidden="true" className="hidden w-52 shrink-0 border-r border-line p-5 md:block">
             <p className="text-lg font-semibold">DOQTRA</p>
             <p className="mt-7 text-xs text-body">{text.services}</p>
@@ -132,21 +132,21 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex h-14 shrink-0 items-center gap-3 border-b border-line px-4 text-sm sm:px-5">
               <span className="mr-auto truncate"><span className="hidden text-body lg:inline">{text.services} / </span>{text.items[0]}<span className="hidden sm:inline"> (n8n)</span></span>
-              <span className="hidden items-center gap-2 text-grass lg:flex"><i className="size-2 rounded-full bg-grass" />{saving ? text.saving : text.saved}</span>
+              <span className="hidden items-center gap-2 text-fern lg:flex"><i className="size-2 rounded-full bg-fern" />{saving ? text.saving : text.saved}</span>
               <span className="hidden items-center sm:flex">
                 <button type="button" className={toolClass} aria-label={text.zoomOut} onClick={() => setZoom((z) => clamp(z - 0.1, 0.7, 1.3))}>−</button>
                 <span className="w-11 text-center tabular-nums">{Math.round(zoom * 100)}%</span>
                 <button type="button" className={toolClass} aria-label={text.zoomIn} onClick={() => setZoom((z) => clamp(z + 0.1, 0.7, 1.3))}>+</button>
                 <button type="button" className={`${toolClass} px-3`} onClick={reset}>{text.reset}</button>
               </span>
-              <button type="button" onClick={() => setPublished((p) => !p)} className={`shrink-0 rounded-full px-4 py-1.5 font-medium text-white transition-colors ${published ? 'bg-grass' : 'bg-night'}`}>
+              <button type="button" onClick={() => setPublished((p) => !p)} className={`shrink-0 rounded-full px-4 py-1.5 font-medium text-cream transition-colors ${published ? 'bg-fern' : 'bg-pine'}`}>
                 {published ? text.published : text.publish}
               </button>
             </div>
             <div className="relative flex-1 overflow-hidden bg-mist">
               <div aria-hidden="true" className="dot-grid absolute inset-0 text-ink/15" />
               <div ref={stage} className="absolute inset-0 origin-top transition-transform duration-300 ease-out" style={{ transform: `scale(${zoom})` }}>
-                <svg aria-hidden="true" className="absolute inset-0 size-full overflow-visible" fill="none" stroke="var(--sky)" strokeWidth="2">
+                <svg aria-hidden="true" className="absolute inset-0 size-full overflow-visible" fill="none" stroke="var(--sage)" strokeWidth="2">
                   {text.steps.slice(1).map((step, i) => (
                     <path key={step.title} ref={(el) => { links.current[i] = el; }} className="flow-line" />
                   ))}
@@ -159,10 +159,10 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
                     onPointerMove={move}
                     onPointerUp={release}
                     onPointerCancel={release}
-                    className={`absolute left-0 top-0 w-36 cursor-grab touch-pan-y select-none border border-line bg-white p-3 transition-shadow hover:border-sky/40 hover:shadow-lg hover:shadow-night/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sky data-dragging:shadow-xl sm:w-52 sm:p-3.5 ${i === 2 ? 'hidden lg:block' : ''}`}
+                    className={`absolute left-0 top-0 w-36 cursor-grab touch-pan-y select-none border border-line bg-cream p-3 transition-shadow hover:border-sage/60 hover:shadow-lg hover:shadow-pine/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sage data-dragging:shadow-xl sm:w-52 sm:p-3.5 ${i === 2 ? 'hidden lg:block' : ''}`}
                   >
                     <p className="flex items-center gap-2.5 text-sm font-medium leading-tight">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sky text-white"><Icon name={stepIcons[i]} className="size-3.5" /></span>
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-fern text-cream"><Icon name={stepIcons[i]} className="size-4" /></span>
                       {step.title}
                     </p>
                     <p className="mt-2.5 text-xs text-body">{step.text}</p>

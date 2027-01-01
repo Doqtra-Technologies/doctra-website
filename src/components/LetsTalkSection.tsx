@@ -13,8 +13,8 @@ export default function LetsTalkSection({ lang }: LangProps) {
           {text.steps.map((step, index) => (
             <li key={step.title} className="lg:pr-12">
               <div className="flex items-center lg:-mr-12">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-sky text-lg font-medium text-white">{index + 1}</span>
-                <span aria-hidden="true" className={`h-px flex-1 bg-sky/35 ${index === text.steps.length - 1 ? 'lg:hidden' : ''}`} />
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-fern text-lg font-medium text-cream">{index + 1}</span>
+                <span aria-hidden="true" className={`h-px flex-1 bg-sage/60 ${index === text.steps.length - 1 ? 'lg:hidden' : ''}`} />
               </div>
               <h3 className="mt-7 max-w-[17em] text-2xl font-medium leading-tight tracking-tight">{step.title}</h3>
               <p className="mt-4 max-w-[32rem] leading-relaxed text-body">{step.text}</p>

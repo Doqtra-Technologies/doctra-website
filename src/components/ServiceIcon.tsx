@@ -24,7 +24,7 @@ export type ServiceIconName = keyof typeof shapes;
 export function ServiceIcon({ name, className = 'size-14' }: { name: ServiceIconName; className?: string }) {
   return (
     <svg viewBox="0 0 256 256" className={`shrink-0 ${className}`} aria-hidden="true">
-      <path d={shapes[name].tone} fill="var(--straw)" />
+      <path d={shapes[name].tone} fill="var(--mint)" />
       <path d={shapes[name].line} fill="currentColor" />
     </svg>
   );

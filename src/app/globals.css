@@ -1,48 +1,54 @@
 @import "tailwindcss";
 
 :root {
-  /* Scene palette: cobalt sky, grass, straw seed heads */
-  --sky: #1b46e8;
-  --deep: #122c9c;
-  --night: #0b1437;
-  --ink: #0c0f1a;
-  --body: #4a5164;
-  --mist: #eef1f8;
-  --line: #d9deea;
-  --straw: #ffe2b6;
-  --grass: #2c7a12;
+  /* Brand palette: blush sky, cream page, mint and sage hills */
+  --blush: #f6e3e9;
+  --cream: #fef9f3;
+  --mint: #b8cfb3;
+  --sage: #84a182;
+
+  /* Darker greens for text and buttons, which sage is too light to carry */
+  --fern: #4a6a50;
+  --pine: #35503f;
+  --ink: #22332a;
+  --body: #4b5a50;
+
+  /* Pale mint for section bands and hover states, and hairlines */
+  --mist: #e9f0e5;
+  --line: #d8e0d2;
 
   /* Names used by the consultation form and older sections */
   --doqtra-brown: var(--ink);
-  --doqtra-beige: #ffffff;
-  --doqtra-teal: var(--sky);
+  --doqtra-beige: var(--cream);
+  --doqtra-teal: var(--fern);
   --doqtra-slate: var(--body);
   --color-primary: var(--ink);
-  --color-primary-hover: var(--night);
-  --color-secondary: var(--sky);
-  --color-secondary-hover: var(--deep);
-  --color-accent: var(--grass);
-  --color-accent-hover: var(--grass);
+  --color-primary-hover: var(--pine);
+  --color-secondary: var(--fern);
+  --color-secondary-hover: var(--pine);
+  --color-accent: var(--fern);
+  --color-accent-hover: var(--fern);
   --color-neutral: var(--body);
   --color-neutral-light: var(--body);
-  --color-cta: var(--sky);
-  --button-cta: var(--sky);
-  --button-cta-hover: var(--deep);
+  --color-cta: var(--fern);
+  --button-cta: var(--fern);
+  --button-cta-hover: var(--pine);
   --text-primary: var(--ink);
   --text-secondary: var(--body);
   --text-heading: var(--ink);
 }
 
 @theme inline {
-  --color-sky: var(--sky);
-  --color-deep: var(--deep);
-  --color-night: var(--night);
+  --color-blush: var(--blush);
+  --color-cream: var(--cream);
+  --color-mint: var(--mint);
+  --color-sage: var(--sage);
+  --color-fern: var(--fern);
+  --color-pine: var(--pine);
   --color-ink: var(--ink);
   --color-body: var(--body);
   --color-mist: var(--mist);
   --color-line: var(--line);
-  --color-straw: var(--straw);
-  --color-grass: var(--grass);
 
   --color-doqtra-brown: var(--doqtra-brown);
   --color-doqtra-beige: var(--doqtra-beige);
@@ -55,8 +61,7 @@
   --color-neutral-light: var(--color-neutral-light);
   --color-cta: var(--color-cta);
 
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
 }
 
 @layer base {
@@ -66,18 +71,15 @@
   }
 
   body {
-    background: #ffffff;
+    background: var(--cream);
     color: var(--ink);
-    font-family: var(--font-geist), system-ui, sans-serif;
-    letter-spacing: -0.011em;
+    font-family: var(--font-outfit), system-ui, sans-serif;
   }
 
   h1, h2 {
-    font-family: var(--font-newsreader), Georgia, serif;
-    font-weight: 300;
-    font-optical-sizing: auto;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
@@ -95,7 +97,7 @@
   }
 }
 
-/* Faint dot grid used on the blue panels and the workflow canvas */
+/* Faint dot grid used on the scene panels and the workflow canvas */
 @utility dot-grid {
   background-image: radial-gradient(currentColor 1px, transparent 1px);
   background-size: 28px 28px;
@@ -175,7 +177,7 @@
     transform: translateX(-101%);
   }
   .sweep[data-active] {
-    outline: 1.5px solid #fff;
+    outline: 1.5px solid var(--sage);
     outline-offset: 3px;
   }
   .sweep[data-active]::after {
@@ -254,14 +256,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(34, 51, 42, 0.5);
 }
 
 .consultation-modal-content {
   position: relative;
-  background-color: white;
+  background-color: var(--cream);
   border-radius: 0.5rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 25px 50px -12px rgba(34, 51, 42, 0.25);
   max-width: 56rem;
   width: 100%;
   margin: 0 1rem;
@@ -273,13 +275,13 @@
   position: absolute;
   top: 1rem;
   right: 1rem;
-  color: #6b7280;
+  color: var(--body);
   z-index: 10;
   transition: color 0.2s;
 }
 
 .consultation-modal-close:hover {
-  color: #374151;
+  color: var(--ink);
 }
 
 .consultation-modal-header {
@@ -289,7 +291,7 @@
 .consultation-modal-title {
   font-size: 1.875rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--ink);
   margin-bottom: 1.5rem;
   text-align: center;
 }
@@ -321,14 +323,14 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
 .consultation-form-input {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--line);
   border-radius: 0.5rem;
   transition: all 0.2s;
 }
@@ -336,30 +338,30 @@
 .consultation-form-input:focus {
   outline: none;
   ring: 2px;
-  ring-color: #3b82f6;
+  ring-color: var(--sage);
   border-color: transparent;
 }
 
 .consultation-form-select {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--line);
   border-radius: 0.5rem;
-  background-color: white;
+  background-color: var(--cream);
   transition: all 0.2s;
 }
 
 .consultation-form-select:focus {
   outline: none;
   ring: 2px;
-  ring-color: #3b82f6;
+  ring-color: var(--sage);
   border-color: transparent;
 }
 
 .consultation-form-textarea {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--line);
   border-radius: 0.5rem;
   resize: vertical;
   transition: all 0.2s;
@@ -368,7 +370,7 @@
 .consultation-form-textarea:focus {
   outline: none;
   ring: 2px;
-  ring-color: #3b82f6;
+  ring-color: var(--sage);
   border-color: transparent;
 }
 
@@ -394,20 +396,20 @@
 .consultation-checkbox-input {
   width: 1rem;
   height: 1rem;
-  color: #2563eb;
-  border-color: #d1d5db;
+  color: var(--fern);
+  border-color: var(--line);
   border-radius: 0.25rem;
   transition: all 0.2s;
 }
 
 .consultation-checkbox-input:focus {
   ring: 2px;
-  ring-color: #3b82f6;
+  ring-color: var(--sage);
 }
 
 .consultation-checkbox-text {
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--ink);
 }
 
 .consultation-submit-container {
@@ -416,22 +418,22 @@
 }
 
 .consultation-submit-button {
-  background: linear-gradient(to right, #3b82f6, #14b8a6);
-  color: white;
+  background: var(--fern);
+  color: var(--cream);
   padding: 1rem 2rem;
   border-radius: 9999px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   transition: all 0.3s;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 15px -3px rgba(34, 51, 42, 0.1);
   border: none;
   cursor: pointer;
 }
 
 .consultation-submit-button:hover {
-  background: linear-gradient(to right, #2563eb, #0d9488);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  background: var(--pine);
+  box-shadow: 0 20px 25px -5px rgba(34, 51, 42, 0.1);
 }
 
 /* Body scroll lock when modal is open */
