@@ -10,8 +10,8 @@ const buildSchema = (description: string) => ({
       name: 'Doqtra Technologies',
       alternateName: 'DOQTRA',
       url,
-      logo: `${url}/doqtra.jpg`,
-      image: `${url}/doqtra.jpg`,
+      logo: `${url}/doqtra-logo.png`,
+      image: `${url}/og.jpg`,
       description,
       telephone: '+918904445302',
       address: {

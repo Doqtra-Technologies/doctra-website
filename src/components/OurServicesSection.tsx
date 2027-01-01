@@ -1,33 +1,47 @@
 import Link from 'next/link';
+import coast from '@/assets/scenes/coconut-coast.webp';
+import loneTree from '@/assets/scenes/lone-tree.webp';
+import meadow from '@/assets/scenes/meadow.webp';
+import teaTerraces from '@/assets/scenes/tea-terraces.webp';
 import { getDictionary } from '@/i18n';
 import { localePath, type LangProps } from '@/i18n/config';
-import { ServiceIcon, type ServiceIconName } from './ServiceIcon';
-import { Icon } from './ui';
+import { ScenePanel } from './ScenePanel';
+import { ServiceDiscs } from './ServiceDiscs';
+import type { ServiceIconName } from './ServiceIcon';
+import { Icon, SectionHeading, type IconName } from './ui';
 
-const services: { key: 'web' | 'erp' | 'automation' | 'ai'; icon: ServiceIconName; href: string }[] = [
-  { key: 'web', icon: 'website', href: '/services#web-development' },
-  { key: 'erp', icon: 'erp', href: '/services#erp-systems' },
-  { key: 'automation', icon: 'workflow', href: '/services#automated-workflows' },
-  { key: 'ai', icon: 'assistant', href: '/services#ai-integration' },
-];
+/* Wide and narrow cards mirror the order used in ExpertiseSection. */
+const services = [
+  { key: 'web', icon: 'website', related: ['build', 'calendar'], href: '/services#web-development', scene: { image: coast }, span: 'lg:col-span-5' },
+  { key: 'erp', icon: 'erp', related: ['box', 'chart'], href: '/services#erp-systems', scene: { image: teaTerraces, className: 'object-[75%_50%]' }, span: 'lg:col-span-3' },
+  { key: 'automation', icon: 'workflow', related: ['mail', 'calendar'], href: '/services#automated-workflows', scene: { image: meadow }, span: 'lg:col-span-3' },
+  { key: 'ai', icon: 'assistant', related: ['review', 'people'], href: '/services#ai-integration', scene: { image: loneTree, className: 'origin-top object-[10%_0%] lg:object-top' }, span: 'lg:col-span-5' },
+] satisfies { key: 'web' | 'erp' | 'automation' | 'ai'; icon: ServiceIconName; related: [IconName, IconName]; href: string; scene: object; span: string }[];
 
 export function OurServicesSection({ lang }: LangProps) {
   const { build: text } = getDictionary(lang);
   return (
     <section className="mx-auto max-w-[112rem] px-5 pb-24 sm:px-8 lg:pb-32">
-      <h2 className="max-w-[12em] text-[clamp(2.4rem,4.6vw,4.1rem)]">{text.title}</h2>
-      <ul className="mt-12 border-t border-line">
-        {services.map((service) => (
-          <li key={service.key} className="border-b border-line">
-            <Link href={localePath(lang, service.href)} className="group grid items-center gap-x-8 gap-y-4 py-8 transition-colors hover:text-fern sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_4fr_6fr_auto] lg:py-10">
-              <ServiceIcon name={service.icon} />
-              <h3 className="text-2xl font-medium tracking-tight lg:text-3xl">{text[service.key].title}</h3>
-              <p className="max-w-[38rem] leading-relaxed text-body sm:col-start-2 lg:col-start-auto">{text[service.key].text}</p>
-              <Icon name="arrow" className="hidden size-6 transition-transform group-hover:translate-x-1 lg:block" />
-            </Link>
-          </li>
+      <SectionHeading title={text.title} />
+      <div className="mt-14 grid gap-5 lg:grid-cols-8">
+        {services.map((service, i) => (
+          <ScenePanel key={service.key} scene={service.scene} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={`group flex min-h-[31rem] flex-col justify-between p-8 ${service.span}`}>
+            <ServiceDiscs icon={service.icon} related={service.related} />
+            <div className="flex items-end justify-between gap-6 text-cream">
+              <div>
+                <h3 className="text-2xl font-medium tracking-tight">
+                  {/* The link covers the whole card. */}
+                  <Link href={localePath(lang, service.href)} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4">{text[service.key].title}</Link>
+                </h3>
+                <p className="mt-2.5 max-w-lg leading-relaxed">{text[service.key].text}</p>
+              </div>
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-cream text-ink transition-colors group-hover:bg-mint">
+                <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </ScenePanel>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

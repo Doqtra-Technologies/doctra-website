@@ -3,6 +3,7 @@ import { getDictionary } from '@/i18n';
 import { localePath, type LangProps } from '@/i18n/config';
 import { CurrentYear } from './CurrentYear';
 import { Hills } from './Hills';
+import { Logo } from './Logo';
 import { Icon, type IconName } from './ui';
 
 const socials: { name: string; href: string; icon: IconName }[] = [
@@ -81,7 +82,8 @@ export function Footer({ lang }: LangProps) {
       </div>
 
       <div className="relative mt-16">
-        <p itemProp="name" className="text-center text-pine text-[clamp(4.5rem,21vw,24rem)] font-semibold leading-[0.8] tracking-[-0.04em]">DOQTRA</p>
+        <span itemProp="name" className="sr-only">Doqtra Technologies</span>
+        <Logo className="mx-auto w-[82%]" />
         <div className="-mb-[17%] -mt-[7%]">
           <Hills />
         </div>

@@ -1,3 +1,7 @@
+import Image, { type StaticImageData } from 'next/image';
+import loneTree from '@/assets/scenes/lone-tree.webp';
+import meadow from '@/assets/scenes/meadow.webp';
+import teaTerraces from '@/assets/scenes/tea-terraces.webp';
 import { getDictionary } from '@/i18n';
 import type { LangProps } from '@/i18n/config';
 import { BookButton } from './BookButton';
@@ -9,6 +13,12 @@ import { FeatureList, SectionHeading } from './ui';
 interface MarketPageProps extends LangProps {
   market: 'nonprofits' | 'faithBased' | 'enterprises';
 }
+
+const scenes: Record<MarketPageProps['market'], StaticImageData> = {
+  nonprofits: meadow,
+  faithBased: loneTree,
+  enterprises: teaTerraces,
+};
 
 export function MarketPage({ lang, market }: MarketPageProps) {
   const { markets: text } = getDictionary(lang);
@@ -22,6 +32,9 @@ export function MarketPage({ lang, market }: MarketPageProps) {
       <section className="mx-auto grid max-w-[112rem] gap-8 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:py-32">
         <h2 className="max-w-[10em] text-[clamp(2.4rem,4.6vw,4.1rem)]">{challenge.title}</h2>
         <p className="max-w-[38rem] self-end text-xl leading-relaxed text-body lg:justify-self-end">{challenge.text}</p>
+        <Reveal className="mt-4 overflow-hidden lg:col-span-2 lg:mt-8">
+          <Image src={scenes[market]} alt="" sizes="(max-width: 1792px) 100vw, 1792px" className="h-80 w-full object-cover object-top sm:h-auto sm:max-h-[44rem]" />
+        </Reveal>
       </section>
 
       <section className="bg-mist">

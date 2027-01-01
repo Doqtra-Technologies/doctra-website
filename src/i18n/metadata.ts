@@ -32,9 +32,9 @@ export function pageMetadata(lang: Lang, path: string, { title, description }: {
       locale: lang === 'de' ? 'de_DE' : 'en_US',
       alternateLocale: lang === 'de' ? 'en_US' : 'de_DE',
       type: 'website',
-      images: [{ url: '/doqtra.jpg', width: 1080, height: 1063, alt: 'Doqtra Technologies' }],
+      images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Doqtra Technologies' }],
     },
-    twitter: { card: 'summary', title: fullTitle, description, creator: '@doqtra', images: ['/doqtra.jpg'] },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, creator: '@doqtra', images: ['/og.jpg'] },
     robots: {
       index: true,
       follow: true,

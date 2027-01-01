@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { Dictionary } from '@/i18n';
 import { ease, pauseOffscreen, pointer, useFrame } from '@/utils/motion';
+import { Logo } from './Logo';
 import { Icon, type IconName } from './ui';
 
 const stepIcons: IconName[] = ['calendar', 'strategy', 'build'];
@@ -121,7 +122,7 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
       <div className="window-in h-full">
         <div ref={tilt} className="flex h-full bg-cream text-left text-ink shadow-2xl shadow-pine/30 will-change-transform">
           <div aria-hidden="true" className="hidden w-52 shrink-0 border-r border-line p-5 md:block">
-            <p className="text-lg font-semibold">DOQTRA</p>
+            <Logo className="w-24" />
             <p className="mt-7 text-xs text-body">{text.services}</p>
             <ul className="mt-3 space-y-1 text-sm">
               {text.items.map((item, i) => (

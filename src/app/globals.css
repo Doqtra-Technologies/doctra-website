@@ -10,7 +10,7 @@
   /* Darker greens for text and buttons, which sage is too light to carry */
   --fern: #4a6a50;
   --pine: #35503f;
-  --ink: #22332a;
+  --ink: #1d2c25;
   --body: #4b5a50;
 
   /* Pale mint for section bands and hover states, and hairlines */
@@ -256,14 +256,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(34, 51, 42, 0.5);
+  background-color: rgba(29, 44, 37, 0.5);
 }
 
 .consultation-modal-content {
   position: relative;
   background-color: var(--cream);
   border-radius: 0.5rem;
-  box-shadow: 0 25px 50px -12px rgba(34, 51, 42, 0.25);
+  box-shadow: 0 25px 50px -12px rgba(29, 44, 37, 0.25);
   max-width: 56rem;
   width: 100%;
   margin: 0 1rem;
@@ -426,14 +426,14 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   transition: all 0.3s;
-  box-shadow: 0 10px 15px -3px rgba(34, 51, 42, 0.1);
+  box-shadow: 0 10px 15px -3px rgba(29, 44, 37, 0.1);
   border: none;
   cursor: pointer;
 }
 
 .consultation-submit-button:hover {
   background: var(--pine);
-  box-shadow: 0 20px 25px -5px rgba(34, 51, 42, 0.1);
+  box-shadow: 0 20px 25px -5px rgba(29, 44, 37, 0.1);
 }
 
 /* Body scroll lock when modal is open */

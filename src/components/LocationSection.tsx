@@ -1,5 +1,8 @@
+import Image from 'next/image';
+import coast from '@/assets/scenes/coconut-coast.webp';
 import { getDictionary } from '@/i18n';
 import type { LangProps } from '@/i18n/config';
+import { Reveal } from './Reveal';
 import { Icon } from './ui';
 
 export function LocationSection({ lang }: LangProps) {
@@ -18,6 +21,9 @@ export function LocationSection({ lang }: LangProps) {
           </a>
         </div>
       </div>
+      <Reveal className="mt-12 overflow-hidden lg:mt-16">
+        <Image src={coast} alt="" sizes="(max-width: 1792px) 100vw, 1792px" className="h-80 w-full object-cover object-top sm:h-auto sm:max-h-[44rem]" />
+      </Reveal>
     </section>
   );
 }

@@ -7,6 +7,7 @@ import type { Dictionary } from "@/i18n";
 import { localePath, stripLang, type Lang } from "@/i18n/config";
 import { BookButton } from "./BookButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { Logo } from "./Logo";
 import { Icon } from "./ui";
 
 interface NavbarProps {
@@ -59,7 +60,7 @@ export function CustomNavbar({ lang, text }: NavbarProps) {
       onKeyDown={(event) => event.key === "Escape" && closeAll()}
     >
       <div className="flex h-[4.75rem] items-center gap-12 px-5 sm:px-8">
-        <Link href={localePath(lang, "/")} aria-label="DOQTRA Technologies" className="text-[1.75rem] font-semibold leading-none tracking-[-0.04em] text-pine">DOQTRA</Link>
+        <Link href={localePath(lang, "/")} aria-label="DOQTRA Technologies" className="mt-1.5 shrink-0"><Logo className="w-27 lg:w-31" /></Link>
 
         <div className="hidden items-center gap-8 text-[0.95rem] font-medium lg:flex">
           {links.map(([label, href]) => (
