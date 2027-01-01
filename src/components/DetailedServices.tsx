@@ -21,9 +21,9 @@ export function DetailedServices({ lang }: LangProps) {
             {service.art}
           </ScenePanel>
           <div className="self-center">
-            <h2 className="max-w-[10em] text-[clamp(2.2rem,3.8vw,3.4rem)]">{service.title}</h2>
-            <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-body">{service.text}</p>
-            <h3 className="mb-3 mt-8 font-medium">{text.features}</h3>
+            <h2 className="max-w-[10em] text-title">{service.title}</h2>
+            <p className="mt-5 max-w-[38rem] text-lead text-body">{service.text}</p>
+            <h3 className="mb-3 mt-8">{text.features}</h3>
             <FeatureList items={service.features} />
             <BookButton className="mt-8">{text.start}</BookButton>
           </div>

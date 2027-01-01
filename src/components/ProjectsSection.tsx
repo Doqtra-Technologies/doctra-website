@@ -28,7 +28,7 @@ export function ProjectsSection({ lang, limit }: LangProps & { limit?: number })
                 className="size-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
               />
             </div>
-            <h3 className="mt-5 text-2xl font-medium tracking-tight">{project.name}</h3>
+            <h3 className="mt-5 text-subtitle">{project.name}</h3>
             <p className="mt-1 font-medium text-fern">{project.kind}</p>
             <p className="mt-3 max-w-[36rem] leading-relaxed text-body">{project.description}</p>
           </Reveal>

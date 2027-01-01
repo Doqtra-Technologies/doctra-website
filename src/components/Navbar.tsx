@@ -62,7 +62,7 @@ export function CustomNavbar({ lang, text }: NavbarProps) {
       <div className="flex h-[4.75rem] items-center gap-12 px-5 sm:px-8">
         <Link href={localePath(lang, "/")} aria-label="DOQTRA Technologies" className="mt-1.5 shrink-0"><Logo className="w-27 lg:w-31" /></Link>
 
-        <div className="hidden items-center gap-8 text-[0.95rem] font-medium lg:flex">
+        <div className="hidden items-center gap-8 text-base font-medium leading-[1.4] lg:flex">
           {links.map(([label, href]) => (
             <Link key={href} href={localePath(lang, href)} aria-current={current(href)} className={linkClass}>{label}</Link>
           ))}

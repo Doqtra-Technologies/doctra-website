@@ -49,7 +49,7 @@ export function Footer({ lang }: LangProps) {
       <div className="mx-auto max-w-[112rem] px-5 pt-20 sm:px-8 lg:pt-24">
         <div className="grid gap-14 lg:grid-cols-[5fr_7fr]">
           <div>
-            <h2 className="text-[clamp(2.4rem,4.6vw,4.1rem)]">{text.title}</h2>
+            <h2 className="text-title">{text.title}</h2>
             <p className="mt-5 max-w-[26rem] leading-relaxed text-body">
               {text.text}
             </p>
@@ -67,7 +67,7 @@ export function Footer({ lang }: LangProps) {
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             {columns.map((column) => (
               <nav key={column.title} aria-label={`Footer: ${column.title}`}>
-                <h3 className="font-medium text-fern">{column.title}</h3>
+                <h3 className="text-fern">{column.title}</h3>
                 <ul className="mt-4 space-y-3">
                   {column.links.map(([label, href]) => (
                     <li key={href}>

@@ -30,8 +30,8 @@ export function MarketPage({ lang, market }: MarketPageProps) {
       </PageHero>
 
       <section className="mx-auto grid max-w-[112rem] gap-8 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:py-32">
-        <h2 className="max-w-[10em] text-[clamp(2.4rem,4.6vw,4.1rem)]">{challenge.title}</h2>
-        <p className="max-w-[38rem] self-end text-xl leading-relaxed text-body lg:justify-self-end">{challenge.text}</p>
+        <h2 className="max-w-[10em] text-title">{challenge.title}</h2>
+        <p className="max-w-[38rem] self-end text-lead text-body lg:justify-self-end">{challenge.text}</p>
         <Reveal className="mt-4 overflow-hidden lg:col-span-2 lg:mt-8">
           <Image src={scenes[market]} alt="" sizes="(max-width: 1792px) 100vw, 1792px" className="h-80 w-full object-cover object-top sm:h-auto sm:max-h-[44rem]" />
         </Reveal>
@@ -43,9 +43,9 @@ export function MarketPage({ lang, market }: MarketPageProps) {
           <div className="mt-14 grid gap-5 md:grid-cols-2">
             {items.map((solution) => (
               <Reveal key={solution.title} className="flex flex-col bg-cream p-7 sm:p-10">
-                <h3 className="text-2xl font-medium tracking-tight">{solution.title}</h3>
+                <h3 className="text-subtitle">{solution.title}</h3>
                 <p className="mb-8 mt-3 max-w-[34rem] leading-relaxed text-body">{solution.text}</p>
-                <h4 className="mb-3 mt-auto font-medium">{text.features}</h4>
+                <h4 className="mb-3 mt-auto">{text.features}</h4>
                 <FeatureList items={solution.features} />
               </Reveal>
             ))}

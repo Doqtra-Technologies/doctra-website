@@ -7,7 +7,7 @@ import { SectionHeading } from './ui';
 function CardText({ title, text, className = '' }: { title: string; text: string; className?: string }) {
   return (
     <div className={`text-cream ${className}`}>
-      <h3 className="text-2xl font-medium tracking-tight">{title}</h3>
+      <h3 className="text-subtitle">{title}</h3>
       <p className="mt-2.5 leading-relaxed">{text}</p>
     </div>
   );

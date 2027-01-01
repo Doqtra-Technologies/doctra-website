@@ -11,7 +11,7 @@
   --fern: #4a6a50;
   --pine: #35503f;
   --ink: #1d2c25;
-  --body: #4b5a50;
+  --body: #526156;
 
   /* Pale mint for section bands and hover states, and hairlines */
   --mist: #e9f0e5;
@@ -61,7 +61,21 @@
   --color-neutral-light: var(--color-neutral-light);
   --color-cta: var(--color-cta);
 
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-geist), Arial, sans-serif;
+
+  /* Type scale from the DOQTRA typography guide */
+  --text-display: clamp(2.25rem, 1.25rem + 4vw, 4rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.04em;
+  --text-title: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.03em;
+  --text-subtitle: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-subtitle--line-height: 1.25;
+  --text-subtitle--letter-spacing: -0.02em;
+  --text-lead: clamp(1.125rem, 0.95rem + 0.5vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --leading-relaxed: 1.65;
 }
 
 @layer base {
@@ -73,13 +87,13 @@
   body {
     background: var(--cream);
     color: var(--ink);
-    font-family: var(--font-outfit), system-ui, sans-serif;
+    font-family: var(--font-geist), Arial, sans-serif;
+    font-synthesis: none;
+    line-height: 1.65;
   }
 
-  h1, h2 {
+  h1, h2, h3, h4 {
     font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
     text-wrap: balance;
   }
 
@@ -226,7 +240,7 @@
 }
 
 @keyframes hero-window {
-  from { transform: translateY(72px); }
+  from { transform: translateY(20px); }
 }
 
 @keyframes hero-front {

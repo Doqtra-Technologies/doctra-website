@@ -11,8 +11,8 @@ export function ContactHero({ lang }: LangProps) {
     <section className="relative overflow-hidden bg-blush text-ink">
       <div className="mx-auto grid max-w-[112rem] gap-12 px-5 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[7fr_5fr] lg:items-end">
         <div>
-          <h1 className="max-w-[9em] text-[clamp(2.7rem,6.2vw,5.2rem)]">{text.title}</h1>
-          <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-body">
+          <h1 className="max-w-[9em] text-display">{text.title}</h1>
+          <p className="mt-6 max-w-[36rem] text-lead text-body">
             {text.text}
           </p>
         </div>

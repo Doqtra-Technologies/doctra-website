@@ -21,10 +21,10 @@ export function ClientCard({ logo, category, title, text, features, logoLabel, f
         </div>
       </ScenePanel>
       <div className="self-center">
-        <h2 className="text-[clamp(2.2rem,3.8vw,3.4rem)]">{title}</h2>
+        <h2 className="text-title">{title}</h2>
         <p className="mt-3 font-medium text-fern">{category}</p>
-        <p className="mt-5 max-w-[40rem] text-lg leading-relaxed text-body">{text}</p>
-        <h3 className="mb-3 mt-8 font-medium">{featuresTitle}</h3>
+        <p className="mt-5 max-w-[40rem] text-lead text-body">{text}</p>
+        <h3 className="mb-3 mt-8">{featuresTitle}</h3>
         <FeatureList items={features} />
       </div>
     </article>

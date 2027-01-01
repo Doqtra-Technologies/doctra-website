@@ -52,7 +52,7 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
     const pad = Math.max(12, (width - 860) / 2);
     positions.current = stepIcons.map((_, i) => ({
       x: pad + ((width - pad * 2 - nodeWidth) * i) / Math.max(1, shown - 1),
-      y: i % 2 ? 76 : 28,
+      y: i % 2 ? 60 : 20,
     }));
     draw();
   }, [draw]);
@@ -160,7 +160,7 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
                     onPointerMove={move}
                     onPointerUp={release}
                     onPointerCancel={release}
-                    className={`absolute left-0 top-0 w-36 cursor-grab touch-pan-y select-none border border-line bg-cream p-3 transition-shadow hover:border-sage/60 hover:shadow-lg hover:shadow-pine/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sage data-dragging:shadow-xl sm:w-52 sm:p-3.5 ${i === 2 ? 'hidden lg:block' : ''}`}
+                    className={`absolute left-0 top-0 w-40 cursor-grab touch-pan-y select-none border border-line bg-cream p-3 transition-shadow hover:border-sage/60 hover:shadow-lg hover:shadow-pine/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sage data-dragging:shadow-xl sm:w-52 sm:p-3.5 ${i === 2 ? 'hidden lg:block' : ''}`}
                   >
                     <p className="flex items-center gap-2.5 text-sm font-medium leading-tight">
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-fern text-cream"><Icon name={stepIcons[i]} className="size-4" /></span>

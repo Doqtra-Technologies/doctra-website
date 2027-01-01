@@ -40,7 +40,6 @@ export const de: Dictionary = {
     organization: 'Doqtra Technologies entwickelt individuelle Websites, ERP-Systeme und Full-Stack-Anwendungen, automatisiert Abläufe und integriert KI-Modelle für Unternehmen.',
   },
   hero: {
-    badge: 'Websites, ERP-Systeme, Automatisierung, KI',
     titleTop: 'Reibungslose Abläufe,',
     titleBottom: 'perfekte Ergebnisse',
     text: 'Doqtra Technologies entwickelt individuelle Websites, ERP-Systeme und Full-Stack-Anwendungen, automatisiert Ihre Abläufe und bringt KI in Ihr Unternehmen.',

@@ -38,7 +38,6 @@ export const en = {
     organization: 'Doqtra Technologies builds custom websites, ERP systems and full stack applications, automates workflows, and integrates AI models for businesses.',
   },
   hero: {
-    badge: 'Websites, ERP Systems, Automation, AI',
     titleTop: 'Flawless Automation,',
     titleBottom: 'Perfect Results',
     text: 'Doqtra Technologies builds custom websites, ERP systems and full stack applications, automates your workflows, and puts AI to work in your business.',

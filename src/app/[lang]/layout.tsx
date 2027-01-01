@@ -1,4 +1,4 @@
-import { Outfit } from "next/font/google";
+import { Geist } from "next/font/google";
 import "../globals.css";
 import { CustomNavbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -6,9 +6,9 @@ import { StructuredData } from "@/components/StructuredData";
 import { getDictionary } from "@/i18n";
 import { isLang, languages } from "@/i18n/config";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -32,7 +32,7 @@ export default async function RootLayout({
         <StructuredData lang={lang} />
       </head>
       <body
-        className={`${outfit.variable} antialiased`}
+        className={`${geist.variable} antialiased`}
       >
         <CustomNavbar lang={lang} text={nav} />
         <main>{children}</main>

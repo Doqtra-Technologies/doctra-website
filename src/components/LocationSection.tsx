@@ -10,9 +10,9 @@ export function LocationSection({ lang }: LangProps) {
   return (
     <section className="mx-auto max-w-[112rem] px-5 pb-24 sm:px-8 lg:pb-32">
       <div className="grid gap-8 border-t border-line pt-14 lg:grid-cols-2">
-        <h2 className="max-w-[9em] text-[clamp(2.4rem,4.6vw,4.1rem)]">{text.locationTitle}</h2>
+        <h2 className="max-w-[13em] text-title">{text.locationTitle}</h2>
         <div className="max-w-[36rem] lg:justify-self-end">
-          <p className="text-lg leading-relaxed text-body">
+          <p className="text-lead text-body">
             {text.locationText}
           </p>
           <a href={text.locationUrl} className="mt-7 inline-flex items-center gap-3 border-b border-ink pb-1 font-medium hover:border-fern hover:text-fern">

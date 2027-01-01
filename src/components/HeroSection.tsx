@@ -5,7 +5,7 @@ import { localePath, type LangProps } from '@/i18n/config';
 import { BookButton } from './BookButton';
 import { Hills } from './Hills';
 import { WorkflowWindow } from './WorkflowWindow';
-import { Icon, buttonBase, buttonClass } from './ui';
+import { buttonBase, buttonClass } from './ui';
 
 /* Enough copies for one half of the loop to outrun an ultrawide screen. */
 const LOOP_COPIES = 12;
@@ -31,19 +31,15 @@ export function HeroSection({ lang }: LangProps) {
   const { hero: text, workflow } = getDictionary(lang);
   return (
     <section className="relative overflow-hidden bg-blush text-ink">
-      <div className="stagger-in mx-auto max-w-4xl px-5 pt-10 text-center sm:pt-12">
-        <p className="inline-flex items-center gap-2.5 rounded-full border border-ink/30 py-1.5 pl-1.5 pr-4 text-left text-[0.8rem] font-medium">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-fern text-cream"><Icon name="automation" className="size-4" /></span>
-          {text.badge}
-        </p>
-        <h1 className="mt-6 text-[clamp(2.9rem,6.4vw,5.2rem)]">
+      <div className="stagger-in mx-auto max-w-4xl px-5 pt-8 text-center sm:pt-9">
+        <h1 className="text-display">
           {text.titleTop} <br className="hidden sm:block" />
           {text.titleBottom}
         </h1>
-        <p className="mx-auto mt-6 max-w-[41rem] text-lg leading-relaxed text-body">
+        <p className="mx-auto mt-5 max-w-[46rem] text-lead text-body">
           {text.text}
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <BookButton icon>{text.book}</BookButton>
           <Link href={localePath(lang, '/services')} className={`${buttonBase} ${buttonClass.cream}`}>
             {text.services}
@@ -51,9 +47,9 @@ export function HeroSection({ lang }: LangProps) {
         </div>
       </div>
 
-      <div className="relative mt-10">
+      <div className="relative mt-5">
         <WorkflowWindow text={workflow} />
-        <div className="pointer-events-none relative pt-44">
+        <div className="pointer-events-none relative pt-40 lg:pt-24">
           <Hills priority />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-pine to-transparent pb-8 pt-28 text-cream">
