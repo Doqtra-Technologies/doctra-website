@@ -5,7 +5,7 @@ import { localePath, SITE_URL, type Lang } from './config';
 /** Title, description, canonical address and language alternates for one page. */
 export function pageMetadata(lang: Lang, path: string, { title, description }: { title: string; description: string }): Metadata {
   const isHome = path === '/';
-  const fullTitle = isHome ? title : `${title} | Doqtra Technologies`;
+  const fullTitle = isHome ? title : `${title} | Doqtra`;
   const url = SITE_URL + localePath(lang, path);
   return {
     metadataBase: new URL(SITE_URL),
@@ -40,6 +40,8 @@ export function pageMetadata(lang: Lang, path: string, { title, description }: {
       follow: true,
       googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
     },
+    /* Set this in the hosting settings to prove ownership in Google Search Console. */
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
     category: 'technology',
     referrer: 'origin-when-cross-origin',
   };

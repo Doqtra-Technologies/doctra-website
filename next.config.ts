@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
     qualities: [50, 75],
     deviceSizes: [640, 828, 1080, 1200, 1440, 1920, 2400],
   },
+  /* The old Netlify address keeps its visitors and search ranking by sending both to the real domain. */
+  async redirects() {
+    return [{
+      source: "/:path*",
+      has: [{ type: "host", value: "doqtratechnology.netlify.app" }],
+      destination: "https://www.doqtra.com/:path*",
+      permanent: true,
+    }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

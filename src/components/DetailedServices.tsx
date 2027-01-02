@@ -1,17 +1,19 @@
+import Link from 'next/link';
+import { servicePath } from '@/data/services';
 import { getDictionary } from '@/i18n';
-import type { LangProps } from '@/i18n/config';
+import { localePath, type LangProps } from '@/i18n/config';
 import { BookButton } from './BookButton';
 import { ScenePanel } from './ScenePanel';
 import { AiArt, AutomateArt, BuildArt, ErpArt } from './ServiceArt';
-import { FeatureList, Icon, type IconName } from './ui';
+import { Chevron, FeatureList, Icon, moreLink, type IconName } from './ui';
 
 export function DetailedServices({ lang }: LangProps) {
-  const { services: text, art } = getDictionary(lang);
+  const { services: text, servicePages, art } = getDictionary(lang);
   const services = [
-    { id: 'web-development', icon: 'build' as IconName, art: <BuildArt text={art} />, ...text.web },
-    { id: 'erp-systems', icon: 'chart' as IconName, art: <ErpArt text={art} />, ...text.erp },
-    { id: 'automated-workflows', icon: 'clock' as IconName, art: <AutomateArt />, ...text.automation },
-    { id: 'ai-integration', icon: 'innovation' as IconName, view: 'reeds' as const, art: <AiArt text={art} />, ...text.ai },
+    { key: 'web' as const, id: 'web-development', icon: 'build' as IconName, art: <BuildArt text={art} />, ...text.web },
+    { key: 'erp' as const, id: 'erp-systems', icon: 'chart' as IconName, art: <ErpArt text={art} />, ...text.erp },
+    { key: 'automation' as const, id: 'automated-workflows', icon: 'clock' as IconName, art: <AutomateArt />, ...text.automation },
+    { key: 'ai' as const, id: 'ai-integration', icon: 'innovation' as IconName, view: 'reeds' as const, art: <AiArt text={art} />, ...text.ai },
   ];
   return (
     <section className="mx-auto max-w-[80rem] space-y-16 px-5 sm:space-y-24 py-16 sm:py-24 sm:px-8 lg:space-y-32 lg:py-32">
@@ -33,7 +35,12 @@ export function DetailedServices({ lang }: LangProps) {
             <p className="mt-5 max-w-[38rem] text-lead text-body">{service.text}</p>
             <h3 className="mb-3 mt-8">{text.features}</h3>
             <FeatureList items={service.features} />
-            <BookButton className="mt-8">{text.start}</BookButton>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <BookButton>{text.start}</BookButton>
+              <Link href={localePath(lang, servicePath(service.key))} className={moreLink}>
+                {servicePages.more} {service.title}<Chevron />
+              </Link>
+            </div>
           </div>
         </div>
       ))}

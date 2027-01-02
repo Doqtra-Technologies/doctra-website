@@ -15,23 +15,23 @@ export const en = {
   },
   meta: {
     home: {
-      title: 'Doqtra Technologies | Websites, ERP Systems, Automation & AI',
+      title: 'Custom Websites, ERP Systems, Automation & AI | Doqtra',
       description: 'Doqtra Technologies builds custom websites, ERP systems and full stack applications, automates workflows, and integrates AI chatbots and models. Book a free call.',
     },
     about: {
-      title: 'About Us',
+      title: 'About Us: Software Company in Mangalore, India',
       description: 'Doqtra Technologies builds custom websites, ERP systems and AI integrations for clients worldwide from Mangalore, India.',
     },
     services: {
-      title: 'Services: Websites, ERP, Automation & AI',
+      title: 'Web Development, ERP, Automation & AI Services',
       description: 'Custom web development, ERP systems, automated workflows with n8n and AI integration, planned around your business goals.',
     },
     clients: {
-      title: 'Our Work',
-      description: 'Products and websites Doqtra Technologies has designed and built for clients, including Gourmetica, File Tailored and DailyDine.',
+      title: 'Our Work: Client Websites & Products',
+      description: 'Products and websites Doqtra Technologies has designed and built for clients, including Gourmetica, File Tailored, DailyDine and Shiktra Technologies.',
     },
     contact: {
-      title: 'Contact',
+      title: 'Contact Us for a Free Quote',
       description: 'Get a quote for your website, ERP system, automation or AI integration. Book a free call or send us an email.',
     },
     keywords: ['Doqtra Technologies', 'DOQTRA', 'custom web development', 'website development', 'ERP systems', 'custom ERP development', 'full stack development', 'workflow automation', 'n8n automation', 'AI integration', 'AI chatbots', 'custom AI solutions', 'restaurant website development'],
@@ -146,6 +146,86 @@ export const en = {
       features: ['Custom chatbots', 'Retrieval-Augmented Generation (RAG)', 'Custom AI solutions', 'AI-powered automation', 'Document and data processing'],
     },
   },
+  servicePages: {
+    builds: 'What we can build for you',
+    faq: 'Frequently asked questions',
+    related: 'Other services',
+    more: 'Learn more about',
+    breadcrumb: 'Breadcrumb',
+    home: 'Home',
+    web: {
+      title: 'Custom Web Development',
+      metaTitle: 'Custom Website & Web App Development',
+      metaDescription: 'Custom websites and full stack web applications: design, front end, server and database from one team. Editable content, booking forms and fast pages.',
+      intro: 'We design and build websites and full stack web applications for businesses and organizations. One team handles the design, the interface, the server and the database.',
+      builds: [
+        { title: 'Business and marketing websites', text: 'Pages that explain what you do, load quickly and lead visitors to contact you, designed around your brand.' },
+        { title: 'Full stack web applications', text: 'Customer portals, internal tools and online products with user accounts, a database and the logic your process needs.' },
+        { title: 'Content you can edit yourself', text: 'A content management system (CMS) lets your team change text, images and pages without a developer.' },
+        { title: 'Booking, ordering and enquiry forms', text: 'Visitors reserve, order or ask for a quote on your site, and the request reaches the right person.' },
+      ],
+      faqs: [
+        { question: 'How much does a custom website cost?', answer: 'It depends on the scope. Book a free call, tell us what you need, and we send a detailed proposal with the scope, deliverables and timeline before any work starts.' },
+        { question: 'Can I update the website myself?', answer: 'Yes. We can build your site with a content management system, so your team can edit text, images and pages without writing code.' },
+        { question: 'What is a full stack web application?', answer: 'It is a complete online system: the screens people use, the server that runs the logic and the database that stores the information. We build all three parts together.' },
+        { question: 'Will the website work on phones?', answer: 'Yes. We build responsive layouts that adapt to phones, tablets and desktop screens.' },
+      ],
+    },
+    erp: {
+      title: 'Custom ERP Systems',
+      metaTitle: 'Custom ERP System Development',
+      metaDescription: 'Custom ERP development for inventory, orders, finance and staff. One system built around how your teams work and connected to the software you keep.',
+      intro: 'We build ERP systems that bring inventory, orders, finance and staff records into one place, shaped around the way your teams already work.',
+      builds: [
+        { title: 'Inventory and purchasing', text: 'See what is in stock, what is on order and what needs buying, without comparing separate spreadsheets.' },
+        { title: 'Orders and customer records', text: 'Follow each order from enquiry to delivery, with the customer’s details and history beside it.' },
+        { title: 'Finance and invoicing', text: 'Create invoices from the orders already in the system and keep track of what has been paid.' },
+        { title: 'Staff records and access control', text: 'Keep employee information in one place and decide who can see or change each part of the system.' },
+      ],
+      faqs: [
+        { question: 'What does an ERP system do?', answer: 'ERP stands for enterprise resource planning. An ERP system keeps the main parts of a business, such as stock, orders, finance and staff, in one shared system, so everyone works from the same information.' },
+        { question: 'When does a custom ERP make sense?', answer: 'A custom ERP suits you when standard software does not match your process, or when your team copies the same data between spreadsheets and several tools.' },
+        { question: 'Can it connect to software we already use?', answer: 'Yes. We can connect an ERP system to the software you want to keep, as long as that software offers a way to exchange data, such as an API or file export.' },
+        { question: 'How much does a custom ERP system cost?', answer: 'It depends on the scope. Book a free call, tell us what you need, and we send a detailed proposal with the scope, deliverables and timeline before any work starts.' },
+      ],
+    },
+    automation: {
+      title: 'Workflow Automation with n8n',
+      metaTitle: 'Workflow Automation with n8n',
+      metaDescription: 'Workflow automation with n8n: connect your apps and APIs, sync data, send notifications and approvals, and take repetitive tasks off your team.',
+      intro: 'We connect the apps your business already uses and automate the repetitive steps between them, so your team can spend its time on other work.',
+      builds: [
+        { title: 'App and API integration', text: 'Pass information between your email, calendar, CRM, online shop and other tools without copying it by hand.' },
+        { title: 'Data synchronization', text: 'Keep customer, order and stock data the same in every system that needs it.' },
+        { title: 'Notifications and approvals', text: 'Alert the right person when something needs attention, and continue once they approve it.' },
+        { title: 'AI steps inside your workflows', text: 'Use AI to sort messages, summarize documents or draft replies as one step of a larger process.' },
+      ],
+      faqs: [
+        { question: 'What is n8n?', answer: 'n8n is a workflow automation tool. It connects apps and services so that an event in one of them, such as a new form entry, starts actions in the others. It can run in the cloud or on your own server.' },
+        { question: 'Which tasks can be automated?', answer: 'Good candidates are repetitive, follow clear rules and involve more than one tool: moving form entries into a CRM, sending reminders, creating reports or passing documents on for approval.' },
+        { question: 'Do we have to replace our current software?', answer: 'Usually not. Automation connects the tools you already have. Most modern tools offer an API or a ready-made connection for this.' },
+        { question: 'How much does workflow automation cost?', answer: 'It depends on the scope. Book a free call, tell us what you need, and we send a detailed proposal with the scope, deliverables and timeline before any work starts.' },
+      ],
+    },
+    ai: {
+      title: 'AI Integration and Chatbots',
+      metaTitle: 'AI Integration & Custom AI Chatbots',
+      metaDescription: 'AI integration for business: custom chatbots, RAG systems that answer from your own content, and AI built into your website and internal tools.',
+      intro: 'We add AI to your website and internal tools: chatbots that answer from your own content, and systems that read, sort and process documents.',
+      builds: [
+        { title: 'Custom chatbots', text: 'Answer common questions on your website or inside your team’s tools, based on the information you provide.' },
+        { title: 'Retrieval-Augmented Generation (RAG)', text: 'Let an AI model look up your documents first, then answer from what it found.' },
+        { title: 'Document and data processing', text: 'Pull the details you need out of documents and pass them to the system that uses them.' },
+        { title: 'AI-powered automation', text: 'Combine AI with automated workflows, so that incoming requests are sorted and prepared for your team.' },
+      ],
+      faqs: [
+        { question: 'What is RAG?', answer: 'RAG stands for Retrieval-Augmented Generation. Before answering, the system searches your own documents and gives the relevant passages to the AI model, so answers are based on your content and not only on the model’s general training.' },
+        { question: 'Can a chatbot answer from our own content?', answer: 'Yes. We can connect a chatbot to sources such as your website, help articles or internal documents.' },
+        { question: 'Are AI answers always correct?', answer: 'No. AI models can make mistakes. Answering from your own sources reduces that risk, and important decisions should still be checked by a person.' },
+        { question: 'How much does an AI integration cost?', answer: 'It depends on the scope. Book a free call, tell us what you need, and we send a detailed proposal with the scope, deliverables and timeline before any work starts.' },
+      ],
+    },
+  },
   clients: {
     title: 'Our Work',
     text: 'Products and websites we have designed and built for our clients.',
@@ -202,6 +282,8 @@ export const en = {
     start: 'Get Started Today',
     nonprofits: {
       title: 'Nonprofits & Charities',
+      metaTitle: 'Software & Websites for Nonprofits',
+      metaDescription: 'Custom software for nonprofits and charities: donor management, volunteer scheduling, grant tracking and community tools. Book a free consultation.',
       intro: 'Empowering mission-driven organizations with technology solutions that amplify their impact, streamline operations, and help them serve their communities more effectively.',
       challenge: { title: 'Challenges Facing Nonprofits Today', text: "Nonprofit organizations face unique challenges in today's digital landscape. From managing donor relationships to coordinating volunteers and tracking impact, the need for efficient technology solutions has never been greater." },
       solutionsIntro: 'We provide comprehensive technology solutions designed specifically for nonprofit organizations, helping them operate more efficiently and maximize their impact.',
@@ -215,6 +297,8 @@ export const en = {
     },
     faithBased: {
       title: 'Faith-Based Organizations',
+      metaTitle: 'Church & Faith Community Software',
+      metaDescription: 'Software for churches and faith-based organizations: member management, event planning, online giving and community communication. Book a free call.',
       intro: 'Supporting religious communities with digital tools that enhance worship, strengthen community bonds, and expand outreach efforts to serve more people effectively.',
       challenge: { title: 'Modern Challenges for Faith Communities', text: 'Faith-based organizations are adapting to new ways of connecting with their communities while maintaining the personal touch that makes them special. Technology can enhance rather than replace the human connection.' },
       solutionsIntro: 'We provide technology solutions that respect the unique needs of faith communities while helping them grow, connect, and serve their members more effectively.',
@@ -228,6 +312,8 @@ export const en = {
     },
     enterprises: {
       title: 'Small to Mid-Sized Enterprises',
+      metaTitle: 'Custom Software & Automation for SMEs',
+      metaDescription: 'Custom software for small and mid-sized businesses: process automation, web applications, reporting dashboards and system integration.',
       intro: 'Helping growing businesses scale efficiently with custom technology solutions, process automation, and digital transformation strategies that drive growth and competitive advantage.',
       challenge: { title: 'Growth Challenges for SMEs', text: 'Small to mid-sized enterprises face unique challenges as they scale. From managing increasing complexity to maintaining efficiency, the right technology solutions can make the difference between growth and stagnation.' },
       solutionsIntro: 'We provide comprehensive technology solutions designed to help SMEs scale efficiently, improve operations, and gain competitive advantages in their markets.',

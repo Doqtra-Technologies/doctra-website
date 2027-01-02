@@ -21,6 +21,9 @@ function preferredLang(request: NextRequest): Lang {
   return /^\s*de\b/i.test(request.headers.get('accept-language') ?? '') ? 'de' : 'en';
 }
 
+/** Search and preview bots must be able to read every language from any country, so they are never redirected. */
+const BOTS = /bot\b|crawler|spider|slurp|facebookexternalhit|google-inspectiontool|lighthouse/i;
+
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
   const first = url.pathname.split('/')[1];
@@ -33,7 +36,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  if (preferredLang(request) === 'de') {
+  if (!BOTS.test(request.headers.get('user-agent') ?? '') && preferredLang(request) === 'de') {
     url.pathname = localePath('de', url.pathname);
     const response = NextResponse.redirect(url, 307);
     response.headers.set('Cache-Control', 'private, no-store');

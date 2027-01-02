@@ -35,17 +35,17 @@ export function Footer({ lang }: LangProps) {
     {
       title: nav.services,
       links: [
-        [text.webDevelopment, '/services#web-development'],
-        [text.erp, '/services#erp-systems'],
-        [text.automation, '/services#automated-workflows'],
-        [text.ai, '/services#ai-integration'],
+        [text.webDevelopment, '/services/web-development'],
+        [text.erp, '/services/erp-systems'],
+        [text.automation, '/services/workflow-automation'],
+        [text.ai, '/services/ai-integration'],
         [text.allServices, '/services'],
       ],
     },
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-blush text-ink" itemScope itemType="https://schema.org/Organization">
+    <footer className="relative overflow-hidden bg-blush text-ink">
       <div className="mx-auto max-w-[80rem] px-5 pt-20 sm:px-8 lg:pt-24">
         <div className="grid gap-14 lg:grid-cols-[5fr_7fr]">
           <div>
@@ -57,7 +57,7 @@ export function Footer({ lang }: LangProps) {
             <ul className="mt-8 flex gap-3">
               {socials.map((social) => (
                 <li key={social.href}>
-                  <a href={social.href} aria-label={`${text.followOn} ${social.name}`} target="_blank" rel="noopener noreferrer" itemProp="sameAs" className="flex size-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:bg-fern hover:text-cream">
+                  <a href={social.href} aria-label={`${text.followOn} ${social.name}`} target="_blank" rel="noopener noreferrer" className="flex size-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:bg-fern hover:text-cream">
                     <Icon name={social.icon} className="size-6" />
                   </a>
                 </li>
@@ -82,7 +82,6 @@ export function Footer({ lang }: LangProps) {
       </div>
 
       <div className="relative mt-16 flow-root">
-        <span itemProp="name" className="sr-only">Doqtra Technologies</span>
         <Logo className="mx-auto w-[82%]" />
         <div className="-mb-[17%] -mt-[7%]">
           <Hills />
@@ -90,12 +89,12 @@ export function Footer({ lang }: LangProps) {
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pine via-pine/85 to-transparent pt-24 text-cream">
           <div className="mx-auto flex max-w-[80rem] flex-col gap-2 px-5 pb-5 md:gap-4 md:pb-8 text-sm sm:px-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <p itemProp="description">{text.tagline}</p>
+              <p>{text.tagline}</p>
               <p className="mt-1">© <CurrentYear /> Doqtra Technologies. {text.rights}</p>
             </div>
             <nav className="flex gap-6" aria-label={text.legal}>
-              <Link href={localePath(lang, '/terms')} prefetch={false} className="py-2.5 underline-offset-4 md:py-0 hover:underline">{text.terms}</Link>
-              <Link href={localePath(lang, '/privacy')} prefetch={false} className="py-2.5 underline-offset-4 md:py-0 hover:underline">{text.privacy}</Link>
+              <Link href={localePath(lang, '/terms')} prefetch={false} rel="nofollow" className="py-2.5 underline-offset-4 md:py-0 hover:underline">{text.terms}</Link>
+              <Link href={localePath(lang, '/privacy')} prefetch={false} rel="nofollow" className="py-2.5 underline-offset-4 md:py-0 hover:underline">{text.privacy}</Link>
             </nav>
           </div>
         </div>

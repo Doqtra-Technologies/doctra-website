@@ -8,7 +8,10 @@ import { BookButton } from './BookButton';
 import { CallToAction } from './CallToAction';
 import { Reveal } from './Reveal';
 import { PageHero } from './Scene';
+import { PageData } from './StructuredData';
 import { FeatureList, SectionHeading } from './ui';
+
+const paths = { nonprofits: '/markets/nonprofits', faithBased: '/markets/faith-based', enterprises: '/markets/enterprises' };
 
 interface MarketPageProps extends LangProps {
   market: 'nonprofits' | 'faithBased' | 'enterprises';
@@ -25,6 +28,7 @@ export function MarketPage({ lang, market }: MarketPageProps) {
   const { title, intro, challenge, solutionsIntro, items, cta } = text[market];
   return (
     <>
+      <PageData lang={lang} path={paths[market]} name={title} description={intro} />
       <PageHero title={title} description={intro}>
         <BookButton>{text.consult}</BookButton>
       </PageHero>

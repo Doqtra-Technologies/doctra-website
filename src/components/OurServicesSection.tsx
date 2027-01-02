@@ -12,10 +12,10 @@ import { Icon, SectionHeading, type IconName } from './ui';
 
 /* Wide and narrow cards mirror the order used in ExpertiseSection. */
 const services = [
-  { key: 'web', icon: 'website', related: ['build', 'calendar'], href: '/services#web-development', scene: { image: coast }, span: 'lg:col-span-5' },
-  { key: 'erp', icon: 'erp', related: ['box', 'chart'], href: '/services#erp-systems', scene: { image: teaTerraces, className: 'object-[75%_50%]' }, span: 'lg:col-span-3' },
-  { key: 'automation', icon: 'workflow', related: ['mail', 'calendar'], href: '/services#automated-workflows', scene: { image: meadow }, span: 'lg:col-span-3' },
-  { key: 'ai', icon: 'assistant', related: ['review', 'people'], href: '/services#ai-integration', scene: { image: loneTree, className: 'origin-top object-[10%_0%] lg:object-top' }, span: 'lg:col-span-5' },
+  { key: 'web', icon: 'website', related: ['build', 'calendar'], href: '/services/web-development', scene: { image: coast }, span: 'lg:col-span-5' },
+  { key: 'erp', icon: 'erp', related: ['box', 'chart'], href: '/services/erp-systems', scene: { image: teaTerraces, className: 'object-[75%_50%]' }, span: 'lg:col-span-3' },
+  { key: 'automation', icon: 'workflow', related: ['mail', 'calendar'], href: '/services/workflow-automation', scene: { image: meadow }, span: 'lg:col-span-3' },
+  { key: 'ai', icon: 'assistant', related: ['review', 'people'], href: '/services/ai-integration', scene: { image: loneTree, className: 'origin-top object-[10%_0%] lg:object-top' }, span: 'lg:col-span-5' },
 ] satisfies { key: 'web' | 'erp' | 'automation' | 'ai'; icon: ServiceIconName; related: [IconName, IconName]; href: string; scene: object; span: string }[];
 
 export function OurServicesSection({ lang }: LangProps) {

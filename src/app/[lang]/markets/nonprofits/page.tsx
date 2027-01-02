@@ -5,8 +5,8 @@ import { pageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata({ params }: PageParams) {
   const { lang } = await params;
-  const { title, intro } = getDictionary(lang).markets.nonprofits;
-  return pageMetadata(lang, "/markets/nonprofits", { title, description: intro });
+  const { metaTitle, metaDescription } = getDictionary(lang).markets.nonprofits;
+  return pageMetadata(lang, "/markets/nonprofits", { title: metaTitle, description: metaDescription });
 }
 
 export default async function NonprofitsPage({ params }: PageParams) {

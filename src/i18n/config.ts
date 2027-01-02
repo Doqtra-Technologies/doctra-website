@@ -1,4 +1,5 @@
-export const SITE_URL = 'https://doqtratechnology.netlify.app';
+/** The one address search engines should index. */
+export const SITE_URL = 'https://www.doqtra.com';
 
 export const languages = ['en', 'de'] as const;
 export type Lang = (typeof languages)[number];

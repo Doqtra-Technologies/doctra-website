@@ -5,8 +5,8 @@ import { pageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata({ params }: PageParams) {
   const { lang } = await params;
-  const { title, intro } = getDictionary(lang).markets.enterprises;
-  return pageMetadata(lang, "/markets/enterprises", { title, description: intro });
+  const { metaTitle, metaDescription } = getDictionary(lang).markets.enterprises;
+  return pageMetadata(lang, "/markets/enterprises", { title: metaTitle, description: metaDescription });
 }
 
 export default async function EnterprisesPage({ params }: PageParams) {
