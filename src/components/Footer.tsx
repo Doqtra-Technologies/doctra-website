@@ -68,10 +68,10 @@ export function Footer({ lang }: LangProps) {
             {columns.map((column) => (
               <nav key={column.title} aria-label={`Footer: ${column.title}`}>
                 <h3 className="text-fern">{column.title}</h3>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-2 lg:mt-4 lg:space-y-3">
                   {column.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={localePath(lang, href)} className="hyphens-auto wrap-anywhere underline-offset-4 hover:underline">{label}</Link>
+                      <Link href={localePath(lang, href)} className="inline-block py-2 leading-snug hyphens-auto wrap-anywhere underline-offset-4 hover:underline lg:inline lg:py-0">{label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -81,21 +81,21 @@ export function Footer({ lang }: LangProps) {
         </div>
       </div>
 
-      <div className="relative mt-16">
+      <div className="relative mt-16 flow-root">
         <span itemProp="name" className="sr-only">Doqtra Technologies</span>
         <Logo className="mx-auto w-[82%]" />
         <div className="-mb-[17%] -mt-[7%]">
           <Hills />
         </div>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-pine via-pine/85 to-transparent pt-24 text-cream">
-          <div className="mx-auto flex max-w-[112rem] flex-col gap-4 px-5 pb-8 text-sm sm:px-8 md:flex-row md:items-end md:justify-between">
+          <div className="mx-auto flex max-w-[112rem] flex-col gap-2 px-5 pb-5 md:gap-4 md:pb-8 text-sm sm:px-8 md:flex-row md:items-end md:justify-between">
             <div>
               <p itemProp="description">{text.tagline}</p>
               <p className="mt-1">© <CurrentYear /> Doqtra Technologies. {text.rights}</p>
             </div>
             <nav className="flex gap-6" aria-label={text.legal}>
-              <Link href={localePath(lang, '/terms')} prefetch={false} className="underline-offset-4 hover:underline">{text.terms}</Link>
-              <Link href={localePath(lang, '/privacy')} prefetch={false} className="underline-offset-4 hover:underline">{text.privacy}</Link>
+              <Link href={localePath(lang, '/terms')} prefetch={false} className="py-2.5 underline-offset-4 md:py-0 hover:underline">{text.terms}</Link>
+              <Link href={localePath(lang, '/privacy')} prefetch={false} className="py-2.5 underline-offset-4 md:py-0 hover:underline">{text.privacy}</Link>
             </nav>
           </div>
         </div>

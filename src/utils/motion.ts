@@ -61,6 +61,15 @@ export function pointerInside(rect: DOMRect) {
   return pointer.active && pointer.x >= rect.left && pointer.x <= rect.right && pointer.y >= rect.top && pointer.y <= rect.bottom;
 }
 
+/** Touch screens have no hover, so there a card counts as active while it crosses the middle of the screen. */
+export function inFocusBand(rect: DOMRect) {
+  const middle = rect.top + rect.height / 2;
+  return middle > innerHeight * 0.25 && middle < innerHeight * 0.75;
+}
+
+let touchOnly: boolean | undefined;
+export const isTouchOnly = () => (touchOnly ??= window.matchMedia('(hover: none)').matches);
+
 /** Flags an element while it is out of view so CSS can pause the looping animations inside it. */
 export function pauseOffscreen(el: HTMLElement) {
   const observer = new IntersectionObserver(([entry]) => {

@@ -50,9 +50,11 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
     const shown = nodes.current.filter((node) => node?.offsetWidth).length;
     const nodeWidth = nodes.current[0]?.offsetWidth ?? 0;
     const pad = Math.max(12, (width - 860) / 2);
+    /* Phones show less of the window above the hills, so the steps sit higher. */
+    const [high, low] = width < 560 ? [12, 32] : [20, 60];
     positions.current = stepIcons.map((_, i) => ({
       x: pad + ((width - pad * 2 - nodeWidth) * i) / Math.max(1, shown - 1),
-      y: i % 2 ? 60 : 20,
+      y: i % 2 ? low : high,
     }));
     draw();
   }, [draw]);
@@ -140,7 +142,7 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
                 <button type="button" className={toolClass} aria-label={text.zoomIn} onClick={() => setZoom((z) => clamp(z + 0.1, 0.7, 1.3))}>+</button>
                 <button type="button" className={`${toolClass} px-3`} onClick={reset}>{text.reset}</button>
               </span>
-              <button type="button" onClick={() => setPublished((p) => !p)} className={`shrink-0 rounded-full px-4 py-1.5 font-medium text-cream transition-colors ${published ? 'bg-fern' : 'bg-pine'}`}>
+              <button type="button" onClick={() => setPublished((p) => !p)} className={`min-h-10 shrink-0 rounded-full px-4 py-1.5 sm:min-h-0 font-medium text-cream transition-colors ${published ? 'bg-fern' : 'bg-pine'}`}>
                 {published ? text.published : text.publish}
               </button>
             </div>
@@ -160,7 +162,7 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
                     onPointerMove={move}
                     onPointerUp={release}
                     onPointerCancel={release}
-                    className={`absolute left-0 top-0 w-40 cursor-grab touch-pan-y select-none border border-line bg-cream p-3 transition-shadow hover:border-sage/60 hover:shadow-lg hover:shadow-pine/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sage data-dragging:shadow-xl sm:w-52 sm:p-3.5 ${i === 2 ? 'hidden lg:block' : ''}`}
+                    className={`absolute left-0 top-0 w-[min(10rem,46%)] wrap-anywhere cursor-grab touch-pan-y select-none border border-line bg-cream p-3 transition-shadow hover:border-sage/60 hover:shadow-lg hover:shadow-pine/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sage data-dragging:shadow-xl sm:w-52 sm:p-3.5 ${i === 2 ? 'hidden lg:block' : ''}`}
                   >
                     <p className="flex items-center gap-2.5 text-sm font-medium leading-tight">
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-fern text-cream"><Icon name={stepIcons[i]} className="size-4" /></span>

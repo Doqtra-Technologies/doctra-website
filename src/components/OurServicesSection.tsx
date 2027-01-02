@@ -21,11 +21,11 @@ const services = [
 export function OurServicesSection({ lang }: LangProps) {
   const { build: text } = getDictionary(lang);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 pb-24 sm:px-8 lg:pb-32">
+    <section className="mx-auto max-w-[112rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
       <SectionHeading title={text.title} />
-      <div className="mt-14 grid gap-5 lg:grid-cols-8">
+      <div className="mt-9 grid sm:mt-14 gap-5 lg:grid-cols-8">
         {services.map((service, i) => (
-          <ScenePanel key={service.key} scene={service.scene} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={`group flex min-h-[31rem] flex-col justify-between p-8 ${service.span}`}>
+          <ScenePanel key={service.key} scene={service.scene} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={`group flex min-h-[26rem] flex-col justify-between p-6 sm:min-h-[31rem] sm:p-8 ${service.span}`}>
             <ServiceDiscs icon={service.icon} related={service.related} />
             <div className="flex items-end justify-between gap-6 text-cream">
               <div>

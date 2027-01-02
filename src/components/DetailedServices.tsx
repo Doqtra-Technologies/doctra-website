@@ -14,10 +14,10 @@ export function DetailedServices({ lang }: LangProps) {
     { id: 'ai-integration', view: 'reeds' as const, art: <AiArt text={art} />, ...text.ai },
   ];
   return (
-    <section className="mx-auto max-w-[112rem] space-y-24 px-5 py-24 sm:px-8 lg:space-y-32 lg:py-32">
+    <section className="mx-auto max-w-[112rem] space-y-16 px-5 sm:space-y-24 py-16 sm:py-24 sm:px-8 lg:space-y-32 lg:py-32">
       {services.map((service, index) => (
         <div key={service.id} id={service.id} className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-          <ScenePanel view={'view' in service ? service.view : undefined} className={`flex min-h-96 flex-col justify-center px-8 pb-20 pt-10 lg:min-h-[36rem] ${index % 2 === 1 ? 'lg:order-last' : ''}`}>
+          <ScenePanel view={'view' in service ? service.view : undefined} className={`flex min-h-80 flex-col justify-center px-6 sm:min-h-96 sm:px-8 pb-20 pt-10 lg:min-h-[36rem] ${index % 2 === 1 ? 'lg:order-last' : ''}`}>
             {service.art}
           </ScenePanel>
           <div className="self-center">

@@ -39,7 +39,7 @@ export function ScenePanel({ view = 'hills', scene, shade = true, className = ''
           <Image src={hillsBack} alt="" sizes="(max-width: 768px) 100vw, 900px" className="size-full object-cover object-top" />
         )}
       </div>
-      {shade && <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 -z-10 ${scene ? 'h-[62%]' : 'h-[38%]'} bg-gradient-to-t from-pine via-pine/80 via-45% to-transparent`} />}
+      {shade && <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 -z-10 ${scene ? 'h-[85%] sm:h-[62%]' : 'h-[38%]'} bg-gradient-to-t from-pine via-pine/80 via-45% to-transparent`} />}
       {children}
     </Reveal>
   );

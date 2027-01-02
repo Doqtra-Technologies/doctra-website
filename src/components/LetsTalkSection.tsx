@@ -7,9 +7,9 @@ export default function LetsTalkSection({ lang }: LangProps) {
   const { talk: text } = getDictionary(lang);
   return (
     <section className="bg-mist">
-      <div className="mx-auto max-w-[112rem] px-5 py-24 sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-[112rem] px-5 py-16 sm:py-24 sm:px-8 lg:py-32">
         <SectionHeading title={text.title} description={text.description} />
-        <ol className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-0">
+        <ol className="mt-9 grid sm:mt-14 gap-12 lg:grid-cols-3 lg:gap-0">
           {text.steps.map((step, index) => (
             <li key={step.title} className="lg:pr-12">
               <div className="flex items-center lg:-mr-12">

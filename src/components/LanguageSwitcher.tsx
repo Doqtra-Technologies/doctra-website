@@ -25,7 +25,7 @@ export function LanguageSwitcher({ lang, label, className = "" }: { lang: Lang; 
           title={names[code]}
           aria-current={code === lang ? "true" : undefined}
           onClick={() => remember(code)}
-          className="px-2 py-1.5 uppercase underline-offset-8 decoration-1 hover:underline aria-[current=true]:underline"
+          className="px-4 py-3 uppercase lg:px-2 lg:py-1.5 underline-offset-8 decoration-1 hover:underline aria-[current=true]:underline"
         >
           {code}<span className="sr-only"> {names[code]}</span>
         </a>

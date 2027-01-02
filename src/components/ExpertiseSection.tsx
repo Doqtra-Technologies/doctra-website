@@ -16,34 +16,34 @@ function CardText({ title, text, className = '' }: { title: string; text: string
 export function ExpertiseSection({ lang }: LangProps) {
   const { expertise: text, art } = getDictionary(lang);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 py-24 sm:px-8 lg:py-32">
+    <section className="mx-auto max-w-[112rem] px-5 py-16 sm:py-24 sm:px-8 lg:py-32">
       <SectionHeading
         title={text.title}
         description={text.description}
       />
-      <div className="mt-14 grid gap-5 lg:grid-cols-8">
-        <ScenePanel className="lg:col-span-3 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
+      <div className="mt-9 grid sm:mt-14 gap-5 lg:grid-cols-8">
+        <ScenePanel className="lg:col-span-3 flex min-h-[26rem] flex-col justify-between gap-8 p-6 pt-10 sm:min-h-[31rem] sm:p-8 sm:pt-12 text-center">
           <AutomateArt />
           <CardText
             {...text.automation}
             className="mx-auto max-w-sm"
           />
         </ScenePanel>
-        <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-5 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
+        <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-5 flex min-h-[26rem] flex-col justify-between gap-8 p-6 pt-10 sm:min-h-[31rem] sm:p-8 sm:pt-12 text-center">
           <BuildArt text={art} />
           <CardText
             {...text.web}
             className="mx-auto max-w-lg"
           />
         </ScenePanel>
-        <ScenePanel view="reeds" className="lg:col-span-5 flex min-h-[31rem] flex-col justify-between p-8 pt-12">
+        <ScenePanel view="reeds" className="lg:col-span-5 flex min-h-[26rem] flex-col justify-between gap-8 p-6 pt-10 sm:min-h-[31rem] sm:p-8 sm:pt-12">
           <AiArt text={art} />
           <CardText
             {...text.ai}
             className="max-w-lg"
           />
         </ScenePanel>
-        <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-3 flex min-h-[31rem] flex-col justify-between p-8 pt-12 text-center">
+        <ScenePanel style={{ transitionDelay: '100ms' }} className="lg:col-span-3 flex min-h-[26rem] flex-col justify-between gap-8 p-6 pt-10 sm:min-h-[31rem] sm:p-8 sm:pt-12 text-center">
           <ErpArt text={art} />
           <CardText
             {...text.erp}

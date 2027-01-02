@@ -8,14 +8,14 @@ import { Icon } from './ui';
 export function LocationSection({ lang }: LangProps) {
   const { about: text } = getDictionary(lang);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 pb-24 sm:px-8 lg:pb-32">
+    <section className="mx-auto max-w-[112rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
       <div className="grid gap-8 border-t border-line pt-14 lg:grid-cols-2">
         <h2 className="max-w-[13em] text-title">{text.locationTitle}</h2>
         <div className="max-w-[36rem] lg:justify-self-end">
           <p className="text-lead text-body">
             {text.locationText}
           </p>
-          <a href={text.locationUrl} className="mt-7 inline-flex items-center gap-3 border-b border-ink pb-1 font-medium hover:border-fern hover:text-fern">
+          <a href={text.locationUrl} className="mt-4 inline-flex lg:mt-7 items-center gap-3 border-b border-ink pb-1 pt-3 lg:pt-0 font-medium hover:border-fern hover:text-fern">
             <Icon name="pin" />
             {text.locationLink}
           </a>

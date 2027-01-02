@@ -11,12 +11,12 @@ export function ProjectsSection({ lang, limit }: LangProps & { limit?: number })
   const { projects: text } = getDictionary(lang);
   const shown = projects.slice(0, limit);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 pb-24 sm:px-8 lg:pb-32">
+    <section className="mx-auto max-w-[112rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
       <SectionHeading
         title={text.title}
         description={text.description}
       />
-      <div className="mt-14 grid gap-x-5 gap-y-14 lg:grid-cols-12">
+      <div className="mt-9 grid sm:mt-14 gap-x-5 gap-y-14 lg:grid-cols-12">
         {shown.map((project, i) => (
           /* Wide and narrow swap sides on every row; an odd one out fills its row. */
           <Reveal key={project.name} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={i === shown.length - 1 && i % 2 === 0 ? 'lg:col-span-12' : i % 4 === 0 || i % 4 === 3 ? 'lg:col-span-7' : 'lg:col-span-5'}>

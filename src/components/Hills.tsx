@@ -79,6 +79,9 @@ type Renderer = {
   upload: () => void;
 };
 
+/* The scene is 900px wide on phones and drawn at twice that at most, so 3x screens need no larger file. */
+const SIZES = '(max-width: 900px) and (min-resolution: 2.5dppx) 600px, (max-width: 900px) 900px, 100vw';
+
 const canvasWidth = (el: HTMLElement) => Math.round(Math.min(el.clientWidth * Math.min(devicePixelRatio, 2), 2400));
 
 async function createRenderer(): Promise<Omit<Renderer, 'upload'> | null> {
@@ -247,8 +250,8 @@ export function Hills({ className = '', priority = false }: { className?: string
   const imageClass = 'absolute inset-x-0 w-full group-data-live/hills:opacity-0';
   return (
     <div ref={root} aria-hidden="true" className={`group/hills pointer-events-none relative left-1/2 aspect-[100/38] w-[max(100.4%,900px)] -translate-x-1/2 ${className}`}>
-      <Image ref={backRef} src={hillsBack} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} top-0`} />
-      <Image ref={frontRef} src={hillsFront} alt="" sizes="(max-width: 900px) 900px, 100vw" priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} hero-front top-[22%]`} />
+      <Image ref={backRef} src={hillsBack} alt="" sizes={SIZES} priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} top-0`} />
+      <Image ref={frontRef} src={hillsFront} alt="" sizes={SIZES} priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} hero-front top-[22%]`} />
     </div>
   );
 }

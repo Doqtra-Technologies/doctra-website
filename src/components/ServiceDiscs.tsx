@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { ease, pointer, pointerInside, useFrame } from '@/utils/motion';
+import { ease, inFocusBand, isTouchOnly, pointer, pointerInside, useFrame } from '@/utils/motion';
 import { ServiceIcon, type ServiceIconName } from './ServiceIcon';
 import { Icon, type IconName } from './ui';
 
@@ -24,8 +24,9 @@ export function ServiceDiscs({ icon, related }: { icon: ServiceIconName; related
     const panel = el?.closest<HTMLElement>('[data-panel]');
     if (!el || !panel) return;
     const rect = el.getBoundingClientRect();
-    const hovered = pointerInside(panel.getBoundingClientRect());
-    const active = hovered || panel.querySelector(':focus-visible') !== null;
+    const area = panel.getBoundingClientRect();
+    const hovered = !isTouchOnly() && pointerInside(area);
+    const active = hovered || (isTouchOnly() && inFocusBand(area)) || panel.querySelector(':focus-visible') !== null;
     open.current += ((active ? 1 : 0) - open.current) * ease(active ? 7 : 5, dt);
     const px = pointer.x - rect.left - rect.width / 2;
     const py = pointer.y - rect.top - rect.height / 2;

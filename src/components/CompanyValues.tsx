@@ -25,7 +25,7 @@ const styles: { icon: IconName; className: string; iconClass: string }[] = [
 export function CompanyValues({ lang }: LangProps) {
   const { about: text } = getDictionary(lang);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 py-24 sm:px-8 lg:py-32">
+    <section className="mx-auto max-w-[112rem] px-5 py-16 sm:py-24 sm:px-8 lg:py-32">
       <h2 className="text-title">{text.valuesTitle}</h2>
       <div className="mt-12 grid gap-5 md:grid-cols-3">
         {text.values.map((value, i) => (
