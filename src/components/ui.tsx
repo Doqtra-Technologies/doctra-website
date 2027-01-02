@@ -21,20 +21,26 @@ export function BrandIcon({ name, className = 'size-5' }: { name: BrandName; cla
   );
 }
 
-/** Square button shared by links and actions. */
+/** Pill button shared by links and actions. */
 export const buttonClass = {
   fern: 'bg-fern text-cream hover:bg-pine',
   cream: 'bg-cream text-ink hover:bg-mint',
 };
 
 export const buttonBase =
-  'inline-flex items-center justify-center gap-2.5 px-6 sm:whitespace-nowrap py-3.5 text-base font-semibold leading-[1.3] transition-colors duration-200 active:translate-y-px';
+  'inline-flex min-h-11 items-center justify-center rounded-full px-5.5 py-2.5 text-base font-semibold leading-[1.3] transition-[background-color,scale] duration-200 active:scale-95 sm:whitespace-nowrap';
 
+/** A quiet link with a small chevron, used beside a button or under a tile's text. */
+export const moreLink = 'group/more inline-flex min-h-11 items-center gap-1.5 font-medium text-fern underline-offset-4 hover:underline';
+
+export const Chevron = () => <Icon name="down" className="size-3 -rotate-90 transition-transform group-hover/more:translate-x-0.5" />;
+
+/** The headline runs straight on into its description, set at the same size in a softer tone. */
 export function SectionHeading({ title, description }: { title: string; description?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-      <h2 className="max-w-[15em] text-title">{title}</h2>
-      {description && <p className="max-w-[27rem] text-lead text-body">{description}</p>}
+    <div className="max-w-[54rem] text-pretty text-title">
+      <h2 className="inline">{/[.?!]$/.test(title) || !description ? title : `${title}.`}</h2>
+      {description && <p className="inline font-semibold opacity-65"> {description}</p>}
     </div>
   );
 }

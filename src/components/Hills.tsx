@@ -23,7 +23,7 @@ void main() {
 const FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D back, front;
-uniform float time, lean, touch, scroll;
+uniform float time, lean, touch, scroll, live;
 uniform vec2 mouse, shift;
 in vec2 p;
 out vec4 color;
@@ -51,6 +51,8 @@ vec4 grass(sampler2D tex, vec2 q, float height, float seed) {
   vec2 d = q - mouse;
   float near = exp(-dot(d, d) * 48.) * touch;
   float bend = lean * (.6 + .4 * gust) + (blade - .5) * .0008 + gust * .006 + near * lean * .8 + flutter;
+  /* Everything below grows from nothing, so the first frame is the still image exactly. */
+  bend *= live;
 
   vec2 uv = q - vec2(bend, abs(bend) * .22);
   uv = vec2((uv.x - .5) * .955 + .5, uv.y / height);
@@ -60,8 +62,8 @@ vec4 grass(sampler2D tex, vec2 q, float height, float seed) {
   vec2 t = 1. / vec2(textureSize(tex, 0));
   vec3 around = texture(tex, uv + vec2(t.x, 0.)).rgb + texture(tex, uv - vec2(t.x, 0.)).rgb
               + texture(tex, uv + vec2(0., t.y)).rgb + texture(tex, uv - vec2(0., t.y)).rgb;
-  c.rgb = max(c.rgb + (c.rgb - around * .25) * 1.1 * smoothstep(.9, 1., c.a), 0.);
-  c.rgb *= 1. + (gust - .5) * .2 + near * .07;
+  c.rgb = max(c.rgb + (c.rgb - around * .25) * 1.1 * live * smoothstep(.9, 1., c.a), 0.);
+  c.rgb *= 1. + ((gust - .5) * .2 + near * .07) * live;
   return vec4(min(c.rgb, c.a), c.a);
 }
 
@@ -112,7 +114,7 @@ async function createRenderer(): Promise<Omit<Renderer, 'upload'> | null> {
   gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
 
   const uniforms = Object.fromEntries(
-    ['back', 'front', 'time', 'lean', 'touch', 'scroll', 'mouse', 'shift'].map((n) => [n, gl.getUniformLocation(program, n)]),
+    ['back', 'front', 'time', 'lean', 'touch', 'scroll', 'live', 'mouse', 'shift'].map((n) => [n, gl.getUniformLocation(program, n)]),
   );
   gl.uniform1i(uniforms.back, 0);
   gl.uniform1i(uniforms.front, 1);
@@ -130,24 +132,34 @@ export function Hills({ className = '', priority = false }: { className?: string
   const frontRef = useRef<HTMLImageElement>(null);
   const renderer = useRef<Renderer | null>(null);
   const loaded = useRef([false, false]);
-  const wind = useRef({ lean: 0, touch: 0, x: 0.5, y: 0.2, sx: 0, sy: 0 });
+  const wind = useRef({ lean: 0, touch: 0, x: 0.5, y: 0.2, sx: 0, sy: 0, live: 0 });
 
   useEffect(() => {
     const el = root.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el) return;
+    if (prefersReducedMotion()) {
+      el.dataset.still = '';
+      return;
+    }
     let stop: (() => void) | undefined;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    /* Compile shaders only when the hills are near the screen and the page has settled. */
+    /* Behind the opening screen nobody is waiting on the page, so there the work can start at once. */
+    const intro = document.getElementById('intro');
+    const introShowing = priority && intro !== null && !intro.dataset.done;
+    /* Otherwise compile shaders only when the hills are near the screen and the page has settled. */
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       timer = setTimeout(async () => {
         const made = await createRenderer();
-        if (!made) return;
+        if (!made) {
+          el.dataset.still = '';
+          return;
+        }
         if (cancelled) made.gl.getExtension('WEBGL_lose_context')?.loseContext();
         else stop = startWind(el, made);
-      }, 600);
+      }, introShowing ? 0 : 600);
     }, { rootMargin: '300px' });
     observer.observe(el);
     return () => {
@@ -156,7 +168,7 @@ export function Hills({ className = '', priority = false }: { className?: string
       clearTimeout(timer);
       stop?.();
     };
-  }, []);
+  }, [priority]);
 
   function startWind(el: HTMLDivElement, made: Omit<Renderer, 'upload'>) {
     const { canvas, gl } = made;
@@ -189,6 +201,7 @@ export function Hills({ className = '', priority = false }: { className?: string
     });
     const upload = () => images.forEach((send) => send());
     renderer.current = { ...made, upload };
+    wind.current.live = 0;
     backRef.current?.addEventListener('load', upload);
     frontRef.current?.addEventListener('load', upload);
     const sources = [backRef.current, frontRef.current];
@@ -237,6 +250,9 @@ export function Hills({ className = '', priority = false }: { className?: string
     w.sx += (-mx * 0.014 - w.sx) * ease(4, dt);
     w.sy += (-my * 0.007 - w.sy) * ease(4, dt);
 
+    gl.uniform1f(uniforms.live, w.live * w.live * (3 - 2 * w.live));
+    w.live = Math.min(1, w.live + dt / 1.6);
+
     gl.uniform1f(uniforms.time, now / 1000);
     gl.uniform1f(uniforms.lean, w.lean);
     gl.uniform1f(uniforms.touch, w.touch);
@@ -247,9 +263,10 @@ export function Hills({ className = '', priority = false }: { className?: string
     el.dataset.live = '';
   });
 
-  const imageClass = 'absolute inset-x-0 w-full group-data-live/hills:opacity-0';
+  /* The shader shows the middle 95.5% of each image's width, to hide the sway at the edges. Match it. */
+  const imageClass = 'absolute inset-x-0 w-full scale-x-[1.0471] group-data-live/hills:opacity-0';
   return (
-    <div ref={root} aria-hidden="true" className={`group/hills pointer-events-none relative left-1/2 aspect-[100/38] w-[max(100.4%,900px)] -translate-x-1/2 ${className}`}>
+    <div ref={root} data-hills={priority ? 'banner' : ''} aria-hidden="true" className={`group/hills pointer-events-none relative left-1/2 aspect-[100/38] w-[max(100.4%,900px)] -translate-x-1/2 ${className}`}>
       <Image ref={backRef} src={hillsBack} alt="" sizes={SIZES} priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} top-0`} />
       <Image ref={frontRef} src={hillsFront} alt="" sizes={SIZES} priority={priority} fetchPriority={priority ? 'high' : undefined} quality={75} className={`${imageClass} hero-front top-[22%]`} />
     </div>

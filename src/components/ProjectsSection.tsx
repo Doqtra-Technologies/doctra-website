@@ -11,7 +11,7 @@ export function ProjectsSection({ lang, limit }: LangProps & { limit?: number })
   const { projects: text } = getDictionary(lang);
   const shown = projects.slice(0, limit);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
+    <section className="mx-auto max-w-[80rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
       <SectionHeading
         title={text.title}
         description={text.description}
@@ -20,7 +20,7 @@ export function ProjectsSection({ lang, limit }: LangProps & { limit?: number })
         {shown.map((project, i) => (
           /* Wide and narrow swap sides on every row; an odd one out fills its row. */
           <Reveal key={project.name} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={i === shown.length - 1 && i % 2 === 0 ? 'lg:col-span-12' : i % 4 === 0 || i % 4 === 3 ? 'lg:col-span-7' : 'lg:col-span-5'}>
-            <div className={`group h-64 overflow-hidden bg-mint sm:h-96 ${i === shown.length - 1 && i % 2 === 0 ? 'lg:h-[44rem]' : 'lg:h-[28rem]'}`}>
+            <div className={`group h-64 overflow-hidden rounded-tile bg-mint sm:h-96 ${i === shown.length - 1 && i % 2 === 0 ? 'lg:h-[44rem]' : 'lg:h-[28rem]'}`}>
               <Image
                 src={project.image}
                 alt={`${text.alt} ${project.name}`}

@@ -14,7 +14,7 @@ export function ClientsGrid({ lang }: LangProps) {
   ];
 
   return (
-    <section className="mx-auto max-w-[112rem] space-y-24 px-5 py-16 sm:py-24 sm:px-8 lg:space-y-32 lg:py-32">
+    <section className="mx-auto max-w-[80rem] space-y-24 px-5 py-16 sm:py-24 sm:px-8 lg:space-y-32 lg:py-32">
       {clients.map((client) => (
         <ClientCard key={client.title} {...client} logoLabel={text.logo} featuresTitle={text.features} />
       ))}

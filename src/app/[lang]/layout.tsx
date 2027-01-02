@@ -2,6 +2,7 @@ import { Geist } from "next/font/google";
 import "../globals.css";
 import { CustomNavbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Intro } from "@/components/Intro";
 import { StructuredData } from "@/components/StructuredData";
 import { getDictionary } from "@/i18n";
 import { isLang, languages } from "@/i18n/config";
@@ -34,6 +35,7 @@ export default async function RootLayout({
       <body
         className={`${geist.variable} antialiased`}
       >
+        <Intro />
         <CustomNavbar lang={lang} text={nav} />
         <main>{children}</main>
         <Footer lang={lang} />

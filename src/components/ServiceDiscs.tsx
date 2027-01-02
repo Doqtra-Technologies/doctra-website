@@ -6,7 +6,7 @@ import { ServiceIcon, type ServiceIconName } from './ServiceIcon';
 import { Icon, type IconName } from './ui';
 
 /* Where each disc sits, in pixels from the centre of the main one, once the card is hovered. */
-const homes = [{ x: 0, y: 0 }, { x: 104, y: 46 }, { x: 178, y: -8 }];
+const homes = [{ x: 0, y: 0 }, { x: 98, y: -34 }, { x: 170, y: 10 }];
 
 /**
  * The service icon on its card. Hovering or focusing the card sends out two linked

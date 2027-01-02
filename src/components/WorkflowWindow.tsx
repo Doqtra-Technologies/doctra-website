@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import type { Dictionary } from '@/i18n';
 import { ease, pauseOffscreen, pointer, useFrame } from '@/utils/motion';
-import { Logo } from './Logo';
 import { Icon, type IconName } from './ui';
 
 const stepIcons: IconName[] = ['calendar', 'strategy', 'build'];
+
+/** Below this width the steps are a plain list laid out by CSS; above it they sit freely and can be dragged. */
+const isCanvas = () => window.matchMedia('(min-width: 64rem)').matches;
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
@@ -46,15 +48,16 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
   }, []);
 
   const arrange = useCallback(() => {
+    if (!isCanvas()) {
+      nodes.current.forEach((node) => node?.style.removeProperty('transform'));
+      return;
+    }
     const width = stage.current?.offsetWidth ?? 0;
-    const shown = nodes.current.filter((node) => node?.offsetWidth).length;
     const nodeWidth = nodes.current[0]?.offsetWidth ?? 0;
     const pad = Math.max(12, (width - 860) / 2);
-    /* Phones show less of the window above the hills, so the steps sit higher. */
-    const [high, low] = width < 560 ? [12, 32] : [20, 60];
     positions.current = stepIcons.map((_, i) => ({
-      x: pad + ((width - pad * 2 - nodeWidth) * i) / Math.max(1, shown - 1),
-      y: i % 2 ? low : high,
+      x: pad + ((width - pad * 2 - nodeWidth) * i) / (stepIcons.length - 1),
+      y: i % 2 ? 60 : 20,
     }));
     draw();
   }, [draw]);
@@ -87,6 +90,7 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
   }
 
   function grab(e: PointerEvent<HTMLDivElement>, index: number) {
+    if (!isCanvas()) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { index, startX: e.clientX, startY: e.clientY, ...positions.current[index] };
     e.currentTarget.dataset.dragging = '';
@@ -120,36 +124,37 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
   const toolClass = 'flex h-8 min-w-8 items-center justify-center rounded-full hover:bg-mist';
 
   return (
-    <div ref={root} role="group" aria-label={text.label} className="hero-window absolute inset-x-0 top-0 mx-auto h-[27rem] w-[min(92%,70rem)] [perspective:1600px]">
+    <div ref={root} role="group" aria-label={text.label} className="hero-window relative mx-auto w-[min(92%,70rem)] lg:absolute lg:inset-x-0 lg:top-0 lg:h-[27rem] [perspective:1600px]">
       <div className="window-in h-full">
-        <div ref={tilt} className="flex h-full bg-cream text-left text-ink shadow-2xl shadow-pine/30 will-change-transform">
-          <div aria-hidden="true" className="hidden w-52 shrink-0 border-r border-line p-5 md:block">
-            <Logo className="w-24" />
-            <p className="mt-7 text-xs text-body">{text.services}</p>
+        <div ref={tilt} className="flex h-full overflow-hidden rounded-[1.25rem] bg-cream text-left text-ink shadow-float ring-1 ring-ink/5 will-change-transform">
+          <div aria-hidden="true" className="hidden w-52 shrink-0 border-r border-line bg-mist/50 p-5 md:block">
+            <p className="flex gap-2"><i className="size-3 rounded-full bg-[#e5b8c4]" /><i className="size-3 rounded-full bg-mint" /><i className="size-3 rounded-full bg-sage" /></p>
+            <p className="mt-6 text-xs text-body">{text.services}</p>
             <ul className="mt-3 space-y-1 text-sm">
               {text.items.map((item, i) => (
-                <li key={item} className={i === 0 ? '-mx-2 bg-mist px-2 py-1.5 font-medium' : 'py-1.5'}>{item}</li>
+                <li key={item} className={i === 0 ? '-mx-2 rounded-lg bg-mint/60 px-2 py-1.5 font-medium' : 'py-1.5'}>{item}</li>
               ))}
             </ul>
           </div>
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex h-14 shrink-0 items-center gap-3 border-b border-line px-4 text-sm sm:px-5">
-              <span className="mr-auto truncate"><span className="hidden text-body lg:inline">{text.services} / </span>{text.items[0]}<span className="hidden sm:inline"> (n8n)</span></span>
+            <div className="flex h-12 shrink-0 items-center gap-3 border-b border-line pl-4 pr-2 text-sm sm:px-5 lg:h-14">
+              <span aria-hidden="true" className="flex gap-1.5 max-[22rem]:hidden md:hidden"><i className="size-2.5 rounded-full bg-[#e5b8c4]" /><i className="size-2.5 rounded-full bg-mint" /><i className="size-2.5 rounded-full bg-sage" /></span>
+              <span className="mr-auto truncate font-medium lg:font-normal"><span className="hidden text-body lg:inline">{text.services} / </span>{text.items[0]}<span className="hidden sm:inline"> (n8n)</span></span>
               <span className="hidden items-center gap-2 text-fern lg:flex"><i className="size-2 rounded-full bg-fern" />{saving ? text.saving : text.saved}</span>
-              <span className="hidden items-center sm:flex">
+              <span className="hidden items-center lg:flex">
                 <button type="button" className={toolClass} aria-label={text.zoomOut} onClick={() => setZoom((z) => clamp(z - 0.1, 0.7, 1.3))}>−</button>
                 <span className="w-11 text-center tabular-nums">{Math.round(zoom * 100)}%</span>
                 <button type="button" className={toolClass} aria-label={text.zoomIn} onClick={() => setZoom((z) => clamp(z + 0.1, 0.7, 1.3))}>+</button>
                 <button type="button" className={`${toolClass} px-3`} onClick={reset}>{text.reset}</button>
               </span>
-              <button type="button" onClick={() => setPublished((p) => !p)} className={`min-h-10 shrink-0 rounded-full px-4 py-1.5 sm:min-h-0 font-medium text-cream transition-colors ${published ? 'bg-fern' : 'bg-pine'}`}>
+              <button type="button" onClick={() => setPublished((p) => !p)} className={`relative shrink-0 rounded-full px-4 py-1.5 after:absolute after:-inset-y-1.5 after:inset-x-0 lg:after:hidden font-medium text-cream transition-colors ${published ? 'bg-fern' : 'bg-pine'}`}>
                 {published ? text.published : text.publish}
               </button>
             </div>
-            <div className="relative flex-1 overflow-hidden bg-mist">
+            <div className="relative flex-1 overflow-hidden bg-mist pb-28 lg:pb-0">
               <div aria-hidden="true" className="dot-grid absolute inset-0 text-ink/15" />
-              <div ref={stage} className="absolute inset-0 origin-top transition-transform duration-300 ease-out" style={{ transform: `scale(${zoom})` }}>
-                <svg aria-hidden="true" className="absolute inset-0 size-full overflow-visible" fill="none" stroke="var(--sage)" strokeWidth="2">
+              <div ref={stage} className="relative flex flex-col gap-2.5 p-3 sm:gap-3.5 sm:p-5 lg:absolute lg:inset-0 lg:block lg:origin-top lg:scale-(--zoom) lg:p-0 lg:transition-transform lg:duration-300 lg:ease-out" style={{ '--zoom': zoom } as CSSProperties}>
+                <svg aria-hidden="true" className="absolute inset-0 hidden size-full overflow-visible lg:block" fill="none" stroke="var(--sage)" strokeWidth="2">
                   {text.steps.slice(1).map((step, i) => (
                     <path key={step.title} ref={(el) => { links.current[i] = el; }} className="flow-line" />
                   ))}
@@ -162,17 +167,18 @@ export function WorkflowWindow({ text }: { text: Dictionary['workflow'] }) {
                     onPointerMove={move}
                     onPointerUp={release}
                     onPointerCancel={release}
-                    className={`absolute left-0 top-0 w-[min(10rem,46%)] wrap-anywhere cursor-grab touch-pan-y select-none border border-line bg-cream p-3 transition-shadow hover:border-sage/60 hover:shadow-lg hover:shadow-pine/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sage data-dragging:shadow-xl sm:w-52 sm:p-3.5 ${i === 2 ? 'hidden lg:block' : ''}`}
+                    className={"relative grid grid-cols-[auto_1fr] items-center gap-x-3 rounded-2xl border border-line bg-cream px-3 py-2 sm:py-2.5 lg:absolute lg:left-0 lg:top-0 lg:w-52 lg:cursor-grab lg:touch-pan-y lg:select-none lg:gap-x-2.5 lg:rounded-xl lg:p-3.5 lg:transition-shadow lg:hover:border-sage/60 lg:hover:shadow-lg lg:hover:shadow-pine/15 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:border-sage data-dragging:shadow-xl"}
                   >
-                    <p className="flex items-center gap-2.5 text-sm font-medium leading-tight">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-fern text-cream"><Icon name={stepIcons[i]} className="size-4" /></span>
-                      {step.title}
-                    </p>
-                    <p className="mt-2.5 text-xs text-body">{step.text}</p>
+                    {i > 0 && (
+                      <svg aria-hidden="true" className="absolute bottom-full left-[1.8125rem] h-2.5 w-0.5 sm:h-3.5 lg:hidden" stroke="var(--sage)" strokeWidth="2"><path d="M1 0V14" strokeDasharray="3 2" /></svg>
+                    )}
+                    <span className="row-span-2 flex size-9 items-center justify-center rounded-full bg-fern text-cream lg:row-span-1 lg:size-7"><Icon name={stepIcons[i]} className="size-[1.125rem] lg:size-4" /></span>
+                    <p className="text-[0.9375rem] font-medium leading-tight lg:text-sm lg:leading-tight">{step.title}</p>
+                    <p className="mt-0.5 text-[0.8125rem] leading-snug text-body lg:col-span-2 lg:mt-2.5 lg:text-xs">{step.text}</p>
                   </div>
                 ))}
               </div>
-              <p className={`pointer-events-none absolute left-1/2 top-2 hidden -translate-x-1/2 text-xs text-body transition-opacity sm:block ${moved ? 'opacity-0' : ''}`}>{text.hint}</p>
+              <p className={`pointer-events-none absolute left-1/2 top-2 hidden -translate-x-1/2 text-xs text-body transition-opacity lg:block ${moved ? 'opacity-0' : ''}`}>{text.hint}</p>
             </div>
           </div>
         </div>

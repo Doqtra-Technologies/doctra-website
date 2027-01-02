@@ -3,18 +3,26 @@ import type { LangProps } from '@/i18n/config';
 import { BookButton } from './BookButton';
 import { ScenePanel } from './ScenePanel';
 import { AiArt, AutomateArt, BuildArt, ErpArt } from './ServiceArt';
-import { FeatureList } from './ui';
+import { FeatureList, Icon, type IconName } from './ui';
 
 export function DetailedServices({ lang }: LangProps) {
   const { services: text, art } = getDictionary(lang);
   const services = [
-    { id: 'web-development', art: <BuildArt text={art} />, ...text.web },
-    { id: 'erp-systems', art: <ErpArt text={art} />, ...text.erp },
-    { id: 'automated-workflows', art: <AutomateArt />, ...text.automation },
-    { id: 'ai-integration', view: 'reeds' as const, art: <AiArt text={art} />, ...text.ai },
+    { id: 'web-development', icon: 'build' as IconName, art: <BuildArt text={art} />, ...text.web },
+    { id: 'erp-systems', icon: 'chart' as IconName, art: <ErpArt text={art} />, ...text.erp },
+    { id: 'automated-workflows', icon: 'clock' as IconName, art: <AutomateArt />, ...text.automation },
+    { id: 'ai-integration', icon: 'innovation' as IconName, view: 'reeds' as const, art: <AiArt text={art} />, ...text.ai },
   ];
   return (
-    <section className="mx-auto max-w-[112rem] space-y-16 px-5 sm:space-y-24 py-16 sm:py-24 sm:px-8 lg:space-y-32 lg:py-32">
+    <section className="mx-auto max-w-[80rem] space-y-16 px-5 sm:space-y-24 py-16 sm:py-24 sm:px-8 lg:space-y-32 lg:py-32">
+      <nav aria-label={text.title} className="sticky top-17 z-40 mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-cream/75 p-1.5 shadow-float ring-1 ring-ink/5 backdrop-blur-xl [scrollbar-width:none]">
+        {services.map((service) => (
+          <a key={service.id} href={`#${service.id}`} className="flex min-h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors hover:bg-mist">
+            <Icon name={service.icon} className="size-4.5 text-fern max-sm:hidden" />
+            {service.title}
+          </a>
+        ))}
+      </nav>
       {services.map((service, index) => (
         <div key={service.id} id={service.id} className="grid gap-8 lg:grid-cols-2 lg:gap-16">
           <ScenePanel view={'view' in service ? service.view : undefined} className={`flex min-h-80 flex-col justify-center px-6 sm:min-h-96 sm:px-8 pb-20 pt-10 lg:min-h-[36rem] ${index % 2 === 1 ? 'lg:order-last' : ''}`}>

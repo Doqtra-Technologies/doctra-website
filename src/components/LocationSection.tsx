@@ -8,20 +8,20 @@ import { Icon } from './ui';
 export function LocationSection({ lang }: LangProps) {
   const { about: text } = getDictionary(lang);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
-      <div className="grid gap-8 border-t border-line pt-14 lg:grid-cols-2">
-        <h2 className="max-w-[13em] text-title">{text.locationTitle}</h2>
-        <div className="max-w-[36rem] lg:justify-self-end">
+    <section className="mx-auto max-w-[80rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
+      <div className="flex flex-col items-center text-center">
+        <h2 className="max-w-[16em] text-title">{text.locationTitle}</h2>
+        <div className="mt-5 max-w-[40rem]">
           <p className="text-lead text-body">
             {text.locationText}
           </p>
-          <a href={text.locationUrl} className="mt-4 inline-flex lg:mt-7 items-center gap-3 border-b border-ink pb-1 pt-3 lg:pt-0 font-medium hover:border-fern hover:text-fern">
+          <a href={text.locationUrl} className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-fern underline-offset-4 hover:underline">
             <Icon name="pin" />
             {text.locationLink}
           </a>
         </div>
       </div>
-      <Reveal className="mt-12 overflow-hidden lg:mt-16">
+      <Reveal className="mt-10 overflow-hidden rounded-tile lg:mt-14">
         <Image src={coast} alt="" sizes="(max-width: 1792px) 100vw, 1792px" className="h-80 w-full object-cover object-top sm:h-auto sm:max-h-[44rem]" />
       </Reveal>
     </section>

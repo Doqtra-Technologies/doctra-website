@@ -76,12 +76,16 @@
   --text-lead: clamp(1.125rem, 0.95rem + 0.5vw, 1.25rem);
   --text-lead--line-height: 1.6;
   --leading-relaxed: 1.65;
+
+  --radius-tile: 1.75rem;
+  /* The only shadow: for things that float above a surface. */
+  --shadow-float: 0 12px 40px -8px rgb(29 44 37 / 0.2);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 9rem;
   }
 
   body {
@@ -109,6 +113,46 @@
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
+}
+
+/* Opening screen. IntroControl.tsx fills the bar and sets data-done. */
+#intro {
+  transition: opacity 0.7s cubic-bezier(0.28, 0.11, 0.32, 1), visibility 0s 0.7s;
+}
+#intro[data-done] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#intro[data-done='skip'] {
+  display: none;
+}
+.intro-bar {
+  transform: scaleX(var(--loaded, 0.06));
+  transition: transform 0.45s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+/* Hold the banner's entrance until the opening screen lifts. */
+body:has(#intro:not([data-done])) :is(.stagger-in > *, .window-in) {
+  animation-play-state: paused;
+}
+
+/* The bar is clear over the banner and frosts over as the page moves beneath it. */
+@supports (animation-timeline: scroll()) {
+  .nav-frost {
+    animation: nav-frost linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90px;
+  }
+}
+
+@keyframes nav-frost {
+  from { background-color: transparent; border-color: transparent; }
+}
+
+/* Lets a picture melt into the plain colour above it, where the words sit. */
+@utility fade-top {
+  mask-image: linear-gradient(to bottom, transparent, #000 34%);
 }
 
 /* Faint dot grid used on the scene panels and the workflow canvas */
@@ -158,6 +202,11 @@
   .stagger-in > :nth-child(3) { animation-delay: 0.14s; }
   .stagger-in > :nth-child(4) { animation-delay: 0.21s; }
 
+  .menu-in {
+    --rise: -0.5rem;
+    animation: rise 0.3s cubic-bezier(0.28, 0.11, 0.32, 1);
+  }
+
   .window-in {
     --rise: 8rem;
     animation: rise 1.2s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -166,10 +215,10 @@
   /* Blocks rise once as they scroll in; data-reveal is set by Reveal.tsx. */
   .reveal[data-reveal='wait'] {
     opacity: 0;
-    transform: translateY(4rem);
+    transform: translateY(2.5rem) scale(0.975);
   }
   .reveal[data-reveal='on'] {
-    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: opacity 0.8s cubic-bezier(0.28, 0.11, 0.32, 1), transform 1s cubic-bezier(0.22, 0.8, 0.24, 1);
   }
 
   .panel-grass {

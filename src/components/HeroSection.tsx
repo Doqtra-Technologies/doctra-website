@@ -5,7 +5,7 @@ import { localePath, type LangProps } from '@/i18n/config';
 import { BookButton } from './BookButton';
 import { Hills } from './Hills';
 import { WorkflowWindow } from './WorkflowWindow';
-import { buttonBase, buttonClass } from './ui';
+import { Chevron, moreLink } from './ui';
 
 /* Enough copies for one half of the loop to outrun an ultrawide screen. */
 const LOOP_COPIES = 12;
@@ -31,25 +31,26 @@ export function HeroSection({ lang }: LangProps) {
   const { hero: text, workflow } = getDictionary(lang);
   return (
     <section className="relative overflow-hidden bg-blush text-ink">
-      <div className="stagger-in mx-auto max-w-4xl px-5 pt-4 text-center sm:pt-9">
-        <h1 className="text-display">
+      <div className="stagger-in mx-auto max-w-4xl px-5 pt-[4.25rem] text-center sm:pt-24">
+        <h1 className="text-display max-sm:text-[min(2.25rem,9vw)]">
           {text.titleTop} <br className="hidden sm:block" />
           {text.titleBottom}
         </h1>
-        <p className="mx-auto mt-4 max-w-[46rem] sm:mt-5 text-lead text-body">
+        <p className="mx-auto mt-3 max-w-[46rem] text-pretty text-lead leading-normal text-body max-sm:text-[1.0625rem] sm:mt-5 sm:leading-relaxed">
           {text.text}
         </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-3 sm:mt-7">
-          <BookButton icon className="max-sm:px-4.5! max-sm:[&>svg]:hidden">{text.book}</BookButton>
-          <Link href={localePath(lang, '/services')} className={`${buttonBase} ${buttonClass.cream} max-sm:px-4.5!`}>
-            {text.services}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-0.5 sm:mt-7">
+          <BookButton>{text.book}</BookButton>
+          <Link href={localePath(lang, '/services')} className={moreLink}>
+            {text.services}<Chevron />
           </Link>
         </div>
       </div>
 
-      <div className="relative mt-5">
+      <div className="relative mt-4 sm:mt-6 lg:mt-5">
+        {/* Below lg the window is as tall as its steps and the hills overlap only the empty strip under them. */}
         <WorkflowWindow text={workflow} />
-        <div className="pointer-events-none relative pt-26 sm:pt-40 lg:pt-24">
+        <div className="pointer-events-none relative -mt-39 sm:-mt-32 lg:mt-0 lg:pt-[max(6rem,15rem-10vw)]">
           <Hills priority />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-pine to-transparent pb-8 pt-28 text-cream">

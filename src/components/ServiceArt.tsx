@@ -158,7 +158,7 @@ export function BuildArt({ text }: ArtText) {
 
   return (
     <div ref={root} aria-hidden="true" className="relative z-10 mx-auto h-56 w-full max-w-[34rem]">
-      <div {...screen(text.desktop)} className={`absolute left-0 top-0 h-48 w-[82%] border border-line bg-cream shadow-xl shadow-pine/15 ${screenClass}`}>
+      <div {...screen(text.desktop)} className={`absolute left-0 top-0 h-48 w-[82%] overflow-hidden rounded-xl border border-line bg-cream shadow-float ${screenClass}`}>
         <div className="flex h-7 items-center gap-1.5 border-b border-line px-3">
           <i className="size-2 rounded-full bg-mint" />
           <i className="size-2 rounded-full bg-mint" />
@@ -179,7 +179,7 @@ export function BuildArt({ text }: ArtText) {
           <div {...block(3)} className="sweep bg-mint" />
         </div>
       </div>
-      <div {...screen(text.mobile)} className={`absolute bottom-0 right-0 flex h-44 w-24 flex-col gap-2 border border-line bg-cream p-3 shadow-2xl shadow-pine/50 ${screenClass}`}>
+      <div {...screen(text.mobile)} className={`absolute bottom-0 right-0 flex h-44 w-24 flex-col gap-2 rounded-2xl border border-line bg-cream p-3 shadow-float ${screenClass}`}>
         <i {...block(3)} className="sweep h-12 bg-mint" />
         <div {...block(0)} className="sweep mt-1 space-y-2">
           <i className="block h-2.5 w-full bg-pine" />
@@ -284,7 +284,7 @@ export function ErpArt({ text }: ArtText) {
           data-active={i === active ? '' : undefined}
           onPointerEnter={() => { hovering.current = true; setActive(i); }}
           onPointerLeave={() => { hovering.current = false; }}
-          className={`absolute flex w-32 items-center gap-2.5 border p-3 text-sm font-medium transition-colors duration-300 sm:w-36 ${moduleSpots[i]} ${i === active ? 'border-fern bg-fern text-cream' : 'border-line bg-cream text-ink'}`}
+          className={`absolute flex w-32 items-center gap-2.5 rounded-xl border p-3 text-sm font-medium transition-colors duration-300 sm:w-36 ${moduleSpots[i]} ${i === active ? 'border-fern bg-fern text-cream' : 'border-line bg-cream text-ink'}`}
         >
           <Icon name={icon} className="size-5" />
           {text.modules[i]}

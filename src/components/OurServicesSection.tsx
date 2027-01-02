@@ -21,22 +21,22 @@ const services = [
 export function OurServicesSection({ lang }: LangProps) {
   const { build: text } = getDictionary(lang);
   return (
-    <section className="mx-auto max-w-[112rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
+    <section className="mx-auto max-w-[80rem] px-5 pb-16 sm:pb-24 sm:px-8 lg:pb-32">
       <SectionHeading title={text.title} />
       <div className="mt-9 grid sm:mt-14 gap-5 lg:grid-cols-8">
         {services.map((service, i) => (
-          <ScenePanel key={service.key} scene={service.scene} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={`group flex min-h-[26rem] flex-col justify-between p-6 sm:min-h-[31rem] sm:p-8 ${service.span}`}>
-            <ServiceDiscs icon={service.icon} related={service.related} />
-            <div className="flex items-end justify-between gap-6 text-cream">
-              <div>
-                <h3 className="text-subtitle">
-                  {/* The link covers the whole card. */}
-                  <Link href={localePath(lang, service.href)} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4">{text[service.key].title}</Link>
-                </h3>
-                <p className="mt-2.5 max-w-lg leading-relaxed">{text[service.key].text}</p>
-              </div>
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-cream text-ink transition-colors group-hover:bg-mint">
-                <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-0.5" />
+          <ScenePanel key={service.key} scene={service.scene} style={{ transitionDelay: `${(i % 2) * 100}ms` }} className={`group flex min-h-[28rem] flex-col justify-between gap-8 p-6 sm:min-h-[33rem] sm:p-10 ${service.span}`}>
+            <div className="max-w-lg">
+              <h3 className="text-subtitle">
+                {/* The link covers the whole card. */}
+                <Link href={localePath(lang, service.href)} className="after:absolute after:inset-0 after:z-10 after:rounded-tile focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4">{text[service.key].title}</Link>
+              </h3>
+              <p className="mt-2 leading-relaxed text-body">{text[service.key].text}</p>
+            </div>
+            <div className="flex items-end justify-between gap-6">
+              <ServiceDiscs icon={service.icon} related={service.related} />
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink text-cream transition-colors group-hover:bg-fern">
+                <Icon name="arrow" className="size-4.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </div>
           </ScenePanel>

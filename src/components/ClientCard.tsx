@@ -16,7 +16,7 @@ export function ClientCard({ logo, category, title, text, features, logoLabel, f
   return (
     <article className="grid gap-8 lg:grid-cols-[5fr_6fr] lg:gap-16">
       <ScenePanel className="flex min-h-80 items-center justify-center p-8 lg:min-h-[30rem]">
-        <div className="flex h-44 w-full max-w-80 items-center justify-center bg-cream p-8 shadow-2xl shadow-pine/30">
+        <div className="flex h-44 w-full max-w-80 items-center justify-center rounded-[1.25rem] bg-cream p-8 shadow-float">
           <Image src={logo} alt={`${title} ${logoLabel}`} className="max-h-full w-auto max-w-full object-contain" />
         </div>
       </ScenePanel>

@@ -9,14 +9,14 @@ export function ContactHero({ lang }: LangProps) {
   const { contact: text } = getDictionary(lang);
   return (
     <section className="relative overflow-hidden bg-blush text-ink">
-      <div className="mx-auto grid max-w-[112rem] gap-12 px-5 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[7fr_5fr] lg:items-end">
+      <div className="mx-auto grid max-w-[80rem] gap-12 px-5 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[7fr_5fr] lg:items-end">
         <div>
           <h1 className="max-w-[9em] text-display">{text.title}</h1>
           <p className="mt-6 max-w-[36rem] text-lead text-body">
             {text.text}
           </p>
         </div>
-        <div className="relative z-10 bg-cream p-7 text-ink shadow-2xl shadow-pine/25 sm:p-9">
+        <div className="relative z-10 rounded-tile bg-cream p-7 text-ink shadow-float sm:p-9">
           <ul className="divide-y divide-line">
             <li>
               <a href={`mailto:${email}`} className="flex items-center gap-4 pb-5 hover:text-fern">
@@ -32,7 +32,6 @@ export function ContactHero({ lang }: LangProps) {
             </li>
           </ul>
           <a href={`mailto:${email}`} className={`${buttonBase} ${buttonClass.fern} mt-2 w-full`}>
-            <Icon name="mail" className="size-[1.1rem]" />
             {text.email}
           </a>
         </div>
