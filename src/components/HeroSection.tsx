@@ -30,7 +30,7 @@ function ClientMarquee({ lang }: LangProps) {
 export function HeroSection({ lang }: LangProps) {
   const { hero: text, workflow } = getDictionary(lang);
   return (
-    <section className="relative overflow-hidden bg-blush text-ink">
+    <section className="relative overflow-clip bg-blush text-ink">
       <div className="stagger-in mx-auto max-w-4xl px-5 pt-[4.25rem] text-center sm:pt-24">
         <h1 className="text-display max-sm:text-[min(2.25rem,9vw)]">
           {text.titleTop} <br className="hidden sm:block" />

@@ -168,6 +168,11 @@ export const de: Dictionary = {
       text: 'DailyDine ist eine smarte Reservierungsplattform für Restaurants. Gäste buchen Tische und Gerichte vorab und vermeiden lange Wartezeiten. Restaurants erhalten Werkzeuge, um Stoßzeiten zu steuern, sichtbarer zu werden und Abläufe zu verbessern.',
       features: ['Smartes Reservierungssystem für Restaurants', 'Tische und Gerichte vorab buchen', 'Werkzeuge für Stoßzeiten', 'Mehr Sichtbarkeit für Restaurants', 'Bessere Betriebsabläufe', 'Kürzere Wartezeiten für Gäste'],
     },
+    shiktra: {
+      category: 'Technologie für KI, Recruiting und Barrierefreiheit, Indien',
+      text: 'Shiktra Technologies entwickelt Produkte, die Fähigkeiten mit Chancen, Organisationen mit Talenten und Menschen mit barriereärmerer Technologie verbinden. Wir haben die Website entwickelt, die Produkte, Lösungen und Projekte präsentiert.',
+      features: ['Produktseiten für MyCodeBud, Shiktra ATS und Signum Verbum', 'Lösungen für Institutionen, Arbeitgeber und Technologieunternehmen', 'Ausführliche Projektseiten', 'Übersicht der Recruiting-Partner', 'Karriereseite und häufige Fragen', 'Kontaktformular für Projektanfragen'],
+    },
   },
   contact: {
     title: 'Ihr persönliches Angebot',

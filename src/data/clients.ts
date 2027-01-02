@@ -3,6 +3,7 @@ export const clientNames = [
   'Gourmetica',
   'File Tailored',
   'DailyDine',
+  'Shiktra Technologies',
   // Waiting for client confirmation. Restore together with ProjectsSection.
   // 'HAZ',
   // 'Olea Social',
